@@ -1,0 +1,5 @@
+# Optional Netlify API reverse proxy rules
+# If you prefer same-origin /api/* calls instead of setting API_BASE_URL in js/config.js,
+# uncomment the rule below and replace the placeholder URL with your hosted Flask backend URL:
+#
+# /api/*  https://your-flask-backend.onrender.com/api/:splat  200

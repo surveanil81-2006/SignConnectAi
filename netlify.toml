@@ -1,0 +1,19 @@
+# Netlify deployment configuration for SignConnect AI frontend
+# Publish directory points strictly to the static frontend/ folder.
+# The Python Flask backend (MediaPipe + Auth APIs) and MySQL database must be hosted separately.
+
+[build]
+  publish = "frontend"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(self)"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

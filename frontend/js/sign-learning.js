@@ -123,6 +123,9 @@
   }
 
   function getApiBaseUrl() {
+    if (typeof window.getSignConnectApiBaseUrl === 'function') {
+      return window.getSignConnectApiBaseUrl();
+    }
     if (window.location.protocol.indexOf('http') === 0 && window.location.port === '5001') {
       return '';
     }

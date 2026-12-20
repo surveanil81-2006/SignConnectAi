@@ -10,6 +10,16 @@
   'use strict';
 
   var API_BASE_URL = 'http://127.0.0.1:5001';
+
+  function getApiBaseUrl() {
+    if (typeof window.getSignConnectApiBaseUrl === 'function') {
+      return window.getSignConnectApiBaseUrl();
+    }
+    if (window.location && window.location.protocol.indexOf('http') === 0 && window.location.port === '5001') {
+      return '';
+    }
+    return API_BASE_URL;
+  }
   var IMAGE_STEP_DURATION_MS = 1800;
   var VIDEO_FALLBACK_TIMEOUT_MS = 8000;
   var WORD_ALIASES = { ok: 'okay' };
@@ -599,7 +609,7 @@
   async function loadAvailableAssets() {
     setAssetsStatus('empty', 'Checking sign assets...');
     try {
-      var response = await fetch(API_BASE_URL + '/api/sign/text-to-sign-assets', {
+      var response = await fetch(getApiBaseUrl() + '/api/sign/text-to-sign-assets', {
         method: 'GET'
       });
       var data = await response.json();
@@ -645,7 +655,7 @@
     hideAlert();
 
     try {
-      var response = await fetch(API_BASE_URL + '/api/sign/text-to-sign', {
+      var response = await fetch(getApiBaseUrl() + '/api/sign/text-to-sign', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: text })

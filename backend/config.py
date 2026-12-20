@@ -37,6 +37,18 @@ _LAST_ENV_MTIME = _get_env_mtime()
 _DEFAULT_RUNTIME_JWT_SECRET = secrets.token_urlsafe(32)
 
 
+def _parse_cors_origins(raw_value):
+    """Parse comma-separated CORS origins from environment into a clean list."""
+    if not raw_value:
+        return []
+    origins = []
+    for item in str(raw_value).split(","):
+        cleaned = item.strip().rstrip("/")
+        if cleaned and cleaned != "*":
+            origins.append(cleaned)
+    return origins
+
+
 class Config:
     """Application configuration loaded from environment variables with safe defaults."""
 
@@ -44,8 +56,9 @@ class Config:
     ENV_FILE_FOUND = ENV_FILE_PATH.is_file()
 
     HOST = os.environ.get("FLASK_HOST", "127.0.0.1")
-    PORT = int(os.environ.get("FLASK_PORT", "5001"))
+    PORT = int(os.environ.get("PORT") or os.environ.get("FLASK_PORT", "5001"))
     DEBUG = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    CORS_ORIGINS = _parse_cors_origins(os.environ.get("CORS_ORIGINS", ""))
 
     # Limit single uploaded camera frame size to 5 MB
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
@@ -89,6 +102,7 @@ class Config:
         cls.DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
         cls.DB_USES_PLACEHOLDER_PASSWORD = cls.DB_PASSWORD.strip() in PLACEHOLDER_DB_PASSWORDS
         cls.DB_PASSWORD_CONFIGURED = bool(cls.DB_PASSWORD) and not cls.DB_USES_PLACEHOLDER_PASSWORD
+        cls.CORS_ORIGINS = _parse_cors_origins(os.environ.get("CORS_ORIGINS", ""))
 
         env_jwt = os.environ.get("JWT_SECRET_KEY", "").strip()
         cls.JWT_SECRET_KEY = (

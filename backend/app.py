@@ -37,15 +37,16 @@ def create_app():
     app.url_map.strict_slashes = False
     app.url_map.converters["frontend_path"] = FrontendAssetConverter
 
-    # Allow local frontend dev servers (127.0.0.1 / localhost) without wildcard CORS
+    # Allow local dev origins plus explicitly configured production frontend origins (e.g. Netlify)
+    allowed_origins = [
+        r"^https?://127\.0\.0\.1(:\d+)?$",
+        r"^https?://localhost(:\d+)?$",
+    ] + list(Config.CORS_ORIGINS)
     CORS(
         app,
         resources={
             r"/api/*": {
-                "origins": [
-                    r"^https?://127\.0\.0\.1(:\d+)?$",
-                    r"^https?://localhost(:\d+)?$",
-                ]
+                "origins": allowed_origins,
             }
         },
     )
