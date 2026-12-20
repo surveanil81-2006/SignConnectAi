@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SignConnect AI Sign Language to Text – Camera-based MediaPipe hand landmark detection for Indian Sign Language (ISL)." />
+  <title>Sign to Text | SignConnect AI</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#sign-main">Skip to Sign to Text workspace</a>
+
+  <div class="dashboard-shell">
+    <!-- Responsive Sidebar Navigation -->
+    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="SignConnect AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </span>
+          <span>SignConnect <span class="brand-accent">AI</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sidebar Links">
+        <div>
+          <p class="sidebar-group-title">Workspace</p>
+          <ul class="sidebar-list">
+            <li>
+              <a href="dashboard.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                <span>Dashboard Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>Homepage</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="sidebar-group-title">Communication Modules</p>
+          <ul class="sidebar-list">
+            <li>
+              <a href="sign-to-text.html" class="sidebar-link is-active" aria-current="page" data-module-link="Sign Language to Text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 8-6 4 6 4V8Z" />
+                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                </svg>
+                <span>Sign Language to Text</span>
+              </a>
+            </li>
+            <li>
+              <a href="speech-to-text.html" class="sidebar-link" data-module-link="Speech to Text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+                <span>Speech to Text</span>
+              </a>
+            </li>
+            <li>
+              <a href="text-to-speech.html" class="sidebar-link" data-module-link="Text to Speech">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span>Text to Speech</span>
+              </a>
+            </li>
+            <li>
+              <a href="text-to-sign.html" class="sidebar-link" data-module-link="Text to Sign">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+                <span>Text to Sign</span>
+              </a>
+            </li>
+            <li>
+              <a href="sign-learning.html" class="sidebar-link" data-module-link="Sign Language Learning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span>Sign Language Learning</span>
+              </a>
+            </li>
+            <li>
+              <a href="emergency.html" class="sidebar-link sidebar-link--emergency" data-module-link="Emergency Communication">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <line x1="12" x2="12" y1="9" y2="13" />
+                  <line x1="12" x2="12.01" y1="17" y2="17" />
+                </svg>
+                <span>Emergency</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="sidebar-group-title">Account</p>
+          <ul class="sidebar-list">
+            <li>
+              <a href="profile.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Profile Settings</span>
+              </a>
+            </li>
+            <li>
+              <a href="login.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  <polyline points="10 17 15 12 10 7" />
+                  <line x1="15" x2="3" y1="12" y2="12" />
+                </svg>
+                <span>Sign In / Switch User</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user" aria-label="Open User Profile">
+          <span class="user-avatar" aria-hidden="true">SC</span>
+          <span class="user-meta">
+            <span class="user-name">Guest Communicator</span>
+            <span class="user-role">Visual Accessibility Profile</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-label="Open sidebar navigation"
+            aria-expanded="false"
+            aria-controls="dashboard-sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-title">
+            <h1>Sign Language to Text</h1>
+            <p>Indian Sign Language (ISL) camera hand tracking &amp; 21-landmark detection</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="a11y-toggle-btn"
+            id="large-text-toggle"
+            aria-pressed="false"
+            aria-label="Toggle larger text size"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Large Text</span>
+          </button>
+
+          <a href="text-to-speech.html" class="btn btn-secondary btn-sm">
+            <span>Text to Speech</span>
+          </a>
+
+          <a href="emergency.html" class="btn btn-danger btn-sm" data-module-link="Emergency Communication">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <line x1="12" x2="12" y1="9" y2="13" />
+              <line x1="12" x2="12.01" y1="17" y2="17" />
+            </svg>
+            <span>Emergency</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content tool-workspace" id="sign-main">
+        <!-- Hero Status Banner -->
+        <section class="tool-hero-card" aria-labelledby="sign-heading">
+          <div class="tool-hero-copy">
+            <h2 id="sign-heading">ISL Camera Hand Landmark Detection</h2>
+            <p>
+              Start your webcam to detect up to two hands and extract 21 geometric landmarks per hand using MediaPipe and Flask. Gesture translation activates once an ISL dataset model is trained.
+            </p>
+          </div>
+          <div class="tool-status-card" id="camera-status-card" role="status" aria-live="polite">
+            <span class="listening-dot" aria-hidden="true"></span>
+            <span id="camera-status-text">Camera Idle</span>
+          </div>
+        </section>
+
+        <!-- Error / Warning Banner -->
+        <div class="alert-banner alert-banner--error" id="sign-alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" x2="12" y1="8" y2="12" />
+            <line x1="12" x2="12.01" y1="16" y2="16" />
+          </svg>
+          <div>
+            <strong id="sign-alert-title">Camera Notice</strong>
+            <p id="sign-alert-message"></p>
+          </div>
+        </div>
+
+        <!-- Primary Controls -->
+        <section class="card tool-panel" aria-label="Camera Controls">
+          <div class="action-toolbar" role="group" aria-label="Camera and Landmark Controls">
+            <button type="button" class="btn btn-primary btn-lg" id="start-camera-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Start Camera</span>
+            </button>
+
+            <button type="button" class="btn btn-danger btn-lg" id="stop-camera-btn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="12" height="12" x="6" y="6" rx="2" />
+              </svg>
+              <span>Stop Camera</span>
+            </button>
+
+            <label class="checkbox-toggle" for="toggle-overlay-checkbox">
+              <input type="checkbox" id="toggle-overlay-checkbox" checked />
+              <span>Show 21-Landmark Overlay</span>
+            </label>
+
+            <button type="button" class="btn btn-secondary btn-lg" id="recheck-backend-btn">
+              <span>Check Backend API</span>
+            </button>
+          </div>
+
+          <div class="camera-meta-bar">
+            <span class="status-pill status-pill--info" id="backend-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="backend-status-text">Checking Flask backend...</span>
+            </span>
+            <span id="processing-status-text">Processing: Waiting for camera</span>
+          </div>
+        </section>
+
+        <!-- Live Camera Preview + Recognition & Landmark Panels -->
+        <div class="camera-workspace-grid">
+          <!-- Left: Live Webcam Feed & Canvas Overlay -->
+          <section class="card tool-panel" aria-labelledby="preview-heading">
+            <div class="section-bar">
+              <h2 id="preview-heading">Live Camera Preview</h2>
+              <span class="status-pill status-pill--info" id="hand-detection-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hand-detection-badge">No Hand Detected</span>
+              </span>
+            </div>
+
+            <div class="camera-stage" id="camera-stage">
+              <video id="webcam-video" class="camera-video" autoplay playsinline muted></video>
+              <canvas id="landmark-overlay" class="landmark-overlay" aria-hidden="true"></canvas>
+              <div class="camera-placeholder" id="camera-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 8-6 4 6 4V8Z" />
+                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                </svg>
+                <strong>Camera Preview Is Off</strong>
+                <p>Click "Start Camera" and grant webcam access to begin real-time MediaPipe hand landmark detection.</p>
+              </div>
+            </div>
+
+            <!-- Hidden scratch canvas for capturing JPEG frames efficiently -->
+            <canvas id="capture-canvas" hidden></canvas>
+          </section>
+
+          <!-- Right: Gesture Output & Detected Landmark Coordinates -->
+          <div class="tool-workspace">
+            <section class="card tool-panel" aria-labelledby="gesture-output-heading">
+              <h2 id="gesture-output-heading">Recognized Gesture Output</h2>
+              <div
+                class="gesture-output-box"
+                id="gesture-output-box"
+                role="region"
+                aria-live="polite"
+                aria-label="Recognized Gesture Output"
+              >
+                <p class="gesture-output-text" id="gesture-output-text">
+                  Start the camera and place your hand in view to inspect hand tracking status.
+                </p>
+                <p class="gesture-output-note" id="gesture-output-note">
+                  Note: Landmark detection extracts 21 points per hand and is not complete ISL sentence translation until a dataset model is trained.
+                </p>
+              </div>
+            </section>
+
+            <section class="card tool-panel" aria-labelledby="landmarks-heading">
+              <div class="section-bar">
+                <h2 id="landmarks-heading">Detected Landmarks Info</h2>
+                <span class="status-pill status-pill--info" id="latency-pill">0 ms</span>
+              </div>
+
+              <div class="landmark-summary-grid">
+                <div class="landmark-stat">
+                  <span class="landmark-stat-label">Hands Detected</span>
+                  <span class="landmark-stat-value" id="stat-hands-count">0 / 2</span>
+                </div>
+                <div class="landmark-stat">
+                  <span class="landmark-stat-label">Points / Hand</span>
+                  <span class="landmark-stat-value" id="stat-points-count">0</span>
+                </div>
+                <div class="landmark-stat">
+                  <span class="landmark-stat-label">Handedness</span>
+                  <span class="landmark-stat-value" id="stat-handedness">--</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Normalized Landmark Coordinates (x, y, z)</span>
+                <div
+                  class="landmark-list-box"
+                  id="landmark-coordinates-list"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Detected Hand Landmark Coordinates"
+                >
+                  Waiting for hand detection...
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Phase 6B: ISL Webcam Landmark Dataset Collector -->
+        <section class="card tool-panel" id="dataset-collector-section" aria-labelledby="collector-heading">
+          <div class="section-bar">
+            <div>
+              <h2 id="collector-heading">ISL Landmark Dataset Collector</h2>
+              <p class="field-hint">
+                Record genuine 1-hand or 2-hand normalized MediaPipe landmarks (126 coordinates per sample) into
+                <code>ai/dataset/isl_landmarks.csv</code>. No webcam images are saved.
+              </p>
+            </div>
+            <span class="status-pill status-pill--info" id="collector-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="collector-status-text">Collector Idle</span>
+            </span>
+          </div>
+
+          <div class="alert-banner alert-banner--error" id="collector-alert" role="alert" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <div>
+              <strong id="collector-alert-title">Dataset Collector Notice</strong>
+              <p id="collector-alert-message"></p>
+            </div>
+          </div>
+
+          <div class="controls-grid controls-grid--three">
+            <div class="field-group">
+              <label class="field-label" for="collector-label-input">Verified ISL Gesture Label</label>
+              <input
+                type="text"
+                id="collector-label-input"
+                class="field-control"
+                list="collector-verified-labels"
+                placeholder="Select or type e.g. Hello, Help, A..."
+                autocomplete="off"
+              />
+              <datalist id="collector-verified-labels"></datalist>
+              <span class="field-hint">Validated against SignConnect AI's 50 verified ISL labels.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="collector-target-input">Target Samples (Session)</label>
+              <input
+                type="number"
+                id="collector-target-input"
+                class="field-control"
+                min="1"
+                max="100"
+                value="20"
+              />
+              <span class="field-hint">Intel i3 friendly: captures ~2 samples/sec sequentially.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="collector-session-input">Recording Session ID</label>
+              <input
+                type="text"
+                id="collector-session-input"
+                class="field-control"
+                maxlength="48"
+                placeholder="Auto-generated session ID"
+              />
+              <span class="field-hint">Use a new session ID for different lighting or angles.</span>
+            </div>
+          </div>
+
+          <div class="action-toolbar" role="group" aria-label="Dataset Recording Controls">
+            <button type="button" class="btn btn-primary btn-lg" id="collector-start-btn">
+              <span>Start Recording</span>
+            </button>
+            <button type="button" class="btn btn-danger btn-lg" id="collector-stop-btn" disabled>
+              <span>Stop Recording</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="collector-new-session-btn">
+              <span>New Session ID</span>
+            </button>
+            <a
+              class="btn btn-secondary btn-lg"
+              id="collector-export-link"
+              href="/api/sign/dataset/export"
+              download="isl_landmarks.csv"
+            >
+              <span>Export CSV Backup</span>
+            </a>
+          </div>
+
+          <div class="landmark-summary-grid">
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Session Saved</span>
+              <span class="landmark-stat-value" id="collector-session-count">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Label Total</span>
+              <span class="landmark-stat-value" id="collector-label-count">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Dataset Total</span>
+              <span class="landmark-stat-value" id="collector-total-count">0</span>
+            </div>
+          </div>
+
+          <div class="field-group" aria-label="Live Collection Pipeline Diagnostics">
+            <span class="field-label">Live Collection Diagnostics</span>
+            <div class="monitor-summary-grid">
+              <div class="landmark-stat">
+                <span class="landmark-stat-label">Camera &amp; Permission</span>
+                <span class="landmark-stat-value" id="collector-diag-camera">Checking webcam...</span>
+              </div>
+              <div class="landmark-stat">
+                <span class="landmark-stat-label">Capture Timer</span>
+                <span class="landmark-stat-value" id="collector-diag-timer">Idle</span>
+              </div>
+              <div class="landmark-stat">
+                <span class="landmark-stat-label">Label &amp; Session</span>
+                <span class="landmark-stat-value" id="collector-diag-validation">Select label</span>
+              </div>
+              <div class="landmark-stat">
+                <span class="landmark-stat-label">Landmark Stream</span>
+                <span class="landmark-stat-value" id="collector-diag-landmarks">Waiting for camera</span>
+              </div>
+              <div class="landmark-stat">
+                <span class="landmark-stat-label">CSV Save Status</span>
+                <span class="landmark-stat-value" id="collector-diag-save">Idle (0 saved / 0 skipped)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="learn-progress-header">
+              <span class="field-label">Collection Progress</span>
+              <span id="collector-progress-text">0 / 20 samples (0%)</span>
+            </div>
+            <div class="learn-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="collector-progress-track">
+              <div class="learn-progress-fill" id="collector-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Saved Samples per Verified Gesture</span>
+            <div id="collector-gesture-badges" class="filter-pills" aria-live="polite">
+              <span class="field-hint">No landmark samples collected yet.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phase 7C: Dataset Collection Monitoring Dashboard -->
+        <section class="card tool-panel" id="dataset-monitoring-section" aria-labelledby="monitoring-heading">
+          <div class="section-bar">
+            <div>
+              <h2 id="monitoring-heading">Dataset Collection Monitoring Dashboard</h2>
+              <p class="field-hint">
+                Live validation status from <code>/api/sign/dataset/summary</code> and
+                <code>/api/sign/dataset/validate</code>. Requires 30+ samples and 3+ distinct recording sessions per class.
+              </p>
+            </div>
+            <div class="topbar-actions">
+              <span class="status-pill status-pill--warning" id="monitor-eligibility-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="monitor-eligibility-text">Checking Dataset...</span>
+              </span>
+              <button type="button" class="btn btn-secondary btn-lg" id="monitor-refresh-btn">
+                <span>Refresh Dataset Status</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="alert-banner alert-banner--warning" id="monitor-alert" role="alert" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <div>
+              <strong id="monitor-alert-title">Dataset Monitoring Notice</strong>
+              <p id="monitor-alert-message"></p>
+            </div>
+          </div>
+
+          <!-- Collection Quality Summary Metrics -->
+          <div class="monitor-summary-grid" aria-label="Dataset Quality Summary">
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Total Valid Samples</span>
+              <span class="landmark-stat-value" id="monitor-valid-samples">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Invalid / Missing Samples</span>
+              <span class="landmark-stat-value" id="monitor-invalid-samples">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Duplicate Samples</span>
+              <span class="landmark-stat-value" id="monitor-duplicate-samples">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Distinct Sessions</span>
+              <span class="landmark-stat-value" id="monitor-total-sessions">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Collected Classes</span>
+              <span class="landmark-stat-value" id="monitor-unique-gestures">0</span>
+            </div>
+            <div class="landmark-stat">
+              <span class="landmark-stat-label">Training Eligibility</span>
+              <span class="landmark-stat-value" id="monitor-training-status">Not Ready</span>
+            </div>
+          </div>
+
+          <!-- Recommended First 3 Static Gestures Progress (C, L, V) -->
+          <div class="field-group">
+            <span class="field-label">Target Static ISL Gestures Progress (30+ Samples &amp; 3+ Sessions Each)</span>
+            <div class="monitor-clv-grid">
+              <article class="monitor-class-card" id="monitor-card-C">
+                <div class="monitor-class-header">
+                  <span class="monitor-class-title">Gesture C</span>
+                  <span class="status-pill status-pill--info" id="monitor-c-badge">Missing (0)</span>
+                </div>
+                <div class="monitor-class-meta">
+                  <span id="monitor-c-samples">0 / 30 samples</span>
+                  <span id="monitor-c-sessions">0 / 3 sessions</span>
+                </div>
+                <div class="learn-progress-track" role="progressbar" aria-label="Gesture C collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="monitor-c-track">
+                  <div class="learn-progress-fill" id="monitor-c-fill" style="width: 0%;"></div>
+                </div>
+              </article>
+
+              <article class="monitor-class-card" id="monitor-card-L">
+                <div class="monitor-class-header">
+                  <span class="monitor-class-title">Gesture L</span>
+                  <span class="status-pill status-pill--info" id="monitor-l-badge">Missing (0)</span>
+                </div>
+                <div class="monitor-class-meta">
+                  <span id="monitor-l-samples">0 / 30 samples</span>
+                  <span id="monitor-l-sessions">0 / 3 sessions</span>
+                </div>
+                <div class="learn-progress-track" role="progressbar" aria-label="Gesture L collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="monitor-l-track">
+                  <div class="learn-progress-fill" id="monitor-l-fill" style="width: 0%;"></div>
+                </div>
+              </article>
+
+              <article class="monitor-class-card" id="monitor-card-V">
+                <div class="monitor-class-header">
+                  <span class="monitor-class-title">Gesture V</span>
+                  <span class="status-pill status-pill--info" id="monitor-v-badge">Missing (0)</span>
+                </div>
+                <div class="monitor-class-meta">
+                  <span id="monitor-v-samples">0 / 30 samples</span>
+                  <span id="monitor-v-sessions">0 / 3 sessions</span>
+                </div>
+                <div class="learn-progress-track" role="progressbar" aria-label="Gesture V collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="monitor-v-track">
+                  <div class="learn-progress-fill" id="monitor-v-fill" style="width: 0%;"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Per-Class Breakdown Table & Missing/Session Diagnostics -->
+          <div class="field-group">
+            <span class="field-label">Per-Class Sample &amp; Recording Session Breakdown</span>
+            <div class="monitor-table-wrap" id="monitor-breakdown-wrap">
+              <table class="monitor-table" aria-label="Per-Class Dataset Sample and Session Counts">
+                <thead>
+                  <tr>
+                    <th scope="col">Gesture Label</th>
+                    <th scope="col">Samples</th>
+                    <th scope="col">Sessions</th>
+                    <th scope="col">Eligibility Check</th>
+                  </tr>
+                </thead>
+                <tbody id="monitor-breakdown-body">
+                  <tr>
+                    <td colspan="4">No genuine samples collected yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="learn-progress-header">
+              <span class="field-label">Missing Classes, Session Checks &amp; Validation Issues</span>
+              <span class="field-hint" id="monitor-last-updated">Not checked yet</span>
+            </div>
+            <ul class="monitor-issues-list" id="monitor-issues-list" aria-live="polite">
+              <li>Checking dataset status...</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Visual Feedback Toast -->
+  <div class="visual-toast" id="visual-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+    <span id="visual-toast-message"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/sign-recognition.js"></script>
+  <script src="js/dataset-collector.js"></script>
+</body>
+</html>

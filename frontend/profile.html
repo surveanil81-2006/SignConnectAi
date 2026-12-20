@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SignConnect AI Profile Settings – Manage profile information, photo preview, account preferences, and password settings." />
+  <title>Profile | SignConnect AI</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#profile-main">Skip to Profile workspace</a>
+
+  <div class="dashboard-shell">
+    <!-- Responsive Sidebar Navigation -->
+    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="SignConnect AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </span>
+          <span>SignConnect <span class="brand-accent">AI</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sidebar Links">
+        <div>
+          <p class="sidebar-group-title">Workspace</p>
+          <ul class="sidebar-list">
+            <li>
+              <a href="dashboard.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                <span>Dashboard Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>Homepage</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="sidebar-group-title">Communication Modules</p>
+          <ul class="sidebar-list">
+            <li>
+              <a href="sign-to-text.html" class="sidebar-link" data-module-link="Sign Language to Text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 8-6 4 6 4V8Z" />
+                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                </svg>
+                <span>Sign Language to Text</span>
+              </a>
+            </li>
+            <li>
+              <a href="speech-to-text.html" class="sidebar-link" data-module-link="Speech to Text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+                <span>Speech to Text</span>
+              </a>
+            </li>
+            <li>
+              <a href="text-to-speech.html" class="sidebar-link" data-module-link="Text to Speech">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span>Text to Speech</span>
+              </a>
+            </li>
+            <li>
+              <a href="text-to-sign.html" class="sidebar-link" data-module-link="Text to Sign">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+                <span>Text to Sign</span>
+              </a>
+            </li>
+            <li>
+              <a href="sign-learning.html" class="sidebar-link" data-module-link="Sign Language Learning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span>Sign Language Learning</span>
+              </a>
+            </li>
+            <li>
+              <a href="emergency.html" class="sidebar-link sidebar-link--emergency" data-module-link="Emergency Communication">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <line x1="12" x2="12" y1="9" y2="13" />
+                  <line x1="12" x2="12.01" y1="17" y2="17" />
+                </svg>
+                <span>Emergency</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="sidebar-group-title">Account</p>
+          <ul class="sidebar-list">
+            <li>
+              <a href="profile.html" class="sidebar-link is-active" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Profile Settings</span>
+              </a>
+            </li>
+            <li>
+              <a href="login.html" class="sidebar-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  <polyline points="10 17 15 12 10 7" />
+                  <line x1="15" x2="3" y1="12" y2="12" />
+                </svg>
+                <span>Sign In / Switch User</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user" aria-label="Open User Profile">
+          <span class="user-avatar" id="sidebar-avatar-initials" aria-hidden="true">--</span>
+          <span class="user-meta">
+            <span class="user-name" id="sidebar-user-name">Loading User...</span>
+            <span class="user-role" id="sidebar-user-role">Verifying session</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-main">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar navigation" aria-expanded="false" aria-controls="dashboard-sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-title">
+            <h1>Profile Settings</h1>
+            <p>Manage your display profile, accessibility preferences, and account controls</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="a11y-toggle-btn" id="large-text-toggle" aria-pressed="false" aria-label="Toggle larger text size">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Large Text</span>
+          </button>
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+        </div>
+      </header>
+
+      <main class="dashboard-content" id="profile-main">
+        <!-- Hero Banner -->
+        <section class="tool-hero-card" aria-labelledby="profile-hero-title">
+          <div class="tool-hero-copy">
+            <span class="status-pill status-pill--info" id="profile-hero-badge">MySQL Account Session</span>
+            <h2 id="profile-hero-title">User Profile &amp; Account Workspace</h2>
+            <p>
+              View your authenticated SignConnect AI profile from MySQL, verify your active JWT session, adjust local UI preferences, or sign out securely.
+            </p>
+          </div>
+
+          <div class="tool-status-card" id="profile-status-card" role="status" aria-live="polite">
+            <span class="listening-dot" aria-hidden="true"></span>
+            <span id="profile-status-text">Verifying Session...</span>
+          </div>
+        </section>
+
+        <!-- Feedback Alert Banner -->
+        <div class="alert-banner alert-banner--info" id="profile-alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" x2="12" y1="8" y2="12" />
+            <line x1="12" x2="12.01" y1="16" y2="16" />
+          </svg>
+          <div>
+            <strong id="profile-alert-title">Profile Notice</strong>
+            <p id="profile-alert-message"></p>
+          </div>
+        </div>
+
+        <div class="profile-demo-note" id="profile-sync-note" role="note">
+          Profile overview, Full Name/avatar edits, accessibility preferences, and password changes are synced directly with your SignConnect AI MySQL account.
+        </div>
+
+        <!-- Profile Identity, Avatar & Edit Panel -->
+        <section class="card tool-panel" aria-labelledby="profile-overview-heading">
+          <div class="profile-header-card">
+            <div class="profile-identity">
+              <div class="profile-avatar-frame" aria-label="Profile avatar preview">
+                <img id="profile-avatar-img" class="profile-avatar-img" src="" alt="Preview of selected profile photo" hidden />
+                <span id="profile-avatar-initials" class="profile-avatar-initials" aria-hidden="true">--</span>
+              </div>
+
+              <div class="profile-identity-meta">
+                <h2 id="profile-overview-heading">
+                  <span id="profile-display-name">Loading profile...</span>
+                </h2>
+                <p class="profile-email-text" id="profile-display-email">Verifying authenticated user...</p>
+                <span class="status-pill status-pill--info" id="profile-account-badge">Verifying Session</span>
+              </div>
+            </div>
+
+            <div class="profile-header-actions">
+              <button type="button" class="btn btn-primary" id="edit-profile-btn" aria-expanded="false" aria-controls="profile-edit-panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                  <path d="m15 5 4 4" />
+                </svg>
+                <span>Edit Profile</span>
+              </button>
+              <button type="button" class="btn btn-danger" id="profile-logout-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" x2="9" y1="12" y2="12" />
+                </svg>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Account Information Readout -->
+          <div class="profile-info-grid" aria-label="Account Information">
+            <div class="profile-info-item">
+              <span class="profile-info-label">Account ID</span>
+              <span class="profile-info-value" id="info-account-id">--</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Member Since</span>
+              <span class="profile-info-value" id="info-member-since">--</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Preferred Sign Language</span>
+              <span class="profile-info-value" id="info-sign-pref">Indian Sign Language (ISL)</span>
+            </div>
+            <div class="profile-info-item">
+              <span class="profile-info-label">Sync Status</span>
+              <span class="profile-info-value" id="info-sync-status">Checking...</span>
+            </div>
+          </div>
+
+          <!-- Collapsible Edit Profile Form -->
+          <form class="profile-edit-panel" id="profile-edit-panel" novalidate hidden>
+            <div class="section-bar">
+              <div>
+                <h3>Edit Display Preview (Local Browser Only)</h3>
+                <p>Preview display name changes or a local avatar image in this browser session.</p>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field-group">
+                <label class="field-label" for="edit-full-name">
+                  <span>Full Name <span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  id="edit-full-name"
+                  class="field-control"
+                  value=""
+                  placeholder="Enter your full name"
+                  required
+                />
+                <span class="profile-field-error" id="edit-full-name-error" role="alert"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="edit-email-readonly">
+                  <span>Registered Email Address</span>
+                </label>
+                <input
+                  type="email"
+                  id="edit-email-readonly"
+                  class="field-control"
+                  value=""
+                  readonly
+                  aria-readonly="true"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Profile Photo Preview</span>
+              <div class="profile-photo-controls">
+                <input
+                  type="file"
+                  id="profile-photo-input"
+                  class="profile-file-input"
+                  accept="image/png,image/jpeg,image/webp"
+                />
+                <label for="profile-photo-input" class="btn btn-secondary btn-sm" tabindex="0">
+                  Choose Photo Preview
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="remove-photo-btn">
+                  Reset Avatar Initials
+                </button>
+                <span class="field-hint" id="photo-file-hint">PNG, JPG, or WebP up to 2 MB (previewed locally only).</span>
+              </div>
+              <span class="profile-field-error" id="profile-photo-error" role="alert"></span>
+            </div>
+
+            <div class="action-toolbar">
+              <button type="submit" class="btn btn-primary" id="save-profile-btn">
+                <span>Save Changes</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="cancel-profile-btn">
+                <span>Cancel</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Account Settings & Change Password Grid -->
+        <div class="profile-two-col">
+          <!-- Account Settings -->
+          <section class="card tool-panel" aria-labelledby="account-settings-heading">
+            <div class="section-bar">
+              <div>
+                <h2 id="account-settings-heading">Account Settings</h2>
+                <p>Accessibility and sign communication defaults (UI preview)</p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="setting-sign-language">
+                <span>Sign Language Standard</span>
+              </label>
+              <select id="setting-sign-language" class="field-control">
+                <option value="Indian Sign Language (ISL)" selected>Indian Sign Language (ISL)</option>
+                <option value="Fingerspelling A-Z">ISL Fingerspelling (A–Z)</option>
+              </select>
+            </div>
+
+            <div class="profile-setting-row">
+              <div>
+                <strong>Visual Feedback Toasts</strong>
+                <span>Display high-visibility visual notices for actions</span>
+              </div>
+              <label class="checkbox-toggle">
+                <input type="checkbox" id="setting-visual-alerts" checked />
+                <span>Enabled</span>
+              </label>
+            </div>
+
+            <div class="profile-setting-row">
+              <div>
+                <strong>High-Contrast Captions</strong>
+                <span>Emphasize borders and text readability in UI</span>
+              </div>
+              <label class="checkbox-toggle">
+                <input type="checkbox" id="setting-high-contrast" />
+                <span>Enable</span>
+              </label>
+            </div>
+
+            <div class="action-toolbar">
+              <button type="button" class="btn btn-navy" id="save-settings-btn">
+                <span>Save Preferences</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Change Password UI -->
+          <section class="card tool-panel" aria-labelledby="change-password-heading">
+            <div class="section-bar">
+              <div>
+                <h2 id="change-password-heading">Change Password</h2>
+                <p>Verify your current password to update your MySQL account password securely</p>
+              </div>
+            </div>
+
+            <form id="change-password-form" novalidate class="field-group">
+              <div class="field-group">
+                <label class="field-label" for="current-password">
+                  <span>Current Password <span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <div class="profile-password-wrap">
+                  <input type="password" id="current-password" class="field-control" placeholder="Enter current password" autocomplete="current-password" required />
+                  <button type="button" class="profile-eye-btn" data-toggle-pw="current-password" aria-label="Show current password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="profile-field-error" id="current-password-error" role="alert"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="new-password">
+                  <span>New Password <span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <div class="profile-password-wrap">
+                  <input type="password" id="new-password" class="field-control" placeholder="At least 8 characters" autocomplete="new-password" required />
+                  <button type="button" class="profile-eye-btn" data-toggle-pw="new-password" aria-label="Show new password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="profile-field-error" id="new-password-error" role="alert"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="confirm-new-password">
+                  <span>Confirm New Password <span class="form-required" aria-hidden="true">*</span></span>
+                </label>
+                <div class="profile-password-wrap">
+                  <input type="password" id="confirm-new-password" class="field-control" placeholder="Re-enter new password" autocomplete="new-password" required />
+                  <button type="button" class="profile-eye-btn" data-toggle-pw="confirm-new-password" aria-label="Show confirm new password" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="profile-field-error" id="confirm-new-password-error" role="alert"></span>
+              </div>
+
+              <div class="action-toolbar">
+                <button type="submit" class="btn btn-primary" id="update-password-btn">
+                  <span>Update Password (Preview)</span>
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Visual Feedback Toast -->
+  <div class="visual-toast" id="visual-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+    <span id="visual-toast-message"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

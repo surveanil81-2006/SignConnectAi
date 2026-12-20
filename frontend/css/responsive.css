@@ -1,0 +1,232 @@
+/* ==========================================================================
+   SignConnect AI – Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+/* Tablet & Small Laptop (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .about-grid,
+  .welcome-banner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .features-grid,
+  .steps-grid,
+  .modules-grid,
+  .learn-grid,
+  .em-actions-grid,
+  .monitor-summary-grid,
+  .monitor-clv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .em-phrase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .learn-grid--alphabet {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  /* Responsive Dashboard Sidebar Drawer */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close,
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding: 56px 0 64px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .features-grid,
+  .steps-grid,
+  .modules-grid,
+  .footer-grid,
+  .quick-access-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 12px 18px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .welcome-banner,
+  .profile-section-card,
+  .activity-card {
+    padding: 20px;
+  }
+
+  .profile-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-actions {
+    width: 100%;
+  }
+
+  .profile-actions .btn {
+    flex: 1;
+  }
+
+  .activity-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls-grid,
+  .controls-grid--three {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-hero-card,
+  .tool-panel {
+    padding: 20px;
+  }
+
+  .action-toolbar .btn {
+    flex: 1 1 auto;
+  }
+
+  .transcript-box {
+    font-size: 1.15rem;
+    min-height: 220px;
+  }
+
+  .tts-textarea {
+    font-size: 1.1rem;
+    min-height: 180px;
+  }
+
+  .camera-workspace-grid,
+  .landmark-summary-grid,
+  .profile-two-col,
+  .em-actions-grid,
+  .em-numbers-list,
+  .monitor-clv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitor-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .learn-grid--alphabet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .learn-search-row {
+    flex-direction: column;
+  }
+
+  .profile-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-header-actions {
+    width: 100%;
+  }
+
+  .profile-header-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .profile-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-info-grid,
+  .learn-grid,
+  .em-phrase-grid,
+  .monitor-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learn-grid--alphabet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-visual {
+    padding: 16px;
+  }
+
+  .visual-node {
+    padding: 12px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .a11y-toggle-btn span {
+    display: none;
+  }
+
+  .visual-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "hello.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "thank_you.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "friend.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "hospital.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "market.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "okay.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "school.mp4": {
+    "source_name": "AI4Bharat INCLUDE Dataset (via vidit031/isl-isolated-40words)",
+    "license": "CC BY 4.0",
+    "source_url": "https://zenodo.org/records/4010759"
+  },
+  "help.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "water.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "yes.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "no.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "please.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "sorry.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "good.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "good_morning.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "eat.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "drink.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "food.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "family.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "mother.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "medicine.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "emergency.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "police.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "name.gif": {
+    "source_name": "ISLRTC Indian Sign Language Dictionary (data.gov.in / MIT re-encode)",
+    "license": "MIT / ISLRTC Acknowledgement (Non-Commercial)",
+    "source_url": "https://huggingface.co/datasets/silentone0725/Indian_Sign_Language_Data.gov_Rencoded"
+  },
+  "a.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "b.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "c.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "d.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "e.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "f.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "g.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "h.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "i.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "j.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "k.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "l.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "m.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "n.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "o.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "p.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "q.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "r.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "s.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "t.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "u.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "v.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "w.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "x.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "y.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  },
+  "z.jpg": {
+    "source_name": "Ayesha Hannure et al. — Indian Sign Language Alphabet Dataset",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/ayesha-hannure/Indian-Sign-Language-dataset"
+  }
+}

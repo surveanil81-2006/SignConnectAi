@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to your SignConnect AI account to access sign language translation, speech captions, and accessible communication tools." />
+  <title>Login | SignConnect AI</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="auth-body" data-auth-page="login">
+  <a class="skip-link" href="#main-content">Skip to login form</a>
+
+  <!-- Shared Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="SignConnect AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+          </svg>
+        </span>
+        <span>SignConnect <span class="brand-accent">AI</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="login.html" class="nav-link is-active" aria-current="page">Login</a>
+        <a href="register.html" class="nav-link">Register</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="btn btn-primary">
+          <span>Create Account</span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="login.html" class="nav-link">Login</a>
+    <a href="register.html" class="nav-link">Create Account</a>
+  </div>
+
+  <main class="auth-main" id="main-content">
+    <div class="container">
+      <div class="auth-shell">
+        <aside class="auth-aside" aria-label="Account Benefits">
+          <div>
+            <span class="auth-badge">Accessible Smart Communication</span>
+            <h1>Welcome back to SignConnect AI</h1>
+            <p class="auth-aside-lead">
+              Sign in with your registered email and password to authenticate your session and jump straight into your communication tools.
+            </p>
+          </div>
+
+          <div class="auth-highlights">
+            <div class="auth-highlight-item">
+              <div class="auth-highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <div>
+                <strong>Secure JWT &amp; Salted Passwords</strong>
+                <span>Accounts are verified against MySQL with salted password hashing and signed session tokens.</span>
+              </div>
+            </div>
+
+            <div class="auth-highlight-item">
+              <div class="auth-highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <strong>Visual-First Accessibility</strong>
+                <span>Clear inline validation, keyboard navigation, and visible status banners for every action.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="auth-card" aria-labelledby="login-heading">
+          <div class="auth-card-header">
+            <h2 id="login-heading">Sign In to Your Account</h2>
+            <p>Enter your registered email and password below.</p>
+          </div>
+
+          <!-- Active Session Box (shown only after GET /api/user/profile verifies a valid JWT) -->
+          <div class="auth-session-card" id="auth-session-panel" hidden>
+            <div class="auth-session-meta">
+              <strong id="session-user-name"></strong>
+              <span id="session-user-email"></span>
+            </div>
+            <div class="auth-session-actions">
+              <a href="dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="logout-session-btn">Sign Out</button>
+            </div>
+          </div>
+
+          <!-- Form Status / Error Alert -->
+          <div class="auth-alert auth-alert--error" id="auth-alert" role="alert" hidden>
+            <strong id="auth-alert-title">Status</strong>
+            <p id="auth-alert-message"></p>
+          </div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="login-email">
+                Email Address <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="login-email-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="login-password">
+                Password <span class="form-required" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  class="form-input form-input--password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="login-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <span class="field-error" id="login-password-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg auth-submit-btn" id="login-submit-btn">
+              <span>Sign In</span>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Don't have an account yet?
+            <a href="register.html">Create a SignConnect AI account</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Visual Feedback Toast -->
+  <div class="visual-toast" id="visual-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+    <span id="visual-toast-message"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

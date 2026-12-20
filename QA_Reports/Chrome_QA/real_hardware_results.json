@@ -1,0 +1,99 @@
+{
+  "chrome_instance": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "user_data_dir": "C:\\Users\\Asus\\.gemini\\antigravity\\brain\\102ddd18-697a-4026-84c6-237fd40933c2\\scratch\\chrome_hw_profile",
+    "headless": false
+  },
+  "speaker_tts": {
+    "api_and_voices": {
+      "supported": true,
+      "voiceCount": 3,
+      "voices": [
+        "Microsoft David - English (United States) (en-US)",
+        "Microsoft Mark - English (United States) (en-US)",
+        "Microsoft Zira - English (United States) (en-US)"
+      ]
+    },
+    "empty_text_alert": {
+      "visible": true,
+      "title": "Empty Text Input",
+      "status": "Input Required"
+    },
+    "play_pause_resume_stop": {
+      "started_within_3s": true,
+      "after_speak": {
+        "startedByTimeoutCheck": true,
+        "speaking": true,
+        "pending": false,
+        "paused": false,
+        "status": "Speaking (en-IN)",
+        "alertVisible": false,
+        "alertTitle": "Empty Text Input",
+        "pauseDisabled": false,
+        "stopDisabled": false
+      },
+      "after_pause": {
+        "speaking": true,
+        "paused": true,
+        "status": "Paused",
+        "resumeDisabled": false
+      },
+      "after_resume": {
+        "speaking": true,
+        "paused": false,
+        "status": "Speaking (en-IN)"
+      },
+      "after_stop": {
+        "speaking": false,
+        "paused": false,
+        "status": "Stopped",
+        "stopDisabled": true
+      }
+    },
+    "long_text": {
+      "charCount": "699 characters",
+      "speaking": true,
+      "pending": false,
+      "status": "Speaking (en-IN)",
+      "alertTitle": null
+    }
+  },
+  "webcam_permissions": {
+    "environment": {
+      "isSecureContext": true,
+      "hasGetUserMedia": true,
+      "initialPermissionState": "prompt",
+      "videoInputCount": 1,
+      "backendStatus": "Backend Connected on port 5001 (MediaPipe 21 landmarks, max 2 hands)"
+    },
+    "permission_denied_ui": {
+      "alertVisible": true,
+      "alertTitle": "Camera Permission Denied",
+      "alertMessage": "Please allow webcam access in your browser site settings and click Start Camera again.",
+      "cameraStatus": "Camera Blocked"
+    }
+  },
+  "microphone_permissions": {
+    "environment": {
+      "isSecureContext": true,
+      "hasSpeechRecognition": true,
+      "initialPermissionState": "prompt",
+      "audioInputCount": 1
+    },
+    "permission_denied_ui": {
+      "alertVisible": true,
+      "alertTitle": "Microphone Permission Denied",
+      "alertMessage": "Microphone permission is blocked. Allow microphone access in your browser site settings and try again.",
+      "micStatusText": "Permission denied",
+      "sttStatusText": "Microphone Blocked"
+    },
+    "unsupported_browser_ui": {
+      "alertVisible": true,
+      "alertTitle": "Web Speech Recognition Not Supported",
+      "startBtnDisabled": true,
+      "sttStatusText": "Browser Unsupported"
+    }
+  },
+  "console_errors": [],
+  "page_errors": []
+}

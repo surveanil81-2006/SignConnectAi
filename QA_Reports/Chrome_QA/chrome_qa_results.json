@@ -1,0 +1,305 @@
+{
+  "backend_health": {
+    "ok": true,
+    "data": {
+      "service": "SignConnect AI Backend",
+      "success": true
+    }
+  },
+  "cdp_connection": {
+    "pid": 19196,
+    "browser": "Chrome/158.0.8127.108",
+    "protocol_version": "1.3",
+    "devtools_active_port_exists": false
+  },
+  "auth_flow": {
+    "register_redirect_url": "http://127.0.0.1:5001/login.html?registered=1",
+    "register_alert_text": "Account Created\n\nRegistration succeeded! Please sign in with your email and password.",
+    "session_panel_hidden_before_login": true,
+    "invalid_login_alert": "Login Failed\n\nInvalid email or password.",
+    "session_panel_hidden_after_invalid": true,
+    "login_redirect_url": "http://127.0.0.1:5001/dashboard.html",
+    "dashboard_user_name": "QA Chrome User",
+    "profile_display_name": "QA Chrome User",
+    "profile_email_matches": true,
+    "profile_status_text": "Session Verified",
+    "logout_redirect_url": "http://127.0.0.1:5001/login.html?auth=logged_out",
+    "token_cleared_after_logout": true,
+    "protected_profile_redirect_url": "http://127.0.0.1:5001/login.html?auth=required"
+  },
+  "pages": {
+    "profile.html": {
+      "desktop": {
+        "title": "Profile | SignConnect AI",
+        "url": "http://127.0.0.1:5001/profile.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 1
+      },
+      "mobile": {
+        "title": "Profile | SignConnect AI",
+        "url": "http://127.0.0.1:5001/profile.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 1
+      }
+    },
+    "index.html": {
+      "desktop": {
+        "title": "SignConnect AI \u2013 Smart Sign Language Communication System",
+        "url": "http://127.0.0.1:5001/index.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "SignConnect AI \u2013 Smart Sign Language Communication System",
+        "url": "http://127.0.0.1:5001/index.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "register.html": {
+      "desktop": {
+        "title": "Register | SignConnect AI",
+        "url": "http://127.0.0.1:5001/register.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Register | SignConnect AI",
+        "url": "http://127.0.0.1:5001/register.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "login.html": {
+      "desktop": {
+        "title": "Login | SignConnect AI",
+        "url": "http://127.0.0.1:5001/login.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Login | SignConnect AI",
+        "url": "http://127.0.0.1:5001/login.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "dashboard.html": {
+      "desktop": {
+        "title": "Dashboard | SignConnect AI",
+        "url": "http://127.0.0.1:5001/dashboard.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Dashboard | SignConnect AI",
+        "url": "http://127.0.0.1:5001/dashboard.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "sign-learning.html": {
+      "desktop": {
+        "title": "Sign Language Learning | SignConnect AI",
+        "url": "http://127.0.0.1:5001/sign-learning.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 44
+      },
+      "mobile": {
+        "title": "Sign Language Learning | SignConnect AI",
+        "url": "http://127.0.0.1:5001/sign-learning.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 44
+      }
+    },
+    "emergency.html": {
+      "desktop": {
+        "title": "Emergency Communication | SignConnect AI",
+        "url": "http://127.0.0.1:5001/emergency.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Emergency Communication | SignConnect AI",
+        "url": "http://127.0.0.1:5001/emergency.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "sign-to-text.html": {
+      "desktop": {
+        "title": "Sign to Text | SignConnect AI",
+        "url": "http://127.0.0.1:5001/sign-to-text.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Sign to Text | SignConnect AI",
+        "url": "http://127.0.0.1:5001/sign-to-text.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "text-to-sign.html": {
+      "desktop": {
+        "title": "Text to Sign | SignConnect AI",
+        "url": "http://127.0.0.1:5001/text-to-sign.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Text to Sign | SignConnect AI",
+        "url": "http://127.0.0.1:5001/text-to-sign.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "speech-to-text.html": {
+      "desktop": {
+        "title": "Speech to Text | SignConnect AI",
+        "url": "http://127.0.0.1:5001/speech-to-text.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Speech to Text | SignConnect AI",
+        "url": "http://127.0.0.1:5001/speech-to-text.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    },
+    "text-to-speech.html": {
+      "desktop": {
+        "title": "Text to Speech | SignConnect AI",
+        "url": "http://127.0.0.1:5001/text-to-speech.html",
+        "scrollWidth": 1351,
+        "clientWidth": 1351,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      },
+      "mobile": {
+        "title": "Text to Speech | SignConnect AI",
+        "url": "http://127.0.0.1:5001/text-to-speech.html",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflow": false,
+        "faviconLinkCount": 1,
+        "brokenVisibleImages": [],
+        "totalImages": 0
+      }
+    }
+  },
+  "interactions": {
+    "sign_learning": {
+      "search_A_visible_cards": 40,
+      "preview_modal_opened": true
+    },
+    "emergency": {
+      "displayed_message": "I need help.",
+      "tel_links_count": 15
+    },
+    "sign_to_text": {
+      "has_webcam_video": true,
+      "has_start_btn": true
+    },
+    "text_to_sign": {
+      "video_elements": 1,
+      "body_has_hello": true
+    },
+    "speech_to_text": {
+      "has_start_btn": true
+    },
+    "text_to_speech": {
+      "has_speak_btn": true
+    }
+  },
+  "cleanup": {
+    "cleaned": true,
+    "deleted_rows": 1
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_responses": []
+}
