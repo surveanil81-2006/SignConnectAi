@@ -98,6 +98,11 @@ class AuthWorkflowTests(unittest.TestCase):
                 full_name TEXT NOT NULL,
                 email TEXT NOT NULL UNIQUE,
                 password_hash TEXT NOT NULL,
+                phone_number TEXT NOT NULL DEFAULT '',
+                date_of_birth TEXT NOT NULL DEFAULT '',
+                gender TEXT NOT NULL DEFAULT '',
+                location TEXT NOT NULL DEFAULT '',
+                token_version INTEGER NOT NULL DEFAULT 1,
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
             """
@@ -119,6 +124,11 @@ class AuthWorkflowTests(unittest.TestCase):
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id INTEGER NOT NULL UNIQUE,
                 preferred_sign_language TEXT NOT NULL DEFAULT 'Indian Sign Language (ISL)',
+                preferred_language TEXT NOT NULL DEFAULT 'English',
+                text_size TEXT NOT NULL DEFAULT 'Medium',
+                notify_translation_alerts INTEGER NOT NULL DEFAULT 1,
+                notify_learning_reminders INTEGER NOT NULL DEFAULT 1,
+                notify_security_updates INTEGER NOT NULL DEFAULT 1,
                 visual_alerts INTEGER NOT NULL DEFAULT 1,
                 high_contrast INTEGER NOT NULL DEFAULT 0,
                 large_text INTEGER NOT NULL DEFAULT 0,

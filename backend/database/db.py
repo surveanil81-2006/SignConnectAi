@@ -114,6 +114,11 @@ def init_database():
                   `full_name` VARCHAR(120) NOT NULL,
                   `email` VARCHAR(255) NOT NULL,
                   `password_hash` VARCHAR(255) NOT NULL,
+                  `phone_number` VARCHAR(32) NOT NULL DEFAULT '',
+                  `date_of_birth` VARCHAR(20) NOT NULL DEFAULT '',
+                  `gender` VARCHAR(32) NOT NULL DEFAULT '',
+                  `location` VARCHAR(120) NOT NULL DEFAULT '',
+                  `token_version` INT UNSIGNED NOT NULL DEFAULT 1,
                   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                   PRIMARY KEY (`id`),
                   UNIQUE KEY `uq_users_email` (`email`)
@@ -141,6 +146,11 @@ def init_database():
                   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
                   `user_id` INT UNSIGNED NOT NULL,
                   `preferred_sign_language` VARCHAR(80) NOT NULL DEFAULT 'Indian Sign Language (ISL)',
+                  `preferred_language` VARCHAR(32) NOT NULL DEFAULT 'English',
+                  `text_size` VARCHAR(16) NOT NULL DEFAULT 'Medium',
+                  `notify_translation_alerts` TINYINT(1) NOT NULL DEFAULT 1,
+                  `notify_learning_reminders` TINYINT(1) NOT NULL DEFAULT 1,
+                  `notify_security_updates` TINYINT(1) NOT NULL DEFAULT 1,
                   `visual_alerts` TINYINT(1) NOT NULL DEFAULT 1,
                   `high_contrast` TINYINT(1) NOT NULL DEFAULT 0,
                   `large_text` TINYINT(1) NOT NULL DEFAULT 0,
@@ -174,6 +184,7 @@ def init_database():
                   `contact_name` VARCHAR(120) NOT NULL,
                   `contact_phone` VARCHAR(32) NOT NULL,
                   `medical_info` VARCHAR(255) NOT NULL DEFAULT '',
+                  `contacts_json` MEDIUMTEXT NULL,
                   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                   PRIMARY KEY (`id`),
                   UNIQUE KEY `uq_emergency_contacts_user` (`user_id`),
@@ -181,6 +192,36 @@ def init_database():
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 """
             )
+            additive_columns = [
+                ("users", "phone_number", "VARCHAR(32) NOT NULL DEFAULT '' AFTER `password_hash`"),
+                ("users", "date_of_birth", "VARCHAR(20) NOT NULL DEFAULT '' AFTER `phone_number`"),
+                ("users", "gender", "VARCHAR(32) NOT NULL DEFAULT '' AFTER `date_of_birth`"),
+                ("users", "location", "VARCHAR(120) NOT NULL DEFAULT '' AFTER `gender`"),
+                ("users", "token_version", "INT UNSIGNED NOT NULL DEFAULT 1 AFTER `location`"),
+                ("user_preferences", "preferred_language", "VARCHAR(32) NOT NULL DEFAULT 'English' AFTER `preferred_sign_language`"),
+                ("user_preferences", "text_size", "VARCHAR(16) NOT NULL DEFAULT 'Medium' AFTER `preferred_language`"),
+                ("user_preferences", "notify_translation_alerts", "TINYINT(1) NOT NULL DEFAULT 1 AFTER `text_size`"),
+                ("user_preferences", "notify_learning_reminders", "TINYINT(1) NOT NULL DEFAULT 1 AFTER `notify_translation_alerts`"),
+                ("user_preferences", "notify_security_updates", "TINYINT(1) NOT NULL DEFAULT 1 AFTER `notify_learning_reminders`"),
+                ("emergency_contacts", "contacts_json", "MEDIUMTEXT NULL AFTER `medical_info`"),
+            ]
+            for tbl_name, col_name, col_def in additive_columns:
+                cursor.execute(
+                    """
+                    SELECT COUNT(*) AS cnt
+                    FROM `INFORMATION_SCHEMA`.`COLUMNS`
+                    WHERE `TABLE_SCHEMA` = %s
+                      AND `TABLE_NAME` = %s
+                      AND `COLUMN_NAME` = %s
+                    """,
+                    (db_name, tbl_name, col_name),
+                )
+                col_row = cursor.fetchone()
+                has_col = int(col_row["cnt"] if isinstance(col_row, dict) else col_row[0]) > 0
+                if not has_col:
+                    cursor.execute(
+                        f"ALTER TABLE `{tbl_name}` ADD COLUMN `{col_name}` {col_def}"
+                    )
         conn.commit()
         _schema_initialized = True
     except pymysql.Error as exc:

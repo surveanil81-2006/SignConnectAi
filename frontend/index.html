@@ -3,16 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SignConnect AI – Smart Sign Language Communication System bridging communication between deaf, hard-of-hearing, and hearing users." />
-  <title>SignConnect AI – Smart Sign Language Communication System</title>
+  <meta name="description" content="SignConnect AI – Indian Sign Language (ISL) accessibility platform uniting MediaPipe hand landmark tracking, verified ISL demonstrations, speech-to-text, text-to-speech, and emergency communication." />
+  <title>SignConnect AI – Every Conversation, Effortlessly Understood</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body>
+<body class="stitch-home">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Header & Navigation Bar -->
+  <!-- Ambient Pastel Background Orbs -->
+  <div class="stitch-bg-orbs" aria-hidden="true">
+    <span class="stitch-orb stitch-orb--blue"></span>
+    <span class="stitch-orb stitch-orb--lavender"></span>
+    <span class="stitch-orb stitch-orb--indigo"></span>
+  </div>
+
+  <!-- 1. Sticky Glassmorphism Navigation Bar -->
   <header class="site-header" id="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand" aria-label="SignConnect AI Home">
@@ -29,14 +39,16 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#home" class="nav-link is-active">Home</a>
-        <a href="#features" class="nav-link">Features</a>
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#about" class="nav-link">About</a>
-        <a href="login.html" class="nav-link">Login</a>
+        <a href="#why-choose-us" class="nav-link">Why Choose Us</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="dashboard.html" class="btn btn-primary">
-          <span>Get Started</span>
+        <a href="login.html" class="btn stitch-btn-glass btn-sm">Login</a>
+        <a href="sign-to-text.html" class="btn stitch-btn-primary btn-sm">
+          <span>Try Live Camera</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
@@ -64,163 +76,196 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <a href="#home" class="nav-link">Home</a>
-    <a href="#features" class="nav-link">Features</a>
+    <a href="#capabilities" class="nav-link">Capabilities</a>
+    <a href="#how-it-works" class="nav-link">How It Works</a>
     <a href="#about" class="nav-link">About</a>
-    <a href="login.html" class="nav-link">Login</a>
+    <a href="#why-choose-us" class="nav-link">Why Choose Us</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
     <div class="mobile-drawer-actions">
-      <a href="dashboard.html" class="btn btn-primary btn-lg">Get Started</a>
+      <a href="sign-to-text.html" class="btn stitch-btn-primary btn-lg">Try Live Camera</a>
+      <a href="login.html" class="btn stitch-btn-glass btn-lg">Login</a>
+      <a href="register.html" class="btn stitch-btn-glass btn-lg">Create Account</a>
     </div>
   </div>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-            <span>Accessible Smart Communication Platform</span>
+    <!-- 2, 3, 4, 5, 6. Hero Section + Right Sign-Language Illustration + Live Caption Preview + 3 Compact Info Cards -->
+    <section class="stitch-hero" id="home">
+      <div class="container stitch-hero-grid">
+        <div class="stitch-hero-content">
+          <div class="stitch-pill">
+            <span class="stitch-pill-dot" aria-hidden="true"></span>
+            <span>Indian Sign Language (ISL) Accessibility Platform</span>
           </div>
 
-          <h1 class="hero-title">
-            Breaking Communication Barriers <span>with AI</span>
+          <h1 class="stitch-hero-title">
+            Every Conversation, <span>Effortlessly Understood</span>
           </h1>
 
-          <p class="hero-description">
-            Connect, communicate and understand through intelligent sign language technology.
+          <p class="stitch-hero-description">
+            Connect deaf, hard-of-hearing, and hearing individuals through real-time webcam hand-landmark detection, 50 verified Indian Sign Language (ISL) visual demonstrations, live speech captioning, and instant text-to-speech playback.
           </p>
 
-          <div class="hero-actions">
-            <a href="dashboard.html" class="btn btn-primary btn-lg">
-              <span>Get Started</span>
+          <!-- 3. Main Call-to-Action Buttons -->
+          <div class="stitch-hero-actions">
+            <a href="sign-to-text.html" class="btn stitch-btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Try Live Camera</span>
+            </a>
+            <a href="dashboard.html" class="btn stitch-btn-glass btn-lg">
+              <span>Open Dashboard</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <a href="#features" class="btn btn-outline-light btn-lg">
-              <span>Explore Features</span>
-            </a>
           </div>
 
-          <div class="hero-highlights" aria-label="Accessibility highlights">
-            <div class="hero-highlight-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <span>Visual-First Interface</span>
-            </div>
-            <div class="hero-highlight-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M17 14V2" />
-                <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
-              </svg>
-              <span>Two-Way Sign &amp; Speech</span>
-            </div>
-            <div class="hero-highlight-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-              </svg>
-              <span>Emergency Ready</span>
-            </div>
+          <!-- 6. Three Compact Information Cards (Verified Facts Only) -->
+          <div class="stitch-compact-grid" aria-label="Verified Platform Highlights">
+            <article class="glass-card stitch-compact-card">
+              <span class="stitch-compact-label">Hand Tracking</span>
+              <strong>21 Landmarks</strong>
+              <p>Dual-hand MediaPipe webcam point tracking</p>
+            </article>
+            <article class="glass-card stitch-compact-card">
+              <span class="stitch-compact-label">ISL Library</span>
+              <strong>50 Verified Assets</strong>
+              <p>26 A–Z letters &amp; 24 common ISL words</p>
+            </article>
+            <article class="glass-card stitch-compact-card">
+              <span class="stitch-compact-label">Speech APIs</span>
+              <strong>3 Voice Languages</strong>
+              <p>English, Hindi &amp; Marathi browser speech</p>
+            </article>
           </div>
         </div>
 
-        <!-- Visual Communication Pipeline Card -->
-        <aside class="hero-visual" aria-label="SignConnect AI Communication Overview">
-          <div class="visual-header">
-            <div class="visual-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="18" height="14" x="3" y="5" rx="2" />
-                <path d="M7 15h4" />
-                <path d="M15 15h2" />
-                <path d="M7 11h2" />
-                <path d="M13 11h4" />
+        <!-- 4 & 5. Right Column: Attractive Sign-Language Illustration + Live Caption Preview Card -->
+        <div class="stitch-hero-visual">
+          <div class="glass-card stitch-illustration-card">
+            <div class="stitch-illustration-top">
+              <span class="stitch-chip stitch-chip--purple">ISL Hand Landmark Pipeline</span>
+              <span class="stitch-chip stitch-chip--blue">MediaPipe Ready</span>
+            </div>
+
+            <!-- Custom Sign-Language & 21-Point Hand Constellation Illustration -->
+            <div class="stitch-svg-stage" role="img" aria-label="Illustration of Indian Sign Language hand gesture with 21 hand tracking landmark points and visual communication waves">
+              <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="stageOrb" x1="40" y1="20" x2="380" y2="250" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#DBEAFE" />
+                    <stop offset="55%" stop-color="#E7E3FF" />
+                    <stop offset="100%" stop-color="#C7D2FE" />
+                  </linearGradient>
+                  <linearGradient id="handFill" x1="150" y1="50" x2="270" y2="230" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+
+                <rect x="16" y="14" width="388" height="242" rx="24" fill="url(#stageOrb)" fill-opacity="0.72" stroke="#FFFFFF" stroke-width="2" />
+
+                <!-- Soft Wave Arcs -->
+                <path d="M58 148C58 104 92 68 134 62" stroke="#8B5CF6" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8" />
+                <path d="M362 122C362 168 326 204 282 210" stroke="#2563EB" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8" />
+                <circle cx="90" cy="82" r="24" fill="#FFFFFF" fill-opacity="0.65" />
+                <circle cx="332" cy="186" r="20" fill="#8B5CF6" fill-opacity="0.16" />
+
+                <!-- Stylized Expressive Hand Silhouette -->
+                <path d="M180 226V165L151 140C145 135 145 126 151 121C156 116 165 116 170 122L185 138V82C185 75 190 70 197 70C204 70 209 75 209 82V124H214V66C214 59 220 54 226 54C233 54 238 59 238 66V124H244V74C244 67 249 62 256 62C263 62 268 67 268 74V128H273V94C273 88 278 83 284 83C290 83 295 88 295 94V164C295 194 274 218 245 224L240 226H180Z" fill="url(#handFill)" fill-opacity="0.16" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round" />
+
+                <!-- Landmark Skeleton Connections -->
+                <path d="M214 212L188 186L169 156L158 130" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M214 212L197 148L197 110L197 80" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M214 212L226 144L226 98L226 64" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M214 212L256 148L256 104L256 72" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M214 212L284 156L284 120L284 94" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M197 148L226 144L256 148L284 156" stroke="#6366F1" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Wrist & Landmark Nodes -->
+                <circle cx="214" cy="212" r="6" fill="#142B5C" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="188" cy="186" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="169" cy="156" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="158" cy="130" r="5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+
+                <circle cx="197" cy="148" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="197" cy="110" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="197" cy="80" r="5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+
+                <circle cx="226" cy="144" r="4.5" fill="#6366F1" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="226" cy="98" r="4.5" fill="#6366F1" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="226" cy="64" r="5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+
+                <circle cx="256" cy="148" r="4.5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="256" cy="104" r="4.5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="256" cy="72" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+
+                <circle cx="284" cy="156" r="4.5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="284" cy="120" r="4.5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="284" cy="94" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+
+                <!-- Mini UI Pill Badges -->
+                <rect x="28" y="28" width="124" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.92" />
+                <circle cx="44" cy="44" r="5" fill="#2563EB" />
+                <text x="56" y="48" fill="#142B5C" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700">21 Key Points</text>
+
+                <rect x="276" y="206" width="114" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.92" />
+                <circle cx="292" cy="222" r="5" fill="#8B5CF6" />
+                <text x="304" y="226" fill="#142B5C" font-family="Instrument Sans, sans-serif" font-size="11.5" font-weight="700">ISL Focus</text>
               </svg>
-              <span>Unified Communication Suite</span>
-            </div>
-            <span class="visual-badge">6 Core Modules</span>
-          </div>
-
-          <div class="visual-flow">
-            <div class="visual-node">
-              <div class="visual-node-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m22 8-6 4 6 4V8Z" />
-                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
-                </svg>
-              </div>
-              <div class="visual-node-text">
-                <h3>Sign Language Recognition</h3>
-                <p>Translate hand gestures into clear, readable text.</p>
-              </div>
             </div>
 
-            <div class="visual-node">
-              <div class="visual-node-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" x2="12" y1="19" y2="22" />
-                </svg>
+            <!-- 5. Live Caption Preview Card -->
+            <div class="stitch-caption-preview" aria-label="Live Caption Workspace Preview">
+              <div class="stitch-caption-header">
+                <div class="stitch-caption-title">
+                  <span class="stitch-live-dot" aria-hidden="true"></span>
+                  <strong>Live Caption Preview</strong>
+                </div>
+                <span class="stitch-caption-tag">Workspace Sample</span>
               </div>
-              <div class="visual-node-text">
-                <h3>Speech &amp; Text Accessibility</h3>
-                <p>Convert spoken words to captions and text to speech.</p>
-              </div>
-            </div>
-
-            <div class="visual-node">
-              <div class="visual-node-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-              </div>
-              <div class="visual-node-text">
-                <h3>Learning &amp; Emergency Support</h3>
-                <p>Practice everyday signs and trigger rapid visual alerts.</p>
+              <p class="stitch-caption-line">
+                “Hello! Welcome to SignConnect AI — speak for instant captions or practice ISL signs step by step.”
+              </p>
+              <div class="stitch-caption-footer">
+                <span>Supports English, Hindi &amp; Marathi Web Speech</span>
+                <a href="speech-to-text.html">Open Captions →</a>
               </div>
             </div>
           </div>
-
-          <div class="visual-footer">
-            <span>Designed for deaf &amp; hard-of-hearing users</span>
-            <a href="dashboard.html" class="status-pill status-pill--info">Open Workspace →</a>
-          </div>
-        </aside>
+        </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="section" id="features">
+    <!-- 7. Core Capabilities Section (Four Feature Cards) -->
+    <section class="stitch-section" id="capabilities">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-badge">Core Capabilities</span>
-          <h2 class="section-title">Six Modules Built for Everyday Accessibility</h2>
+          <span class="stitch-section-badge">Core Capabilities</span>
+          <h2 class="section-title">Accessible Tools Built for Daily ISL Communication</h2>
           <p class="section-subtitle">
-            Every tool in SignConnect AI is crafted with high-contrast visuals, large interactive targets, and intuitive workflows.
+            Connect directly to every working SignConnect AI workspace—from camera landmark extraction and verified ISL animations to voice accessibility and emergency assistance.
           </p>
         </div>
 
-        <div class="features-grid">
-          <!-- Feature 1 -->
-          <article class="card feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
+        <div class="stitch-grid-4">
+          <article class="glass-card stitch-feature-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m22 8-6 4 6 4V8Z" />
                 <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
               </svg>
             </div>
-            <h3>Sign Language to Text</h3>
+            <h3>Sign-to-Text Camera</h3>
             <p>
-              Capture hand gestures through a camera interface and display clear, readable text transcripts for hearing participants.
+              Live browser webcam tracking detects up to two hands and 21 landmarks per hand via MediaPipe, plus ISL dataset collection tools while gesture model training is in progress.
             </p>
-            <a href="sign-to-text.html" class="feature-link">
-              <span>Open Sign to Text</span>
+            <a href="sign-to-text.html" class="stitch-card-link">
+              <span>Launch Camera</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -228,53 +273,8 @@
             </a>
           </article>
 
-          <!-- Feature 2 -->
-          <article class="card feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                <line x1="12" x2="12" y1="19" y2="22" />
-              </svg>
-            </div>
-            <h3>Speech to Text</h3>
-            <p>
-              Convert spoken conversations into large, high-contrast live captions so deaf and hard-of-hearing users never miss a word.
-            </p>
-            <a href="speech-to-text.html" class="feature-link">
-              <span>Open Speech to Text</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Feature 3 -->
-          <article class="card feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-              </svg>
-            </div>
-            <h3>Text to Speech</h3>
-            <p>
-              Type messages or select quick phrases and broadcast clear spoken audio with visual confirmation indicators.
-            </p>
-            <a href="text-to-speech.html" class="feature-link">
-              <span>Open Text to Speech</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Feature 4 -->
-          <article class="card feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
+          <article class="glass-card stitch-feature-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--purple" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
                 <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
@@ -282,12 +282,12 @@
                 <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
               </svg>
             </div>
-            <h3>Text to Sign</h3>
+            <h3>Text-to-Sign ISL</h3>
             <p>
-              Enter written text to view corresponding sign language animations and step-by-step gesture sequences.
+              Converts typed English words and phrases into 50 verified Indian Sign Language videos, GIFs, and A–Z fingerspelling sequences with playback controls.
             </p>
-            <a href="text-to-sign.html" class="feature-link">
-              <span>Open Text to Sign</span>
+            <a href="text-to-sign.html" class="stitch-card-link">
+              <span>Convert Text to Sign</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -295,83 +295,75 @@
             </a>
           </article>
 
-          <!-- Feature 5 -->
-          <article class="card feature-card reveal">
-            <div class="feature-icon" aria-hidden="true">
+          <article class="glass-card stitch-feature-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+            </div>
+            <h3>Speech &amp; Voice Bridge</h3>
+            <p>
+              Real-time browser Speech-to-Text captions and Text-to-Speech audio synthesis with speed, pause, and voice options in English, Hindi, and Marathi.
+            </p>
+            <div class="stitch-dual-links">
+              <a href="speech-to-text.html" class="stitch-card-link">Speech to Text →</a>
+              <a href="text-to-speech.html" class="stitch-card-link">Text to Speech →</a>
+            </div>
+          </article>
+
+          <article class="glass-card stitch-feature-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--rose" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
               </svg>
             </div>
-            <h3>Sign Language Learning</h3>
+            <h3>ISL Learning &amp; Emergency</h3>
             <p>
-              Build sign language vocabulary through structured lessons, visual guides, and guided practice modules.
+              Browse and practice 50 ISL signs by category with progress tracking, or open high-contrast urgent phrase cards and Indian helplines (112, 108, 101, 100).
             </p>
-            <a href="sign-learning.html" class="feature-link">
-              <span>Start Learning</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Feature 6 -->
-          <article class="card feature-card feature-card--emergency reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                <line x1="12" x2="12" y1="9" y2="13" />
-                <line x1="12" x2="12.01" y1="17" y2="17" />
-              </svg>
+            <div class="stitch-dual-links">
+              <a href="sign-learning.html" class="stitch-card-link">Sign Learning →</a>
+              <a href="emergency.html" class="stitch-card-link">Emergency Aid →</a>
             </div>
-            <h3>Emergency Communication</h3>
-            <p>
-              Access one-tap urgent phrase cards and high-visibility emergency alerts designed for critical moments.
-            </p>
-            <a href="emergency.html" class="feature-link">
-              <span>Open Emergency Aid</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- How It Works Section -->
-    <section class="section section-alt" id="how-it-works">
+    <!-- 8. How SignConnect AI Works (Light Lavender Section: Capture -> Interpret -> Connect) -->
+    <section class="stitch-section stitch-section--lavender" id="how-it-works">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-badge">How It Works</span>
-          <h2 class="section-title">Seamless Two-Way Communication in 3 Simple Steps</h2>
+          <span class="stitch-section-badge stitch-section-badge--purple">Workflow</span>
+          <h2 class="section-title">How SignConnect AI Works</h2>
           <p class="section-subtitle">
-            Built to reduce friction so every user can express and understand ideas effortlessly across sign, speech, and text.
+            Three clear steps designed for visual clarity and low-friction communication across sign, voice, and written text.
           </p>
         </div>
 
-        <div class="steps-grid">
-          <article class="card step-card reveal">
-            <div class="step-top">
-              <span class="step-number">01</span>
-              <span class="step-icon" aria-hidden="true">
+        <div class="stitch-steps-grid">
+          <article class="glass-card stitch-step-card reveal">
+            <div class="stitch-step-head">
+              <span class="stitch-step-num">01</span>
+              <span class="stitch-icon-box stitch-icon-box--blue" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m22 8-6 4 6 4V8Z" />
                   <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
                 </svg>
               </span>
             </div>
-            <h3>Capture Sign, Voice, or Text</h3>
+            <h3>Capture</h3>
             <p>
-              Choose your preferred communication input—use your webcam for hand gestures, a microphone for speech, or a keyboard for quick typing.
+              Start your webcam for hand gesture frames, enable your microphone for live speech transcription, or enter English words and phrases.
             </p>
           </article>
 
-          <article class="card step-card reveal">
-            <div class="step-top">
-              <span class="step-number">02</span>
-              <span class="step-icon" aria-hidden="true">
+          <article class="glass-card stitch-step-card reveal">
+            <div class="stitch-step-head">
+              <span class="stitch-step-num">02</span>
+              <span class="stitch-icon-box stitch-icon-box--purple" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="4" width="16" height="16" rx="2" />
                   <rect x="9" y="9" width="6" height="6" />
@@ -386,99 +378,176 @@
                 </svg>
               </span>
             </div>
-            <h3>Intelligent Translation Pipeline</h3>
+            <h3>Interpret</h3>
             <p>
-              SignConnect AI routes the input through dedicated hand-tracking, sign classification, and speech-language processing modules.
+              MediaPipe extracts 21 normalized 3D landmarks per hand, Text-to-Sign matches verified ISL assets, and browser speech APIs process audio clearly.
             </p>
           </article>
 
-          <article class="card step-card reveal">
-            <div class="step-top">
-              <span class="step-number">03</span>
-              <span class="step-icon" aria-hidden="true">
+          <article class="glass-card stitch-step-card reveal">
+            <div class="stitch-step-head">
+              <span class="stitch-step-num">03</span>
+              <span class="stitch-icon-box stitch-icon-box--indigo" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
               </span>
             </div>
-            <h3>Clear, Accessible Output</h3>
+            <h3>Connect</h3>
             <p>
-              Receive high-contrast text captions, natural voice playback, or visual sign animations—backed by clear visual status cues.
+              Deliver readable captions, sequential ISL sign videos and letters, natural voice playback, or large-font emergency communication cards.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-content reveal">
-          <span class="section-badge">About SignConnect AI</span>
-          <h2 class="section-title">Empowering Inclusive Everyday Conversations</h2>
+    <!-- 9. About SignConnect AI Section -->
+    <section class="stitch-section" id="about">
+      <div class="container stitch-about-grid">
+        <div class="stitch-about-copy reveal">
+          <span class="stitch-section-badge">About SignConnect AI</span>
+          <h2 class="section-title">Practical Indian Sign Language Technology Built with Transparency</h2>
           <p>
-            SignConnect AI is a Smart Sign Language Communication System created as a final-year TYBSc Computer Science project to make everyday interaction accessible for deaf, hard-of-hearing, and hearing communities.
+            SignConnect AI is a final-year TYBSc Computer Science project focused on reducing communication barriers between deaf, hard-of-hearing, and hearing people through accessible web software.
           </p>
           <p>
-            By uniting sign-to-text recognition, speech-to-text captioning, text-to-speech playback, text-to-sign visualization, interactive sign learning, and rapid emergency communication in one unified workspace, the platform removes barriers across classrooms, clinics, workplaces, and daily life.
+            Instead of unverified claims, the platform pairs genuine MediaPipe hand-landmark tracking and an authentic 50-asset Indian Sign Language (ISL) library with browser Web Speech tools, JWT authentication, and MySQL-backed user persistence.
           </p>
-          <div class="about-actions">
-            <a href="dashboard.html" class="btn btn-navy btn-lg">Launch Dashboard</a>
-            <a href="register.html" class="btn btn-secondary btn-lg">Create Account</a>
+          <div class="stitch-about-actions">
+            <a href="dashboard.html" class="btn stitch-btn-primary btn-lg">Explore Workspace</a>
+            <a href="register.html" class="btn stitch-btn-glass btn-lg">Create Account</a>
           </div>
         </div>
 
-        <div class="about-pillars">
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
+        <div class="stitch-about-cards">
+          <article class="glass-card stitch-pillar-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
             </div>
             <div>
-              <h3>Visual Clarity First</h3>
-              <p>High-contrast navy and white surfaces, generous typography, and clear visual feedback replace audio-only cues.</p>
+              <h3>Verified ISL Content</h3>
+              <p>Sign assets are attributed to AI4Bharat INCLUDE, ISLRTC Official ISL Dictionary, and the ISL Alphabet Dataset—never fabricated.</p>
             </div>
           </article>
 
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-                <line x1="9" x2="9.01" y1="9" y2="9" />
-                <line x1="15" x2="15.01" y1="9" y2="9" />
-              </svg>
-            </div>
-            <div>
-              <h3>Human-Centered Usability</h3>
-              <p>Large touch-friendly controls and consistent layouts ensure effortless navigation across desktop, tablet, and mobile.</p>
-            </div>
-          </article>
-
-          <article class="card pillar-card reveal">
-            <div class="pillar-icon" aria-hidden="true">
+          <article class="glass-card stitch-pillar-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--purple" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
             </div>
             <div>
-              <h3>Modular Architecture</h3>
-              <p>Clean separation between frontend accessibility tools, backend APIs, and AI sign-language pipelines.</p>
+              <h3>Honest AI Pipeline</h3>
+              <p>Hand detection reports 21 landmarks/hand live; custom gesture classification stays cleanly gated until real 126-feature ISL sessions pass validation.</p>
+            </div>
+          </article>
+
+          <article class="glass-card stitch-pillar-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="14" x="3" y="5" rx="2" />
+                <path d="M7 15h4" />
+                <path d="M15 15h2" />
+                <path d="M7 11h6" />
+              </svg>
+            </div>
+            <div>
+              <h3>Full-Stack Architecture</h3>
+              <p>Modular HTML/CSS/JS frontend paired with a Python Flask API, OpenCV, MediaPipe, JWT revocation, and MySQL database storage.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- 10. Why Choose Us Section (Light Lavender Section with 4 Cards) -->
+    <section class="stitch-section stitch-section--lavender" id="why-choose-us">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="stitch-section-badge stitch-section-badge--purple">Why Choose Us</span>
+          <h2 class="section-title">Designed Around Clarity, Accessibility, and Reliability</h2>
+          <p class="section-subtitle">
+            Every visual detail and workflow prioritizes ease of reading, responsive controls, and dependable engineering.
+          </p>
+        </div>
+
+        <div class="stitch-grid-4">
+          <article class="glass-card stitch-why-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>ISL-First Vocabulary</h3>
+            <p>Focused specifically on Indian Sign Language letters (A–Z) and 24 high-utility everyday words.</p>
+          </article>
+
+          <article class="glass-card stitch-why-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <h3>High-Contrast UI</h3>
+            <p>Deep navy typography on pastel glass cards, large touch buttons, and optional Large Text accessibility support.</p>
+          </article>
+
+          <article class="glass-card stitch-why-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              </svg>
+            </div>
+            <h3>No Paid Speech Keys</h3>
+            <p>Speech-to-Text and Text-to-Speech leverage built-in browser Web Speech APIs across English, Hindi, and Marathi.</p>
+          </article>
+
+          <article class="glass-card stitch-why-card reveal">
+            <div class="stitch-icon-box stitch-icon-box--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3>Secure User Data</h3>
+            <p>Protected authentication with scrypt password hashing, JWT token revocation, and parameterized MySQL queries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Large Final CTA Section -->
+    <section class="stitch-section stitch-cta-section">
+      <div class="container">
+        <div class="glass-card stitch-final-cta reveal">
+          <span class="stitch-section-badge stitch-section-badge--purple">Start Communicating</span>
+          <h2>Ready to Explore SignConnect AI?</h2>
+          <p>
+            Test real-time MediaPipe hand landmark tracking, convert text into verified Indian Sign Language demonstrations, or sign in to sync your learning progress and emergency contacts.
+          </p>
+          <div class="stitch-cta-actions">
+            <a href="sign-to-text.html" class="btn stitch-btn-primary btn-lg">Try Live Camera</a>
+            <a href="dashboard.html" class="btn stitch-btn-glass btn-lg">Open Dashboard</a>
+            <a href="register.html" class="btn stitch-btn-outline-navy btn-lg">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer" id="contact">
+  <!-- 12. Professional Glass Footer -->
+  <footer class="stitch-footer" id="contact">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
+      <div class="stitch-footer-grid">
+        <div class="stitch-footer-brand">
           <a href="index.html" class="brand" aria-label="SignConnect AI">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -491,58 +560,48 @@
             <span>SignConnect <span class="brand-accent">AI</span></span>
           </a>
           <p>
-            Smart Sign Language Communication System designed to make conversations inclusive, clear, and accessible for everyone.
+            Smart Indian Sign Language Communication System crafted for accessible, visual-first everyday conversations.
           </p>
         </div>
 
-        <div class="footer-col">
-          <h3>About</h3>
-          <ul class="footer-links">
+        <div class="stitch-footer-col">
+          <h3>Explore</h3>
+          <ul class="stitch-footer-links">
             <li><a href="#home">Home</a></li>
-            <li><a href="#about">Our Purpose</a></li>
+            <li><a href="#capabilities">Core Capabilities</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#about">About Project</a></li>
+            <li><a href="#why-choose-us">Why Choose Us</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h3>Features</h3>
-          <ul class="footer-links">
+        <div class="stitch-footer-col">
+          <h3>Modules</h3>
+          <ul class="stitch-footer-links">
             <li><a href="sign-to-text.html">Sign Language to Text</a></li>
+            <li><a href="text-to-sign.html">Text to Sign (ISL)</a></li>
             <li><a href="speech-to-text.html">Speech to Text</a></li>
             <li><a href="text-to-speech.html">Text to Speech</a></li>
-            <li><a href="text-to-sign.html">Text to Sign</a></li>
             <li><a href="sign-learning.html">Sign Language Learning</a></li>
             <li><a href="emergency.html">Emergency Communication</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h3>Contact</h3>
-          <ul class="footer-links">
-            <li class="footer-contact-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              <span>support@signconnect.ai</span>
-            </li>
-            <li class="footer-contact-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>TYBSc Computer Science Project</span>
-            </li>
+        <div class="stitch-footer-col">
+          <h3>Account &amp; Info</h3>
+          <ul class="stitch-footer-links">
+            <li><a href="dashboard.html">Workspace Dashboard</a></li>
             <li><a href="login.html">User Login</a></li>
             <li><a href="register.html">Register Account</a></li>
+            <li><a href="profile.html">User Profile</a></li>
+            <li class="stitch-footer-meta">TYBSc Computer Science Project</li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="stitch-footer-bottom">
         <p>&copy; 2026 SignConnect AI. All rights reserved.</p>
-        <p>Built with accessibility-first design principles.</p>
+        <p>Focused on Indian Sign Language (ISL) accessibility.</p>
       </div>
     </div>
   </footer>

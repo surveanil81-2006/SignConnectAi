@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SignConnect AI Two-Way Communication – Communicate seamlessly using Indian Sign Language, speech recognition, text, and text-to-speech." />
+  <title>Two-Way Communication | SignConnect AI</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dashboard-body stitch-dashboard stitch-twoway-page">
+  <a class="skip-link" href="#twoway-main">Skip to Two-Way Communication workspace</a>
+
+  <div class="dashboard-shell">
+    <!-- Fixed Left Glassmorphism Sidebar -->
+    <aside class="sidebar stitch-sidebar" id="dashboard-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="SignConnect AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </span>
+          <span>SignConnect <span class="brand-accent">AI</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav stitch-sidebar-nav" aria-label="Sidebar Links">
+        <ul class="sidebar-list stitch-sidebar-list">
+          <li>
+            <a href="dashboard.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Sign-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-sign.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Sign">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <span>Text-to-Sign</span>
+            </a>
+          </li>
+          <li>
+            <a href="speech-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Speech-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span>Speech-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-speech.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Speech">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Text-to-Speech</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-learning.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign Learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Sign Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="two-way-communication.html" class="sidebar-link stitch-sidebar-link is-active" aria-current="page" data-module-link="Two-Way Communication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Two-Way Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="translation-history.html" class="sidebar-link stitch-sidebar-link" data-module-link="Translation History">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <span>Translation History</span>
+            </a>
+          </li>
+          <li>
+            <a href="emergency.html" class="sidebar-link stitch-sidebar-link sidebar-link--emergency" data-module-link="Emergency Assistance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" x2="12" y1="9" y2="13" />
+                <line x1="12" x2="12.01" y1="17" y2="17" />
+              </svg>
+              <span>Emergency Assistance</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer stitch-sidebar-footer">
+        <button type="button" class="sidebar-link stitch-sidebar-link stitch-logout-btn" id="dashboard-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-main stitch-dashboard-main">
+      <!-- Topbar -->
+      <header class="topbar stitch-topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-label="Open sidebar navigation"
+            aria-expanded="false"
+            aria-controls="dashboard-sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-title stitch-topbar-title">
+            <h1 id="twoway-page-heading">Two-Way Communication</h1>
+            <p>Communicate seamlessly using sign language, text and speech.</p>
+          </div>
+        </div>
+
+        <div class="stitch-topbar-right">
+          <button
+            type="button"
+            class="a11y-toggle-btn stitch-a11y-btn"
+            id="large-text-toggle"
+            aria-pressed="false"
+            aria-label="Toggle larger text size"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Large Text</span>
+          </button>
+
+          <button type="button" class="stitch-icon-btn" id="dashboard-notify-btn" aria-label="Show workspace notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="stitch-notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <a href="profile.html" class="stitch-user-pill" aria-label="Open User Profile">
+            <span class="stitch-user-avatar" id="topbar-user-avatar" aria-hidden="true">SC</span>
+            <span class="stitch-user-meta">
+              <strong id="topbar-user-name">Guest Communicator</strong>
+              <span id="topbar-user-email">ISL Workspace</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content stitch-dash-content" id="twoway-main">
+        <!-- Error / Permission Notice Banner -->
+        <div class="alert-banner alert-banner--error" id="twoway-alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" x2="12" y1="8" y2="12" />
+            <line x1="12" x2="12.01" y1="16" y2="16" />
+          </svg>
+          <div>
+            <strong id="twoway-alert-title">Communication Notice</strong>
+            <p id="twoway-alert-message"></p>
+          </div>
+        </div>
+
+        <!-- 3. Communication Mode & 4. Language Settings Row -->
+        <div class="stitch-twoway-top-grid">
+          <!-- 3. Communication Mode Card -->
+          <section class="stitch-glass-card stitch-sign-card" aria-labelledby="mode-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="mode-heading">Communication Mode</h2>
+                <p class="stitch-card-sub">Switch between Sign, Speech, and Spoken Audio workflows</p>
+              </div>
+              <span class="status-pill status-pill--info" id="active-mode-badge">Active: Sign to Text</span>
+            </div>
+
+            <div class="stitch-mode-grid" role="group" aria-label="Select Communication Mode">
+              <button type="button" class="stitch-mode-card is-selected" data-mode="sign-to-text" id="mode-card-sign" aria-pressed="true">
+                <strong>Sign to Text</strong>
+                <span>Live camera MediaPipe 21-landmark detection</span>
+              </button>
+              <button type="button" class="stitch-mode-card" data-mode="speech-to-text" id="mode-card-speech" aria-pressed="false">
+                <strong>Speech to Text</strong>
+                <span>Microphone Web Speech live captioning</span>
+              </button>
+              <button type="button" class="stitch-mode-card" data-mode="text-to-speech" id="mode-card-tts" aria-pressed="false">
+                <strong>Text to Speech</strong>
+                <span>Speak typed responses aloud naturally</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. Language Settings Card -->
+          <section class="stitch-glass-card stitch-sign-card" aria-labelledby="twoway-lang-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="twoway-lang-heading">Language Settings</h2>
+                <p class="stitch-card-sub">Choose sign context or speech input/output language</p>
+              </div>
+              <span class="status-pill status-pill--info" id="twoway-lang-badge">ISL</span>
+            </div>
+
+            <div class="stitch-twoway-lang-grid" role="group" aria-label="Communication Language">
+              <button type="button" class="stitch-lang-btn is-selected" data-lang="isl" data-speech="en-IN" id="twoway-lang-isl" aria-pressed="true">
+                <strong>ISL</strong>
+                <span>Indian Sign Language</span>
+              </button>
+              <button type="button" class="stitch-lang-btn" data-lang="en-IN" data-speech="en-IN" id="twoway-lang-en-IN" aria-pressed="false">
+                <strong>English (India)</strong>
+                <span>en-IN</span>
+              </button>
+              <button type="button" class="stitch-lang-btn" data-lang="hi-IN" data-speech="hi-IN" id="twoway-lang-hi-IN" aria-pressed="false">
+                <strong>Hindi</strong>
+                <span>hi-IN</span>
+              </button>
+              <button type="button" class="stitch-lang-btn" data-lang="mr-IN" data-speech="mr-IN" id="twoway-lang-mr-IN" aria-pressed="false">
+                <strong>Marathi</strong>
+                <span>mr-IN</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. Main Communication Workspace (Left: Sign Language Input, Right: Text & Speech Output) -->
+        <div class="stitch-twoway-workspace">
+          <!-- Left Card: Sign Language Input -->
+          <section class="stitch-glass-card stitch-sign-card" id="sign-input-panel" aria-labelledby="sign-input-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="sign-input-heading">Sign Language Input</h2>
+                <p class="stitch-card-sub">MediaPipe HandLandmarker (21 landmarks per hand)</p>
+              </div>
+              <div class="stitch-status-cluster">
+                <div class="tool-status-card stitch-camera-status" id="camera-status-card" role="status" aria-live="polite">
+                  <span class="listening-dot" aria-hidden="true"></span>
+                  <span id="camera-status-text">Camera Inactive</span>
+                </div>
+                <span class="status-pill status-pill--info" id="camera-permission-pill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="camera-permission-text">Permission: Prompt</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="camera-stage stitch-camera-stage stitch-twoway-camera-stage" id="camera-stage">
+              <video id="webcam-video" class="camera-video" autoplay playsinline muted></video>
+              <canvas id="landmark-overlay" class="landmark-overlay" aria-hidden="true"></canvas>
+              <div class="camera-placeholder stitch-camera-placeholder" id="camera-placeholder">
+                <div class="stitch-placeholder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 8-6 4 6 4V8Z" />
+                    <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+                  </svg>
+                </div>
+                <strong>Webcam Preview Is Inactive</strong>
+                <p>Click <b>Start Camera</b> to detect hand landmarks for Sign-to-Text communication.</p>
+              </div>
+            </div>
+            <canvas id="capture-canvas" hidden></canvas>
+
+            <div class="stitch-sign-btn-row" role="group" aria-label="Sign Camera Controls">
+              <button type="button" class="btn stitch-btn-primary" id="twoway-start-camera-btn">
+                <span>Start Camera</span>
+              </button>
+              <button type="button" class="btn stitch-btn-danger" id="twoway-stop-camera-btn" disabled>
+                <span>Stop Camera</span>
+              </button>
+              <button type="button" class="btn stitch-btn-purple" id="twoway-capture-gesture-btn">
+                <span>Capture Gesture</span>
+              </button>
+            </div>
+
+            <div class="stitch-camera-meta">
+              <span class="status-pill status-pill--info" id="hand-detection-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hand-detection-badge">No Hand Detected</span>
+              </span>
+              <span class="status-pill status-pill--info" id="backend-status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="backend-status-text">Checking Flask API...</span>
+              </span>
+            </div>
+
+            <div class="gesture-output-box stitch-sign-output-box" role="region" aria-live="polite" aria-label="Recognized Sign Output">
+              <span class="stitch-step-kicker">Recognized Sign Output</span>
+              <p class="gesture-output-text stitch-tracking-status" id="sign-output-text">
+                Start camera to detect hands and inspect landmark status.
+              </p>
+              <p class="stitch-model-banner" id="sign-model-status-note">
+                Checking trained ISL classifier status...
+              </p>
+            </div>
+
+            <div class="stitch-sign-btn-row">
+              <button type="button" class="btn stitch-btn-primary" id="send-sign-to-chat-btn">
+                <span>Send to Chat</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right Card: Text & Speech Output -->
+          <section class="stitch-glass-card stitch-sign-card" id="speech-output-panel" aria-labelledby="text-speech-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="text-speech-heading">Text &amp; Speech Output</h2>
+                <p class="stitch-card-sub">Dictate with microphone, edit text, or speak replies aloud</p>
+              </div>
+              <span class="status-pill status-pill--info" id="mic-permission-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="mic-permission-text">Mic: Ready</span>
+              </span>
+            </div>
+
+            <div class="field-group">
+              <div class="transcript-meta">
+                <label for="twoway-text-input" class="field-label">Message / Spoken Text</label>
+                <span class="stitch-char-counter" id="twoway-text-count">0 characters</span>
+              </div>
+              <textarea
+                id="twoway-text-input"
+                class="tts-textarea stitch-textarea stitch-twoway-textarea"
+                placeholder="Type a message or click Microphone to dictate via speech recognition..."
+              ></textarea>
+            </div>
+
+            <p class="stitch-interim-line" id="twoway-speech-status" role="status" aria-live="polite">
+              Speech recognition idle. Selected speech language: English (India) (en-IN).
+            </p>
+
+            <div class="stitch-sign-btn-row" role="group" aria-label="Text and Speech Controls">
+              <button type="button" class="btn stitch-btn-purple" id="twoway-mic-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+                <span id="twoway-mic-label">Microphone</span>
+              </button>
+
+              <button type="button" class="btn stitch-btn-primary" id="twoway-speak-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <span>Speak Text</span>
+              </button>
+
+              <button type="button" class="btn stitch-btn-soft" id="twoway-copy-btn">
+                <span>Copy Text</span>
+              </button>
+
+              <button type="button" class="btn stitch-btn-soft" id="twoway-clear-btn">
+                <span>Clear Text</span>
+              </button>
+            </div>
+
+            <div class="stitch-sign-btn-row">
+              <button type="button" class="btn stitch-btn-primary" id="twoway-send-to-chat-btn">
+                <span>Add to Live Conversation</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 6. Live Conversation Panel & 7. Communication Statistics + 8. Helpful Instructions -->
+        <div class="stitch-twoway-lower-grid">
+          <!-- 6. Live Conversation Panel -->
+          <section class="stitch-glass-card stitch-sign-card" aria-labelledby="conversation-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="conversation-heading">Live Conversation</h2>
+                <p class="stitch-card-sub">Real two-way messages sent across Sign, Speech, and Text</p>
+              </div>
+              <div class="stitch-activity-controls">
+                <label class="sr-only" for="chat-direction-select">Message direction</label>
+                <select id="chat-direction-select" class="field-control stitch-mini-select" aria-label="Sender perspective">
+                  <option value="outgoing">Outgoing (You / Signer)</option>
+                  <option value="incoming">Incoming (Partner)</option>
+                </select>
+                <button type="button" class="btn stitch-btn-soft btn-sm" id="chat-clear-btn">Clear Conversation</button>
+              </div>
+            </div>
+
+            <div class="stitch-chat-feed" id="chat-messages-feed" role="log" aria-live="polite" aria-label="Conversation messages">
+              <div class="stitch-chat-empty">
+                No conversation messages yet. Type below, use Speech Recognition, or capture a trained sign gesture to start communicating.
+              </div>
+            </div>
+
+            <form class="stitch-chat-composer" id="chat-composer-form">
+              <label class="sr-only" for="chat-message-input">Type conversation message</label>
+              <input
+                type="text"
+                id="chat-message-input"
+                class="field-control stitch-chat-input"
+                placeholder="Type a message to send in the conversation..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn stitch-btn-primary" id="chat-send-btn">
+                <span>Send</span>
+              </button>
+            </form>
+          </section>
+
+          <div class="stitch-sign-column">
+            <!-- 7. Communication Statistics -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="comm-stats-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="comm-stats-heading">Communication Statistics</h2>
+                  <p class="stitch-card-sub">Live metrics from your active communication session</p>
+                </div>
+              </div>
+
+              <div class="stitch-info-grid">
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Total Messages</span>
+                  <strong class="landmark-stat-value" id="stat-total-messages">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Sign Translations</span>
+                  <strong class="landmark-stat-value" id="stat-sign-translations">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Speech Translations</span>
+                  <strong class="landmark-stat-value" id="stat-speech-translations">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Session Duration</span>
+                  <strong class="landmark-stat-value" id="stat-session-duration">00:00</strong>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. Helpful Instructions -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="twoway-instructions-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="twoway-instructions-heading">Helpful Instructions</h2>
+                  <p class="stitch-card-sub">Best practices for smooth two-way communication</p>
+                </div>
+              </div>
+
+              <ul class="stitch-instructions-list">
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">1</span>
+                  <div>
+                    <strong>Allow camera and microphone permissions.</strong>
+                    <span>Grant browser device access to enable sign tracking and live voice input.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">2</span>
+                  <div>
+                    <strong>Keep your hands clearly visible.</strong>
+                    <span>Keep fingers well-lit and centered inside the webcam frame.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Speak clearly into the microphone.</strong>
+                    <span>Pause briefly between phrases for accurate Web Speech captioning.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">4</span>
+                  <div>
+                    <strong>Use simple sentences for better communication.</strong>
+                    <span>Short, direct phrases make signing, speaking, and reading effortless.</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- 9. Footer -->
+        <footer class="stitch-glass-card stitch-twoway-footer">
+          <strong>SignConnect AI</strong>
+          <span>Bridging Indian Sign Language, text, and speech for accessible everyday communication.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Visual Feedback Toast -->
+  <div class="visual-toast" id="visual-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+    <span id="visual-toast-message"></span>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/two-way-communication.js"></script>
+</body>
+</html>

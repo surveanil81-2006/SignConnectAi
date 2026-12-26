@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SignConnect AI Text to Sign – Convert English text into available sign language demonstrations and letter sequences." />
-  <title>Text to Sign | SignConnect AI</title>
+  <meta name="description" content="SignConnect AI Text-to-Sign Translation – Convert written English text into Indian Sign Language (ISL) word and fingerspelling demonstrations." />
+  <title>Text-to-Sign Translation | SignConnect AI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="dashboard-body">
-  <a class="skip-link" href="#text-to-sign-main">Skip to Text to Sign workspace</a>
+<body class="dashboard-body stitch-dashboard stitch-text2sign-page">
+  <a class="skip-link" href="#text-to-sign-main">Skip to Text-to-Sign workspace</a>
 
   <div class="dashboard-shell">
-    <!-- Responsive Sidebar Navigation -->
-    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+    <!-- 1. Fixed Left Glassmorphism Sidebar -->
+    <aside class="sidebar stitch-sidebar" id="dashboard-sidebar" aria-label="Workspace Navigation">
       <div class="sidebar-header">
         <a href="index.html" class="brand" aria-label="SignConnect AI Home">
           <span class="brand-mark" aria-hidden="true">
@@ -36,139 +42,128 @@
         </button>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Sidebar Links">
-        <div>
-          <p class="sidebar-group-title">Workspace</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="dashboard.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="7" height="9" x="3" y="3" rx="1" />
-                  <rect width="7" height="5" x="14" y="3" rx="1" />
-                  <rect width="7" height="9" x="14" y="12" rx="1" />
-                  <rect width="7" height="5" x="3" y="16" rx="1" />
-                </svg>
-                <span>Dashboard Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                  <polyline points="9 22 9 12 15 12 15 22" />
-                </svg>
-                <span>Homepage</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Communication Modules</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="sign-to-text.html" class="sidebar-link" data-module-link="Sign Language to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m22 8-6 4 6 4V8Z" />
-                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
-                </svg>
-                <span>Sign Language to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="speech-to-text.html" class="sidebar-link" data-module-link="Speech to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" x2="12" y1="19" y2="22" />
-                </svg>
-                <span>Speech to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-speech.html" class="sidebar-link" data-module-link="Text to Speech">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                <span>Text to Speech</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-sign.html" class="sidebar-link is-active" aria-current="page" data-module-link="Text to Sign">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                </svg>
-                <span>Text to Sign</span>
-              </a>
-            </li>
-            <li>
-              <a href="sign-learning.html" class="sidebar-link" data-module-link="Sign Language Learning">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                <span>Sign Language Learning</span>
-              </a>
-            </li>
-            <li>
-              <a href="emergency.html" class="sidebar-link sidebar-link--emergency" data-module-link="Emergency Communication">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <line x1="12" x2="12" y1="9" y2="13" />
-                  <line x1="12" x2="12.01" y1="17" y2="17" />
-                </svg>
-                <span>Emergency</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Account</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="profile.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>Profile Settings</span>
-              </a>
-            </li>
-            <li>
-              <a href="login.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" x2="3" y1="12" y2="12" />
-                </svg>
-                <span>Sign In / Switch User</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+      <nav class="sidebar-nav stitch-sidebar-nav" aria-label="Sidebar Links">
+        <ul class="sidebar-list stitch-sidebar-list">
+          <li>
+            <a href="dashboard.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Sign-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-sign.html" class="sidebar-link stitch-sidebar-link is-active" aria-current="page" data-module-link="Text-to-Sign">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <span>Text-to-Sign</span>
+            </a>
+          </li>
+          <li>
+            <a href="speech-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Speech-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span>Speech-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-speech.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Speech">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Text-to-Speech</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-learning.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign Learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Sign Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="two-way-communication.html" class="sidebar-link stitch-sidebar-link" data-module-link="Two-Way Communication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Two-Way Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="translation-history.html" class="sidebar-link stitch-sidebar-link" data-module-link="Translation History">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <span>Translation History</span>
+            </a>
+          </li>
+          <li>
+            <a href="emergency.html" class="sidebar-link stitch-sidebar-link sidebar-link--emergency" data-module-link="Emergency Assistance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" x2="12" y1="9" y2="13" />
+                <line x1="12" x2="12.01" y1="17" y2="17" />
+              </svg>
+              <span>Emergency Assistance</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
       </nav>
 
-      <div class="sidebar-footer">
-        <a href="profile.html" class="sidebar-user" aria-label="Open User Profile">
-          <span class="user-avatar" aria-hidden="true">SC</span>
-          <span class="user-meta">
-            <span class="user-name">Guest Communicator</span>
-            <span class="user-role">Visual Accessibility Profile</span>
-          </span>
-        </a>
+      <div class="sidebar-footer stitch-sidebar-footer">
+        <button type="button" class="sidebar-link stitch-sidebar-link stitch-logout-btn" id="dashboard-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
       </div>
     </aside>
 
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Main Workspace -->
-    <div class="dashboard-main">
-      <header class="topbar">
+    <div class="dashboard-main stitch-dashboard-main">
+      <!-- 2. Top Header -->
+      <header class="topbar stitch-topbar">
         <div class="topbar-left">
           <button
             type="button"
@@ -184,16 +179,16 @@
               <line x1="4" x2="20" y1="18" y2="18" />
             </svg>
           </button>
-          <div class="topbar-title">
-            <h1>Text to Sign</h1>
-            <p>Convert English words and letters into available sign demonstrations</p>
+          <div class="topbar-title stitch-topbar-title">
+            <h1 id="text-to-sign-heading">Text-to-Sign Translation</h1>
+            <p>Convert written text into Indian Sign Language.</p>
           </div>
         </div>
 
-        <div class="topbar-actions">
+        <div class="stitch-topbar-right">
           <button
             type="button"
-            class="a11y-toggle-btn"
+            class="a11y-toggle-btn stitch-a11y-btn"
             id="large-text-toggle"
             aria-pressed="false"
             aria-label="Toggle larger text size"
@@ -205,36 +200,25 @@
             <span>Large Text</span>
           </button>
 
-          <a href="sign-to-text.html" class="btn btn-secondary btn-sm">
-            <span>Sign to Text</span>
-          </a>
-
-          <a href="emergency.html" class="btn btn-danger btn-sm" data-module-link="Emergency Communication">
+          <button type="button" class="stitch-icon-btn" id="dashboard-notify-btn" aria-label="Show workspace notifications">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-              <line x1="12" x2="12" y1="9" y2="13" />
-              <line x1="12" x2="12.01" y1="17" y2="17" />
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
             </svg>
-            <span>Emergency</span>
+            <span class="stitch-notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <a href="profile.html" class="stitch-user-pill" aria-label="Open User Profile">
+            <span class="stitch-user-avatar" id="topbar-user-avatar" aria-hidden="true">SC</span>
+            <span class="stitch-user-meta">
+              <strong id="topbar-user-name">Guest Communicator</strong>
+              <span id="topbar-user-email">ISL Workspace</span>
+            </span>
           </a>
         </div>
       </header>
 
-      <main class="dashboard-content tool-workspace" id="text-to-sign-main">
-        <!-- Hero Banner -->
-        <section class="tool-hero-card" aria-labelledby="text-to-sign-heading">
-          <div class="tool-hero-copy">
-            <h2 id="text-to-sign-heading">English Text to Sign Demonstration</h2>
-            <p>
-              Enter an English word or phrase and click Convert to Sign to step through matching word or letter assets stored in <code>frontend/assets/sign-animations/</code>.
-            </p>
-          </div>
-          <div class="tool-status-card" id="sign-assets-status-card" role="status" aria-live="polite">
-            <span class="listening-dot" aria-hidden="true"></span>
-            <span id="sign-assets-status-text">Checking sign assets...</span>
-          </div>
-        </section>
-
+      <main class="dashboard-content stitch-dash-content" id="text-to-sign-main">
         <!-- Alert Banner -->
         <div class="alert-banner alert-banner--warning" id="text-to-sign-alert" role="alert" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -248,134 +232,266 @@
           </div>
         </div>
 
-        <!-- Input & Controls -->
-        <section class="card tool-panel" aria-label="English Text Input and Controls">
-          <div class="field-group">
-            <div class="transcript-meta">
-              <label for="sign-text-input" class="field-label">Enter English Text</label>
-              <span id="sign-input-count">0 characters</span>
-            </div>
-            <textarea
-              id="sign-text-input"
-              class="tts-textarea"
-              placeholder="Type an English word or short phrase (e.g., Hello, Thank you, Help)..."
-              aria-describedby="sign-input-count"
-            ></textarea>
-          </div>
-
-          <div class="quick-phrases" aria-label="Sample English inputs">
-            <span class="field-label">Quick Try:</span>
-            <button type="button" class="quick-phrase-chip" data-sample="Hello">Hello</button>
-            <button type="button" class="quick-phrase-chip" data-sample="Thank you">Thank you</button>
-            <button type="button" class="quick-phrase-chip" data-sample="Help">Help</button>
-            <button type="button" class="quick-phrase-chip" data-sample="Water">Water</button>
-          </div>
-
-          <div class="action-toolbar" role="group" aria-label="Conversion and Playback Controls">
-            <button type="button" class="btn btn-primary btn-lg" id="convert-sign-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-              </svg>
-              <span>Convert to Sign</span>
-            </button>
-
-            <button type="button" class="btn btn-navy btn-lg" id="play-sign-btn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="6 3 20 12 6 21 6 3" />
-              </svg>
-              <span>Play</span>
-            </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="pause-sign-btn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="4" height="16" x="6" y="4" />
-                <rect width="4" height="16" x="14" y="4" />
-              </svg>
-              <span>Pause</span>
-            </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="prev-sign-btn" disabled>
-              <span>Previous</span>
-            </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="next-sign-btn" disabled>
-              <span>Next</span>
-            </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="clear-sign-btn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 6h18" />
-                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-              </svg>
-              <span>Clear</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Sign Demonstration Viewer & Sequence -->
-        <div class="camera-workspace-grid">
-          <section class="card tool-panel" aria-labelledby="viewer-heading">
-            <div class="section-bar">
-              <h2 id="viewer-heading">Sign Demonstration Viewer</h2>
-              <span class="status-pill status-pill--info" id="step-indicator-pill">Step 0 of 0</span>
-            </div>
-
-            <div class="sign-viewer-stage" id="sign-viewer-stage" role="region" aria-live="polite">
-              <div class="sign-viewer-message" id="sign-viewer-fallback">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                </svg>
-                <strong>Ready to Display Sign Demonstrations</strong>
-                <p>Enter English text above and click Convert to Sign to check available word or letter demonstrations.</p>
+        <!-- Two-Column Stitch Grid -->
+        <div class="stitch-tts-grid">
+          <!-- Left Column: Enter Your Text + Quick Phrase Suggestions + Translation Information + Helpful Instructions -->
+          <div class="stitch-sign-column">
+            <!-- 3. Enter Your Text Card + 5. Quick Phrase Suggestions -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="enter-text-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="enter-text-heading">Enter Your Text</h2>
+                  <p class="stitch-card-sub">Match words, phrases, and A–Z fingerspelling against verified local ISL assets</p>
+                </div>
+                <div class="tool-status-card stitch-camera-status" id="sign-assets-status-card" role="status" aria-live="polite">
+                  <span class="listening-dot" aria-hidden="true"></span>
+                  <span id="sign-assets-status-text">Checking sign assets...</span>
+                </div>
               </div>
-            </div>
 
-            <div class="gesture-output-box" id="sign-step-details">
-              <p class="gesture-output-text" id="sign-step-title">No conversion run yet</p>
-              <p class="gesture-output-note" id="sign-step-note">
-                Supported assets placed in frontend/assets/sign-animations/ (e.g., hello.mp4, thank_you.mp4, a.png) will display here automatically.
+              <div class="field-group">
+                <div class="transcript-meta">
+                  <label for="sign-text-input" class="field-label">English Message</label>
+                  <span class="stitch-char-counter" id="sign-input-count">0 / 280 characters</span>
+                </div>
+                <textarea
+                  id="sign-text-input"
+                  class="tts-textarea stitch-textarea"
+                  maxlength="280"
+                  placeholder="Type something you want to translate into sign language..."
+                  aria-describedby="sign-input-count"
+                ></textarea>
+              </div>
+
+              <!-- 5. Quick Phrase Suggestions -->
+              <div class="stitch-quick-phrases-box" aria-label="Quick Phrase Suggestions">
+                <span class="field-label">Quick Phrase Suggestions</span>
+                <div class="stitch-phrases-grid">
+                  <button type="button" class="stitch-phrase-btn quick-phrase-chip" data-sample="Hello">Hello</button>
+                  <button type="button" class="stitch-phrase-btn quick-phrase-chip" data-sample="Thank You">Thank You</button>
+                  <button type="button" class="stitch-phrase-btn quick-phrase-chip" data-sample="How Are You?">How Are You?</button>
+                  <button type="button" class="stitch-phrase-btn quick-phrase-chip" data-sample="Help Me">Help Me</button>
+                  <button type="button" class="stitch-phrase-btn quick-phrase-chip" data-sample="Good Morning">Good Morning</button>
+                  <button type="button" class="stitch-phrase-btn quick-phrase-chip" data-sample="Goodbye">Goodbye</button>
+                </div>
+              </div>
+
+              <div class="stitch-sign-btn-row" role="group" aria-label="Translation Input Actions">
+                <button type="button" class="btn stitch-btn-primary" id="convert-sign-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                    <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                    <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                  </svg>
+                  <span>Translate to Sign</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-soft" id="clear-sign-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18" />
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  </svg>
+                  <span>Clear Text</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 6. Translation Information Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="translation-info-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="translation-info-heading">Translation Information</h2>
+                  <p class="stitch-card-sub">Calculated directly from your input and local ISL assets</p>
+                </div>
+                <span class="status-pill status-pill--info" id="info-translation-status-pill">Ready</span>
+              </div>
+
+              <div class="stitch-info-grid">
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Total Words</span>
+                  <strong class="landmark-stat-value" id="info-total-words">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Recognized Signs</span>
+                  <strong class="landmark-stat-value" id="stat-available-steps">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Unsupported Words</span>
+                  <strong class="landmark-stat-value" id="stat-missing-steps">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Translation Status</span>
+                  <strong class="landmark-stat-value" id="info-translation-status">Waiting for Input</strong>
+                </div>
+              </div>
+
+              <p class="stitch-info-note" id="info-unsupported-note">
+                Supported word and phrase signs play directly; words without a standalone video or GIF fall back to verified A–Z fingerspelling where available. Numbers or missing tokens are reported honestly as unsupported.
               </p>
-              <p class="sign-step-source" id="sign-step-source" hidden></p>
-            </div>
-          </section>
+            </section>
 
-          <section class="card tool-panel" aria-labelledby="sequence-heading">
-            <div class="section-bar">
-              <h2 id="sequence-heading">Word &amp; Letter Sequence</h2>
-              <span class="status-pill status-pill--info" id="sequence-summary-pill">0 tokens</span>
-            </div>
-
-            <div class="sequence-strip" id="sign-sequence-list" role="list" aria-label="Converted Sign Sequence">
-              <p class="transcript-placeholder">Converted words and fingerspelled letters will appear here.</p>
-            </div>
-
-            <div class="landmark-summary-grid">
-              <div class="landmark-stat">
-                <span class="landmark-stat-label">Total Steps</span>
-                <span class="landmark-stat-value" id="stat-total-steps">0</span>
+            <!-- 7. Helpful Instructions Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="tts-instructions-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="tts-instructions-heading">Helpful Instructions</h2>
+                  <p class="stitch-card-sub">Tips for best Indian Sign Language word matching</p>
+                </div>
               </div>
-              <div class="landmark-stat">
-                <span class="landmark-stat-label">Available</span>
-                <span class="landmark-stat-value" id="stat-available-steps">0</span>
-              </div>
-              <div class="landmark-stat">
-                <span class="landmark-stat-label">Unavailable</span>
-                <span class="landmark-stat-value" id="stat-missing-steps">0</span>
-              </div>
-            </div>
 
-            <div class="field-group">
-              <span class="field-label">Available ISL Word Signs (Click to Try)</span>
-              <div class="quick-phrases" id="available-words-strip" aria-label="Available ISL word signs"></div>
-            </div>
-          </section>
+              <ul class="stitch-instructions-list">
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">1</span>
+                  <div>
+                    <strong>Enter simple English sentences.</strong>
+                    <span>Clear words and short phrases map more cleanly to ISL signs.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">2</span>
+                  <div>
+                    <strong>Use supported words and phrases.</strong>
+                    <span>Try verified words like Hello, Thank You, Good Morning, Help, or Water.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Watch the sign animation carefully.</strong>
+                    <span>Use Play Animation, Pause, Previous, Next, and Restart to review each motion.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">4</span>
+                  <div>
+                    <strong>Practice regularly to learn ISL.</strong>
+                    <span>Combine fingerspelling and whole-word demonstrations at your own pace.</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Right Column: Sign Language Translation Card -->
+          <div class="stitch-sign-column">
+            <!-- 4. Sign Language Translation Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="viewer-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="viewer-heading">Sign Language Translation</h2>
+                  <p class="stitch-card-sub">Verified local ISL videos, GIFs, and A–Z fingerspelling images</p>
+                </div>
+                <span class="status-pill status-pill--info" id="step-indicator-pill">Sign 0 of 0</span>
+              </div>
+
+              <!-- Sign media display -->
+              <div class="sign-viewer-stage stitch-viewer-stage" id="sign-viewer-stage" role="region" aria-live="polite">
+                <div class="sign-viewer-message" id="sign-viewer-fallback">
+                  <div class="stitch-placeholder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                      <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                      <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                      <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                    </svg>
+                  </div>
+                  <strong>Ready to Display ISL Signs</strong>
+                  <p>Enter English text or select a Quick Phrase on the left to view the corresponding Indian Sign Language demonstration.</p>
+                </div>
+              </div>
+
+              <!-- Current word label + Sign description + Attribution -->
+              <div class="gesture-output-box stitch-step-meta-box" id="sign-step-details">
+                <div class="stitch-step-label-row">
+                  <span class="stitch-step-kicker">Current Sign</span>
+                  <span class="status-pill status-pill--info" id="stat-total-steps-pill">Total Steps: <strong id="stat-total-steps">0</strong></span>
+                </div>
+                <p class="gesture-output-text stitch-step-title" id="sign-step-title">No translation run yet</p>
+                <p class="gesture-output-note stitch-step-note" id="sign-step-note">
+                  Supported assets inside frontend/assets/sign-animations/ (such as hello.mp4, thank_you.mp4, good_morning.gif, a.jpg–z.jpg) display automatically.
+                </p>
+                <p class="sign-step-source stitch-step-attribution" id="sign-step-source" hidden></p>
+              </div>
+
+              <!-- Translation Progress Bar -->
+              <div class="stitch-progress-bar-wrap">
+                <div class="learn-progress-header">
+                  <span class="field-label">Translation Progress</span>
+                  <span class="stitch-progress-label" id="translation-progress-text">0 / 0 signs (0%)</span>
+                </div>
+                <div
+                  class="learn-progress-track"
+                  role="progressbar"
+                  aria-label="Sign translation progress"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  id="translation-progress-track"
+                >
+                  <div class="learn-progress-fill" id="translation-progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Navigation & Animation Playback Controls -->
+              <div class="stitch-tts-controls" role="group" aria-label="Sign Animation and Step Controls">
+                <button type="button" class="btn stitch-btn-soft" id="prev-sign-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                  <span>Previous</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-primary" id="play-sign-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="6 3 20 12 6 21 6 3" />
+                  </svg>
+                  <span>Play Animation</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-soft" id="pause-sign-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="4" height="16" x="6" y="4" />
+                    <rect width="4" height="16" x="14" y="4" />
+                  </svg>
+                  <span>Pause</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-purple" id="restart-sign-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span>Restart</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-soft" id="next-sign-btn" disabled>
+                  <span>Next</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Word-by-Word ISL Sequence -->
+              <div class="stitch-sequence-box">
+                <div class="stitch-card-head">
+                  <span class="field-label">Word-by-Word ISL Sequence</span>
+                  <span class="status-pill status-pill--info" id="sequence-summary-pill">0 signs</span>
+                </div>
+                <div class="sequence-strip stitch-sequence-strip" id="sign-sequence-list" role="list" aria-label="Word-by-Word ISL Sequence">
+                  <p class="transcript-placeholder">Translated words and fingerspelled letters will appear here.</p>
+                </div>
+              </div>
+
+              <!-- Verified Local ISL Word Vocabulary Explorer -->
+              <details class="stitch-coords-details">
+                <summary>Browse Available Verified ISL Word Signs</summary>
+                <div class="quick-phrases stitch-available-words" id="available-words-strip" aria-label="Available ISL word signs"></div>
+              </details>
+            </section>
+          </div>
         </div>
       </main>
     </div>

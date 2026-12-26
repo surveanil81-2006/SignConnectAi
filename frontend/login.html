@@ -3,114 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sign in to your SignConnect AI account to access sign language translation, speech captions, and accessible communication tools." />
+  <meta name="description" content="Sign in to your SignConnect AI account to access Indian Sign Language tools, speech captions, and accessible communication features." />
   <title>Login | SignConnect AI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/auth.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="auth-body" data-auth-page="login">
-  <a class="skip-link" href="#main-content">Skip to login form</a>
+<body class="auth-body stitch-login" data-auth-page="login">
+  <a class="skip-link" href="#login-heading">Skip to sign in form</a>
 
-  <!-- Shared Navigation Header -->
-  <header class="site-header" id="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="SignConnect AI Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-          </svg>
-        </span>
-        <span>SignConnect <span class="brand-accent">AI</span></span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="dashboard.html" class="nav-link">Dashboard</a>
-        <a href="login.html" class="nav-link is-active" aria-current="page">Login</a>
-        <a href="register.html" class="nav-link">Register</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="register.html" class="btn btn-primary">
-          <span>Create Account</span>
-        </a>
-      </div>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        id="nav-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" x2="20" y1="12" y2="12" />
-          <line x1="4" x2="20" y1="6" y2="6" />
-          <line x1="4" x2="20" y1="18" y2="18" />
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <a href="index.html" class="nav-link">Home</a>
-    <a href="dashboard.html" class="nav-link">Dashboard</a>
-    <a href="login.html" class="nav-link">Login</a>
-    <a href="register.html" class="nav-link">Create Account</a>
+  <!-- Ambient Pastel Glow Orbs -->
+  <div class="stitch-login-bg" aria-hidden="true">
+    <span class="stitch-login-orb stitch-login-orb--blue"></span>
+    <span class="stitch-login-orb stitch-login-orb--lavender"></span>
   </div>
 
-  <main class="auth-main" id="main-content">
+  <main class="stitch-login-main" id="main-content">
     <div class="container">
-      <div class="auth-shell">
-        <aside class="auth-aside" aria-label="Account Benefits">
-          <div>
-            <span class="auth-badge">Accessible Smart Communication</span>
-            <h1>Welcome back to SignConnect AI</h1>
-            <p class="auth-aside-lead">
-              Sign in with your registered email and password to authenticate your session and jump straight into your communication tools.
-            </p>
+      <div class="stitch-login-shell">
+        <!-- Left Section: Branding, Welcome Copy & Two-Person Sign Communication Illustration -->
+        <section class="stitch-login-left" aria-labelledby="login-welcome-heading">
+          <a href="index.html" class="brand stitch-login-brand" aria-label="SignConnect AI Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+            </span>
+            <span>SignConnect <span class="brand-accent">AI</span></span>
+          </a>
+
+          <div class="stitch-login-copy">
+            <h1 id="login-welcome-heading">Welcome Back!</h1>
+            <p>Breaking Communication Barriers with AI.</p>
           </div>
 
-          <div class="auth-highlights">
-            <div class="auth-highlight-item">
-              <div class="auth-highlight-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-              </div>
-              <div>
-                <strong>Secure JWT &amp; Salted Passwords</strong>
-                <span>Accounts are verified against MySQL with salted password hashing and signed session tokens.</span>
-              </div>
-            </div>
+          <!-- Bespoke Vector Illustration: Two People Communicating Through Sign Language -->
+          <div class="stitch-login-illustration" role="img" aria-label="Illustration of two people facing each other and communicating through sign language">
+            <svg viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="loginStageBg" x1="20" y1="10" x2="440" y2="290" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EFF6FF" />
+                  <stop offset="55%" stop-color="#E7E3FF" />
+                  <stop offset="100%" stop-color="#DBEAFE" />
+                </linearGradient>
+                <linearGradient id="jacketLeft" x1="90" y1="160" x2="170" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563EB" />
+                  <stop offset="100%" stop-color="#4F46E5" />
+                </linearGradient>
+                <linearGradient id="jacketRight" x1="290" y1="160" x2="370" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
 
-            <div class="auth-highlight-item">
-              <div class="auth-highlight-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-              <div>
-                <strong>Visual-First Accessibility</strong>
-                <span>Clear inline validation, keyboard navigation, and visible status banners for every action.</span>
-              </div>
-            </div>
+              <rect x="8" y="8" width="444" height="284" rx="26" fill="url(#loginStageBg)" stroke="#FFFFFF" stroke-width="2" />
+
+              <!-- Soft Background Circles -->
+              <circle cx="135" cy="175" r="76" fill="#FFFFFF" fill-opacity="0.52" />
+              <circle cx="325" cy="175" r="76" fill="#FFFFFF" fill-opacity="0.52" />
+
+              <!-- Connection Arc & Sign Wave Bubbles Between Communicators -->
+              <path d="M188 122C210 98 250 98 272 122" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6" />
+              <rect x="193" y="42" width="74" height="40" rx="16" fill="#FFFFFF" fill-opacity="0.95" stroke="#C7D2FE" stroke-width="1.5" />
+              <!-- Mini Hand Icon in Chat Bubble -->
+              <path d="M225 69V59M230 69V56M235 69V58M240 69V61M220 65L224 72H239L241 64" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Floating Sign Motion Pills -->
+              <rect x="40" y="54" width="92" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.88" />
+              <circle cx="55" cy="68" r="4.5" fill="#2563EB" />
+              <text x="65" y="72" fill="#142B5C" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="700">ISL Visual</text>
+
+              <rect x="330" y="54" width="92" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.88" />
+              <circle cx="345" cy="68" r="4.5" fill="#8B5CF6" />
+              <text x="355" y="72" fill="#142B5C" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="700">Two-Way</text>
+
+              <!-- Left Person (Signing with Raised Right & Left Hands) -->
+              <path d="M84 268C84 218 106 186 142 186C174 186 192 212 194 268H84Z" fill="url(#jacketLeft)" />
+              <!-- Neck & Head -->
+              <rect x="131" y="164" width="18" height="26" rx="8" fill="#F2B89B" />
+              <circle cx="140" cy="140" r="27" fill="#F7C7AE" />
+              <!-- Hair -->
+              <path d="M113 137C113 119 125 108 142 108C157 108 167 118 167 132C155 126 140 124 126 128C121 130 117 134 113 137Z" fill="#142B5C" />
+              <!-- Smile & Eye -->
+              <circle cx="150" cy="139" r="2.2" fill="#142B5C" />
+              <path d="M144 150C148 153 153 153 156 150" stroke="#142B5C" stroke-width="2" stroke-linecap="round" />
+              <!-- Left Person Signing Arms & Open Hand -->
+              <path d="M170 208L204 184L214 158" stroke="#1D4ED8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M170 208L204 184L214 158" stroke="#60A5FA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Expressive Signing Hand -->
+              <circle cx="215" cy="154" r="10" fill="#F7C7AE" />
+              <path d="M210 148L207 138M214 146L214 135M218 147L221 137M222 151L227 144" stroke="#F7C7AE" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Gesture Motion Arcs -->
+              <path d="M198 142C194 135 196 128 202 124" stroke="#2563EB" stroke-width="2" stroke-linecap="round" />
+              <path d="M229 140C234 134 233 126 227 122" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Right Person (Responding with Sign Gesture) -->
+              <path d="M266 268C268 212 286 186 318 186C354 186 376 218 376 268H266Z" fill="url(#jacketRight)" />
+              <!-- Neck & Head -->
+              <rect x="311" y="164" width="18" height="26" rx="8" fill="#DDA07D" />
+              <circle cx="320" cy="140" r="27" fill="#E9B08E" />
+              <!-- Hair -->
+              <path d="M293 138C293 118 306 107 322 107C338 107 349 119 349 139C349 147 346 156 341 162C337 148 336 135 328 128C318 123 305 126 293 138Z" fill="#142B5C" />
+              <!-- Smile & Eye -->
+              <circle cx="310" cy="139" r="2.2" fill="#142B5C" />
+              <path d="M304 150C307 153 312 153 316 150" stroke="#142B5C" stroke-width="2" stroke-linecap="round" />
+              <!-- Right Person Signing Arm & Hand -->
+              <path d="M288 210L256 190L246 164" stroke="#6D28D9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M288 210L256 190L246 164" stroke="#A78BFA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="245" cy="160" r="10" fill="#E9B08E" />
+              <path d="M238 156L233 148M242 152L240 142M246 151L248 141M250 154L255 147" stroke="#E9B08E" stroke-width="3.2" stroke-linecap="round" />
+
+              <!-- Ground Soft Horizon Line -->
+              <rect x="64" y="266" width="332" height="5" rx="2.5" fill="#142B5C" fill-opacity="0.12" />
+            </svg>
           </div>
-        </aside>
+        </section>
 
-        <section class="auth-card" aria-labelledby="login-heading">
-          <div class="auth-card-header">
+        <!-- Right Section: Glassmorphism Sign-In Card -->
+        <section class="auth-card stitch-login-card" aria-labelledby="login-heading">
+          <div class="auth-card-header stitch-login-card-header">
             <h2 id="login-heading">Sign In to Your Account</h2>
-            <p>Enter your registered email and password below.</p>
+            <p>Access your SignConnect AI dashboard, saved preferences, and ISL tools.</p>
           </div>
 
           <!-- Active Session Box (shown only after GET /api/user/profile verifies a valid JWT) -->
@@ -136,15 +156,23 @@
               <label class="form-label" for="login-email">
                 Email Address <span class="form-required" aria-hidden="true">*</span>
               </label>
-              <input
-                type="email"
-                id="login-email"
-                name="email"
-                class="form-input"
-                placeholder="you@example.com"
-                autocomplete="email"
-                required
-              />
+              <div class="input-wrapper stitch-input-wrapper">
+                <span class="stitch-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  class="form-input stitch-form-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
               <span class="field-error" id="login-email-error" role="alert"></span>
             </div>
 
@@ -152,12 +180,18 @@
               <label class="form-label" for="login-password">
                 Password <span class="form-required" aria-hidden="true">*</span>
               </label>
-              <div class="input-wrapper">
+              <div class="input-wrapper stitch-input-wrapper">
+                <span class="stitch-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
                 <input
                   type="password"
                   id="login-password"
                   name="password"
-                  class="form-input form-input--password"
+                  class="form-input form-input--password stitch-form-input"
                   placeholder="Enter your password"
                   autocomplete="current-password"
                   required
@@ -178,15 +212,38 @@
               <span class="field-error" id="login-password-error" role="alert"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg auth-submit-btn" id="login-submit-btn">
+            <!-- Remember Me & Forgot Password Row -->
+            <div class="stitch-form-options">
+              <label class="stitch-remember-label" for="login-remember">
+                <input type="checkbox" id="login-remember" name="remember_me" />
+                <span>Remember Me</span>
+              </label>
+              <a href="#forgot-password" class="stitch-forgot-link" id="forgot-password-link">
+                Forgot Password?
+              </a>
+            </div>
+
+            <button type="submit" class="btn stitch-btn-login btn-lg auth-submit-btn" id="login-submit-btn">
               <span>Sign In</span>
             </button>
           </form>
 
-          <p class="auth-switch">
-            Don't have an account yet?
-            <a href="register.html">Create a SignConnect AI account</a>
-          </p>
+          <div class="stitch-or-divider" role="separator" aria-label="or">
+            <span>OR</span>
+          </div>
+
+          <div class="stitch-login-links">
+            <a href="register.html" class="btn stitch-btn-create btn-lg">
+              <span>Create Account</span>
+            </a>
+            <a href="index.html" class="stitch-back-home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span>Back to Home</span>
+            </a>
+          </div>
         </section>
       </div>
     </div>

@@ -3,116 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Create a new SignConnect AI account to use accessible sign language, speech-to-text, and text-to-speech tools." />
+  <meta name="description" content="Create your SignConnect AI account to start using Indian Sign Language recognition, text-to-sign visualization, and accessible speech tools." />
   <title>Register | SignConnect AI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/auth.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="auth-body" data-auth-page="register">
-  <a class="skip-link" href="#main-content">Skip to registration form</a>
+<body class="auth-body stitch-login stitch-register" data-auth-page="register">
+  <a class="skip-link" href="#register-heading">Skip to registration form</a>
 
-  <!-- Shared Navigation Header -->
-  <header class="site-header" id="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="SignConnect AI Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-          </svg>
-        </span>
-        <span>SignConnect <span class="brand-accent">AI</span></span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="dashboard.html" class="nav-link">Dashboard</a>
-        <a href="login.html" class="nav-link">Login</a>
-        <a href="register.html" class="nav-link is-active" aria-current="page">Register</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="login.html" class="btn btn-secondary">
-          <span>Sign In</span>
-        </a>
-      </div>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        id="nav-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" x2="20" y1="12" y2="12" />
-          <line x1="4" x2="20" y1="6" y2="6" />
-          <line x1="4" x2="20" y1="18" y2="18" />
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <a href="index.html" class="nav-link">Home</a>
-    <a href="dashboard.html" class="nav-link">Dashboard</a>
-    <a href="login.html" class="nav-link">Login</a>
-    <a href="register.html" class="nav-link">Create Account</a>
+  <!-- Ambient Pastel Glow Orbs -->
+  <div class="stitch-login-bg" aria-hidden="true">
+    <span class="stitch-login-orb stitch-login-orb--blue"></span>
+    <span class="stitch-login-orb stitch-login-orb--lavender"></span>
   </div>
 
-  <main class="auth-main" id="main-content">
+  <main class="stitch-login-main" id="main-content">
     <div class="container">
-      <div class="auth-shell">
-        <aside class="auth-aside" aria-label="Account Registration Overview">
-          <div>
-            <span class="auth-badge">Get Started Free</span>
-            <h1>Create Your SignConnect AI Account</h1>
-            <p class="auth-aside-lead">
-              Register once to personalize your accessible SignConnect AI workspace across sign recognition, text-to-sign, and speech tools.
-            </p>
+      <div class="stitch-login-shell">
+        <!-- Left Section: Logo, Heading, Subtitle, ISL Illustration & Bottom Tagline -->
+        <section class="stitch-login-left" aria-labelledby="register-welcome-heading">
+          <a href="index.html" class="brand stitch-login-brand" aria-label="SignConnect AI Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+            </span>
+            <span>SignConnect <span class="brand-accent">AI</span></span>
+          </a>
+
+          <div class="stitch-login-copy">
+            <h1 id="register-welcome-heading">Join SignConnect AI!</h1>
+            <p>Start Your Journey Towards Accessible Communication.</p>
           </div>
 
-          <div class="auth-highlights">
-            <div class="auth-highlight-item">
-              <div class="auth-highlight-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <line x1="19" x2="19" y1="8" y2="14" />
-                  <line x1="22" x2="16" y1="11" y2="11" />
-                </svg>
-              </div>
-              <div>
-                <strong>Unique Email Verification</strong>
-                <span>Duplicate email registrations are prevented automatically at both validation and MySQL schema levels.</span>
-              </div>
-            </div>
+          <!-- Indian Sign Language Communication & Accessibility Illustration -->
+          <div class="stitch-login-illustration" role="img" aria-label="Illustration of Indian Sign Language communication, hand signs, and accessible speech bubbles">
+            <svg viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="regStageBg" x1="20" y1="10" x2="440" y2="290" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EFF6FF" />
+                  <stop offset="55%" stop-color="#E7E3FF" />
+                  <stop offset="100%" stop-color="#DBEAFE" />
+                </linearGradient>
+                <linearGradient id="regJacketLeft" x1="110" y1="170" x2="195" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563EB" />
+                  <stop offset="100%" stop-color="#4F46E5" />
+                </linearGradient>
+                <linearGradient id="regJacketRight" x1="275" y1="170" x2="365" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
 
-            <div class="auth-highlight-item">
-              <div class="auth-highlight-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-              <div>
-                <strong>Protected Credential Storage</strong>
-                <span>Passwords are never stored or returned in plain text—only cryptographic hashes are saved.</span>
-              </div>
-            </div>
+              <rect x="8" y="8" width="444" height="284" rx="26" fill="url(#regStageBg)" stroke="#FFFFFF" stroke-width="2" />
+
+              <!-- Floating ISL Card & Caption Card -->
+              <rect x="34" y="34" width="128" height="44" rx="16" fill="#FFFFFF" fill-opacity="0.94" stroke="#C7D2FE" stroke-width="1.5" />
+              <circle cx="54" cy="56" r="10" fill="#DBEAFE" />
+              <path d="M51 60V53M54 60V50M57 60V54" stroke="#2563EB" stroke-width="2" stroke-linecap="round" />
+              <text x="72" y="54" fill="#142B5C" font-family="Instrument Sans, sans-serif" font-size="10.5" font-weight="800">50 ISL Signs</text>
+              <text x="72" y="67" fill="#475569" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="600">A–Z &amp; Phrases</text>
+
+              <rect x="294" y="34" width="132" height="44" rx="16" fill="#FFFFFF" fill-opacity="0.94" stroke="#DDD6FE" stroke-width="1.5" />
+              <circle cx="314" cy="56" r="10" fill="#EDE9FE" />
+              <path d="M310 56H318M314 52V60" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" />
+              <text x="331" y="54" fill="#142B5C" font-family="Instrument Sans, sans-serif" font-size="10.5" font-weight="800">ISL &amp; Speech</text>
+              <text x="331" y="67" fill="#475569" font-family="Instrument Sans, sans-serif" font-size="9.5" font-weight="600">Captions &amp; Audio</text>
+
+              <!-- Center Visual Wave Bridge -->
+              <circle cx="230" cy="158" r="78" fill="#FFFFFF" fill-opacity="0.54" />
+              <path d="M174 106C205 84 255 84 286 106" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" />
+              <rect x="195" y="72" width="70" height="30" rx="15" fill="#2563EB" />
+              <text x="210" y="91" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="700">Namaste</text>
+
+              <!-- Left Communicator -->
+              <path d="M90 268C90 218 112 186 146 186C178 186 196 212 198 268H90Z" fill="url(#regJacketLeft)" />
+              <rect x="135" y="164" width="18" height="26" rx="8" fill="#E6AD8B" />
+              <circle cx="144" cy="140" r="26" fill="#F0BA98" />
+              <path d="M118 136C118 119 130 109 145 109C160 109 170 119 170 133C158 127 142 125 129 129C124 131 120 134 118 136Z" fill="#142B5C" />
+              <circle cx="154" cy="139" r="2.2" fill="#142B5C" />
+              <path d="M148 149C152 152 156 152 159 149" stroke="#142B5C" stroke-width="2" stroke-linecap="round" />
+              <!-- Signing Hand -->
+              <path d="M174 206L205 178L212 150" stroke="#1D4ED8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M174 206L205 178L212 150" stroke="#60A5FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="212" cy="146" r="9.5" fill="#F0BA98" />
+              <path d="M207 140L205 130M211 139L212 128M215 140L218 130" stroke="#F0BA98" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Right Communicator -->
+              <path d="M262 268C264 212 282 186 314 186C348 186 370 218 370 268H262Z" fill="url(#regJacketRight)" />
+              <rect x="307" y="164" width="18" height="26" rx="8" fill="#F2B89B" />
+              <circle cx="316" cy="140" r="26" fill="#F7C7AE" />
+              <path d="M290 138C290 119 302 108 318 108C333 108 344 119 344 138C344 146 341 155 337 160C333 146 331 134 323 128C314 123 302 126 290 138Z" fill="#142B5C" />
+              <circle cx="306" cy="139" r="2.2" fill="#142B5C" />
+              <path d="M300 149C303 152 308 152 311 149" stroke="#142B5C" stroke-width="2" stroke-linecap="round" />
+              <!-- Signing Hand -->
+              <path d="M286 206L255 178L248 150" stroke="#6D28D9" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M286 206L255 178L248 150" stroke="#A78BFA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="248" cy="146" r="9.5" fill="#F7C7AE" />
+              <path d="M242 140L239 131M246 139L246 128M250 140L253 130" stroke="#F7C7AE" stroke-width="3" stroke-linecap="round" />
+
+              <rect x="64" y="266" width="332" height="5" rx="2.5" fill="#142B5C" fill-opacity="0.12" />
+            </svg>
           </div>
-        </aside>
 
-        <section class="auth-card" aria-labelledby="register-heading">
-          <div class="auth-card-header">
-            <h2 id="register-heading">Create Account</h2>
-            <p>Fill in your details below to register a new account.</p>
+          <p class="stitch-register-tagline">Connect. Communicate. Understand.</p>
+        </section>
+
+        <!-- Right Section: Glassmorphism Registration Card -->
+        <section class="auth-card stitch-login-card" aria-labelledby="register-heading">
+          <div class="auth-card-header stitch-login-card-header">
+            <h2 id="register-heading">Create Your Account</h2>
+            <p>Sign up to personalize your Indian Sign Language tools and save your progress.</p>
           </div>
 
           <!-- Active Session Box (shown only after GET /api/user/profile verifies a valid JWT) -->
@@ -138,15 +147,23 @@
               <label class="form-label" for="register-full-name">
                 Full Name <span class="form-required" aria-hidden="true">*</span>
               </label>
-              <input
-                type="text"
-                id="register-full-name"
-                name="full_name"
-                class="form-input"
-                placeholder="Enter your full name"
-                autocomplete="name"
-                required
-              />
+              <div class="input-wrapper stitch-input-wrapper">
+                <span class="stitch-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="register-full-name"
+                  name="full_name"
+                  class="form-input stitch-form-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
               <span class="field-error" id="register-full-name-error" role="alert"></span>
             </div>
 
@@ -154,15 +171,23 @@
               <label class="form-label" for="register-email">
                 Email Address <span class="form-required" aria-hidden="true">*</span>
               </label>
-              <input
-                type="email"
-                id="register-email"
-                name="email"
-                class="form-input"
-                placeholder="you@example.com"
-                autocomplete="email"
-                required
-              />
+              <div class="input-wrapper stitch-input-wrapper">
+                <span class="stitch-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  id="register-email"
+                  name="email"
+                  class="form-input stitch-form-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
               <span class="field-error" id="register-email-error" role="alert"></span>
             </div>
 
@@ -170,13 +195,19 @@
               <label class="form-label" for="register-password">
                 Password <span class="form-required" aria-hidden="true">*</span>
               </label>
-              <div class="input-wrapper">
+              <div class="input-wrapper stitch-input-wrapper">
+                <span class="stitch-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
                 <input
                   type="password"
                   id="register-password"
                   name="password"
-                  class="form-input form-input--password"
-                  placeholder="Create a password"
+                  class="form-input form-input--password stitch-form-input"
+                  placeholder="Create a strong password (min 8 chars)"
                   autocomplete="new-password"
                   required
                 />
@@ -193,7 +224,17 @@
                   </svg>
                 </button>
               </div>
-              <span class="field-hint">Use at least 8 characters.</span>
+
+              <!-- Password Strength Indicator -->
+              <div class="stitch-strength" id="password-strength-meter" data-strength="0" aria-live="polite">
+                <div class="stitch-strength-bars" aria-hidden="true">
+                  <span class="stitch-strength-bar"></span>
+                  <span class="stitch-strength-bar"></span>
+                  <span class="stitch-strength-bar"></span>
+                  <span class="stitch-strength-bar"></span>
+                </div>
+                <span class="stitch-strength-text" id="password-strength-label">Password strength: Use at least 8 characters</span>
+              </div>
               <span class="field-error" id="register-password-error" role="alert"></span>
             </div>
 
@@ -201,12 +242,18 @@
               <label class="form-label" for="register-confirm-password">
                 Confirm Password <span class="form-required" aria-hidden="true">*</span>
               </label>
-              <div class="input-wrapper">
+              <div class="input-wrapper stitch-input-wrapper">
+                <span class="stitch-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
                 <input
                   type="password"
                   id="register-confirm-password"
                   name="confirm_password"
-                  class="form-input form-input--password"
+                  class="form-input form-input--password stitch-form-input"
                   placeholder="Re-enter your password"
                   autocomplete="new-password"
                   required
@@ -227,15 +274,35 @@
               <span class="field-error" id="register-confirm-password-error" role="alert"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg auth-submit-btn" id="register-submit-btn">
+            <div class="form-field">
+              <label class="stitch-terms-label" for="register-terms">
+                <input type="checkbox" id="register-terms" name="accept_terms" required />
+                <span>I agree to the <strong>Terms &amp; Conditions</strong> and <strong>Privacy Policy</strong>.</span>
+              </label>
+              <span class="field-error" id="register-terms-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn stitch-btn-login btn-lg auth-submit-btn" id="register-submit-btn">
               <span>Create Account</span>
             </button>
           </form>
 
-          <p class="auth-switch">
-            Already have an account?
-            <a href="login.html">Sign in here</a>
-          </p>
+          <div class="stitch-or-divider" role="separator" aria-label="or">
+            <span>OR</span>
+          </div>
+
+          <div class="stitch-login-links">
+            <a href="login.html" class="btn stitch-btn-create btn-lg">
+              <span>Already have an account? Sign In</span>
+            </a>
+            <a href="index.html" class="stitch-back-home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span>Back to Home</span>
+            </a>
+          </div>
         </section>
       </div>
     </div>

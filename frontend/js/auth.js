@@ -11,6 +11,7 @@
   var API_BASE_URL = 'http://127.0.0.1:5001';
   var TOKEN_STORAGE_KEY = 'signconnect_auth_token';
   var USER_STORAGE_KEY = 'signconnect_auth_user';
+  var REMEMBERED_EMAIL_KEY = 'signconnect_remembered_email';
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var requestInProgress = false;
 
@@ -85,7 +86,11 @@
 
   function getStoredToken() {
     try {
-      return localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+      return (
+        localStorage.getItem(TOKEN_STORAGE_KEY) ||
+        sessionStorage.getItem(TOKEN_STORAGE_KEY) ||
+        ''
+      );
     } catch (err) {
       return '';
     }
@@ -95,6 +100,7 @@
     try {
       localStorage.removeItem(TOKEN_STORAGE_KEY);
       localStorage.removeItem(USER_STORAGE_KEY);
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
       localStorage.removeItem('signconnect_learned_signs_v1');
       localStorage.removeItem('signconnect_emergency_info_v1');
     } catch (err) {
@@ -191,6 +197,8 @@
       showAlert('Session Expired', 'Your session expired or was logged out. Please sign in again.', 'warning');
     } else if (params.get('logged_out') === '1' || params.get('auth') === 'logged_out') {
       showAlert('Signed Out', 'You have been logged out securely.', 'success');
+    } else if (params.get('account') === 'deleted') {
+      showAlert('Account Deleted', 'Your SignConnect AI account and associated records were permanently deleted.', 'info');
     }
   }
 
@@ -232,9 +240,34 @@
 
     var emailInput = document.getElementById('login-email');
     var passwordInput = document.getElementById('login-password');
+    var rememberCheckbox = document.getElementById('login-remember');
+    var forgotLink = document.getElementById('forgot-password-link');
     var emailError = document.getElementById('login-email-error');
     var passwordError = document.getElementById('login-password-error');
     var submitBtn = document.getElementById('login-submit-btn');
+
+    if (rememberCheckbox && emailInput) {
+      try {
+        var remembered = localStorage.getItem(REMEMBERED_EMAIL_KEY);
+        if (remembered) {
+          emailInput.value = remembered;
+          rememberCheckbox.checked = true;
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    if (forgotLink) {
+      forgotLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showAlert(
+          'Password Recovery',
+          'Self-service password reset via email is not enabled yet. After signing in, you can change your password in Profile > Account Settings, or create a new account.',
+          'warning'
+        );
+      });
+    }
 
     if (emailInput) {
       emailInput.addEventListener('input', function () {
@@ -294,6 +327,17 @@
         }
 
         saveAuthSession(data.token, data.user);
+        if (rememberCheckbox) {
+          try {
+            if (rememberCheckbox.checked) {
+              localStorage.setItem(REMEMBERED_EMAIL_KEY, email);
+            } else {
+              localStorage.removeItem(REMEMBERED_EMAIL_KEY);
+            }
+          } catch (err) {
+            // Ignore storage errors
+          }
+        }
         var verifiedUser = await verifyActiveSession();
         if (!verifiedUser) {
           clearAuthSession();
@@ -325,12 +369,56 @@
     var emailInput = document.getElementById('register-email');
     var passwordInput = document.getElementById('register-password');
     var confirmInput = document.getElementById('register-confirm-password');
+    var termsCheckbox = document.getElementById('register-terms');
 
     var fullNameError = document.getElementById('register-full-name-error');
     var emailError = document.getElementById('register-email-error');
     var passwordError = document.getElementById('register-password-error');
     var confirmError = document.getElementById('register-confirm-password-error');
+    var termsError = document.getElementById('register-terms-error');
+    var strengthMeter = document.getElementById('password-strength-meter');
+    var strengthLabel = document.getElementById('password-strength-label');
     var submitBtn = document.getElementById('register-submit-btn');
+
+    function updatePasswordStrength(pw) {
+      if (!strengthMeter || !strengthLabel) return;
+      var value = String(pw || '');
+      if (!value) {
+        strengthMeter.setAttribute('data-strength', '0');
+        strengthLabel.textContent = 'Password strength: Use at least 8 characters';
+        return;
+      }
+      var score = 0;
+      if (value.length >= 8) score += 1;
+      if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score += 1;
+      if (/[0-9]/.test(value)) score += 1;
+      if (/[^A-Za-z0-9]/.test(value) || value.length >= 12) score += 1;
+      if (score < 1) score = 1;
+
+      var labels = {
+        1: 'Password strength: Weak (add length & variety)',
+        2: 'Password strength: Fair (add numbers or symbols)',
+        3: 'Password strength: Good',
+        4: 'Password strength: Strong'
+      };
+      strengthMeter.setAttribute('data-strength', String(score));
+      strengthLabel.textContent = labels[score];
+    }
+
+    if (passwordInput) {
+      updatePasswordStrength(passwordInput.value);
+      passwordInput.addEventListener('input', function () {
+        updatePasswordStrength(passwordInput.value);
+      });
+    }
+
+    if (termsCheckbox) {
+      termsCheckbox.addEventListener('change', function () {
+        if (termsError && termsCheckbox.checked) {
+          termsError.textContent = '';
+        }
+      });
+    }
 
     [
       [fullNameInput, fullNameError],
@@ -396,6 +484,17 @@
         setFieldError(confirmInput, confirmError, '');
       }
 
+      if (termsCheckbox) {
+        if (!termsCheckbox.checked) {
+          if (termsError) {
+            termsError.textContent = 'Please accept the Terms & Conditions and Privacy Policy to continue.';
+          }
+          valid = false;
+        } else if (termsError) {
+          termsError.textContent = '';
+        }
+      }
+
       if (!valid) {
         showAlert('Validation Error', 'Please fix the highlighted registration fields.', 'warning');
         return;
@@ -424,6 +523,7 @@
         clearAuthSession();
         renderActiveSessionPanel(null);
         form.reset();
+        updatePasswordStrength('');
         showAlert(
           'Registration Successful',
           'Account created for ' + data.user.full_name + '. Redirecting to Login...',

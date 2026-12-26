@@ -23,6 +23,7 @@ from backend.database.db import DatabaseConnectionError
 from backend.models.user_model import (
     DuplicateEmailError,
     create_user,
+    find_user_auth_state_by_id,
     find_user_by_email,
     find_user_by_id,
     get_user_preferences,
@@ -60,13 +61,15 @@ def is_token_revoked(jti):
     return is_token_revoked_in_db(jti)
 
 
-def generate_auth_token(user):
+def generate_auth_token(user, token_version=None):
     """Create a signed HS256 JWT token for an authenticated user."""
     now = datetime.now(timezone.utc)
     expires_at = now + timedelta(minutes=Config.JWT_EXPIRATION_MINUTES)
+    tv = int(token_version if token_version is not None else user.get("token_version", 1))
     payload = {
         "sub": str(user["id"]),
         "email": user["email"],
+        "tv": tv,
         "jti": uuid.uuid4().hex,
         "iat": int(now.timestamp()),
         "exp": int(expires_at.timestamp()),
@@ -116,7 +119,7 @@ def token_required(route_fn):
         try:
             payload = decode_and_validate_token(token)
             user_id = int(payload["sub"])
-            user = find_user_by_id(user_id)
+            user, current_tv = find_user_auth_state_by_id(user_id)
         except jwt.ExpiredSignatureError:
             return (
                 jsonify(
@@ -146,6 +149,17 @@ def token_required(route_fn):
                     {
                         "success": False,
                         "error": "Authenticated user account no longer exists.",
+                    }
+                ),
+                401,
+            )
+
+        if "tv" in payload and int(payload["tv"]) != int(current_tv):
+            return (
+                jsonify(
+                    {
+                        "success": False,
+                        "error": "Session invalidated after password change. Please sign in again.",
                     }
                 ),
                 401,
@@ -307,7 +321,7 @@ def handle_login():
             )
 
         public_user = to_public_user(user_row)
-        token = generate_auth_token(public_user)
+        token = generate_auth_token(public_user, token_version=user_row.get("token_version", 1))
         return (
             jsonify(
                 {

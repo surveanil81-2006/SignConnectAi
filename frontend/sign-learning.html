@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SignConnect AI ISL Learning Library – Browse A–Z fingerspelling, categorized Indian Sign Language words, interactive preview playback, and local progress tracking." />
-  <title>Sign Language Learning | SignConnect AI</title>
+  <meta name="description" content="SignConnect AI Learn Indian Sign Language – Browse 50 verified ISL assets, explore categories, track learning levels, and sync progress." />
+  <title>Learn Indian Sign Language | SignConnect AI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="dashboard-body">
+<body class="dashboard-body stitch-dashboard stitch-learning-page">
   <a class="skip-link" href="#learning-main">Skip to Sign Learning library</a>
 
   <div class="dashboard-shell">
-    <!-- Responsive Sidebar Navigation -->
-    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+    <!-- 1. Fixed Left Glassmorphism Sidebar -->
+    <aside class="sidebar stitch-sidebar" id="dashboard-sidebar" aria-label="Workspace Navigation">
       <div class="sidebar-header">
         <a href="index.html" class="brand" aria-label="SignConnect AI Home">
           <span class="brand-mark" aria-hidden="true">
@@ -36,288 +42,378 @@
         </button>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Sidebar Links">
-        <div>
-          <p class="sidebar-group-title">Workspace</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="dashboard.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="7" height="9" x="3" y="3" rx="1" />
-                  <rect width="7" height="5" x="14" y="3" rx="1" />
-                  <rect width="7" height="9" x="14" y="12" rx="1" />
-                  <rect width="7" height="5" x="3" y="16" rx="1" />
-                </svg>
-                <span>Dashboard Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                  <polyline points="9 22 9 12 15 12 15 22" />
-                </svg>
-                <span>Homepage</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Communication Modules</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="sign-to-text.html" class="sidebar-link" data-module-link="Sign Language to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m22 8-6 4 6 4V8Z" />
-                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
-                </svg>
-                <span>Sign Language to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="speech-to-text.html" class="sidebar-link" data-module-link="Speech to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" x2="12" y1="19" y2="22" />
-                </svg>
-                <span>Speech to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-speech.html" class="sidebar-link" data-module-link="Text to Speech">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                <span>Text to Speech</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-sign.html" class="sidebar-link" data-module-link="Text to Sign">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                </svg>
-                <span>Text to Sign</span>
-              </a>
-            </li>
-            <li>
-              <a href="sign-learning.html" class="sidebar-link is-active" aria-current="page" data-module-link="Sign Language Learning">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                <span>Sign Language Learning</span>
-              </a>
-            </li>
-            <li>
-              <a href="emergency.html" class="sidebar-link sidebar-link--emergency" data-module-link="Emergency Communication">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <line x1="12" x2="12" y1="9" y2="13" />
-                  <line x1="12" x2="12.01" y1="17" y2="17" />
-                </svg>
-                <span>Emergency</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Account</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="profile.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>Profile Settings</span>
-              </a>
-            </li>
-            <li>
-              <a href="login.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" x2="3" y1="12" y2="12" />
-                </svg>
-                <span>Sign In / Switch User</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+      <nav class="sidebar-nav stitch-sidebar-nav" aria-label="Sidebar Links">
+        <ul class="sidebar-list stitch-sidebar-list">
+          <li>
+            <a href="dashboard.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Sign-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-sign.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Sign">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <span>Text-to-Sign</span>
+            </a>
+          </li>
+          <li>
+            <a href="speech-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Speech-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span>Speech-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-speech.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Speech">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Text-to-Speech</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-learning.html" class="sidebar-link stitch-sidebar-link is-active" aria-current="page" data-module-link="Sign Learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Sign Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="two-way-communication.html" class="sidebar-link stitch-sidebar-link" data-module-link="Two-Way Communication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Two-Way Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="translation-history.html" class="sidebar-link stitch-sidebar-link" data-module-link="Translation History">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <span>Translation History</span>
+            </a>
+          </li>
+          <li>
+            <a href="emergency.html" class="sidebar-link stitch-sidebar-link sidebar-link--emergency" data-module-link="Emergency Assistance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" x2="12" y1="9" y2="13" />
+                <line x1="12" x2="12.01" y1="17" y2="17" />
+              </svg>
+              <span>Emergency Assistance</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
       </nav>
 
-      <div class="sidebar-footer">
-        <a href="profile.html" class="sidebar-user" aria-label="Open User Profile">
-          <span class="user-avatar" aria-hidden="true">SC</span>
-          <span class="user-meta">
-            <span class="user-name">Guest Communicator</span>
-            <span class="user-role">Visual Accessibility Profile</span>
-          </span>
-        </a>
+      <div class="sidebar-footer stitch-sidebar-footer">
+        <button type="button" class="sidebar-link stitch-sidebar-link stitch-logout-btn" id="dashboard-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Backdrop for Mobile Sidebar -->
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Main Workspace -->
-    <div class="dashboard-main">
-      <!-- Top Header Bar -->
-      <header class="topbar">
+    <div class="dashboard-main stitch-dashboard-main">
+      <!-- 1. Top Header with Search, Notification Icon, User Profile -->
+      <header class="topbar stitch-topbar">
         <div class="topbar-left">
-          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar navigation" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-label="Open sidebar navigation"
+            aria-expanded="false"
+            aria-controls="dashboard-sidebar"
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" x2="20" y1="12" y2="12" />
               <line x1="4" x2="20" y1="6" y2="6" />
               <line x1="4" x2="20" y1="18" y2="18" />
             </svg>
           </button>
-          <div class="topbar-title">
-            <h1>Sign Language Learning</h1>
-            <p>Interactive Indian Sign Language (ISL) A–Z fingerspelling and common vocabulary library</p>
+          <div class="topbar-title stitch-topbar-title">
+            <h1 id="learning-page-heading">Learn Indian Sign Language</h1>
+            <p>Discover, practice and master Indian Sign Language step by step.</p>
           </div>
         </div>
 
-        <div class="topbar-actions">
-          <button type="button" class="a11y-toggle-btn" id="large-text-toggle" aria-pressed="false" aria-label="Toggle larger text size">
+        <div class="stitch-topbar-right">
+          <div class="stitch-search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-              <circle cx="12" cy="12" r="3" />
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
             </svg>
-            <span>Large Text</span>
+            <label class="sr-only" for="learning-search-input">Search signs</label>
+            <input
+              type="search"
+              id="learning-search-input"
+              placeholder="Search ISL signs or letters..."
+              aria-label="Search ISL signs by word or letter"
+            />
+          </div>
+
+          <button type="button" class="stitch-icon-btn" id="dashboard-notify-btn" aria-label="Show learning notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="stitch-notify-dot" aria-hidden="true"></span>
           </button>
-          <a href="dashboard.html" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+          <a href="profile.html" class="stitch-user-pill" aria-label="Open User Profile">
+            <span class="stitch-user-avatar" id="topbar-user-avatar" aria-hidden="true">SC</span>
+            <span class="stitch-user-meta">
+              <strong id="topbar-user-name">Guest Communicator</strong>
+              <span id="topbar-user-email">ISL Learner</span>
+            </span>
+          </a>
         </div>
       </header>
 
-      <main class="dashboard-content" id="learning-main">
-        <!-- Hero Overview -->
-        <section class="tool-hero-card" aria-labelledby="learning-hero-title">
-          <div class="tool-hero-copy">
-            <span class="status-pill status-pill--info">50 Verified ISL Assets • Frontend Library</span>
-            <h2 id="learning-hero-title">Learn Indian Sign Language (ISL)</h2>
-            <p>
-              Explore A–Z ISL fingerspelling and 24 essential vocabulary demonstrations across Greetings, Daily Life, Family, Food, and Emergency categories. Click any card for a larger preview.
-            </p>
-          </div>
-
-          <div class="tool-status-card is-active" id="learning-status-card" role="status" aria-live="polite">
-            <span class="listening-dot" aria-hidden="true"></span>
-            <span id="learning-status-text">0 / 50 Signs Learned</span>
-          </div>
-        </section>
-
-        <!-- Local Progress Card -->
-        <section class="card tool-panel learn-progress-panel" aria-labelledby="progress-heading">
-          <div class="learn-progress-header">
+      <main class="dashboard-content stitch-dash-content" id="learning-main">
+        <!-- 2. Learning Progress Card -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="progress-heading">
+          <div class="stitch-card-head">
             <div>
-              <h2 id="progress-heading">Your Learning Progress</h2>
-              <p class="field-hint" id="learning-sync-note">Saved locally in this browser (`localStorage`). Sign in to sync progress with your MySQL account.</p>
+              <h2 id="progress-heading">Learning Progress</h2>
+              <p class="stitch-card-sub" id="learning-sync-note">
+                Saved in browser storage. Sign in to sync mastered signs with your MySQL account.
+              </p>
             </div>
-            <div class="action-toolbar">
+            <div class="stitch-activity-controls">
+              <span class="status-pill status-pill--info" id="learning-status-text">0 / 50 Signs Learned</span>
               <span class="status-pill status-pill--info" id="progress-percentage-pill">0% Complete</span>
               <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn">Reset Progress</button>
             </div>
           </div>
 
-          <div class="learn-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="learning-progressbar" aria-label="Learned ISL signs progress">
-            <div class="learn-progress-fill" id="learning-progress-fill"></div>
+          <div class="stitch-learn-stats-grid">
+            <div class="landmark-stat stitch-mini-stat">
+              <span class="landmark-stat-label">Total Signs Available</span>
+              <strong class="landmark-stat-value" id="stat-total-signs">50</strong>
+            </div>
+            <div class="landmark-stat stitch-mini-stat">
+              <span class="landmark-stat-label">Signs Learned</span>
+              <strong class="landmark-stat-value" id="stat-signs-learned-count">0</strong>
+            </div>
+            <div class="landmark-stat stitch-mini-stat">
+              <span class="landmark-stat-label">Learning Progress</span>
+              <strong class="landmark-stat-value" id="stat-progress-pct">0%</strong>
+            </div>
+            <div class="landmark-stat stitch-mini-stat">
+              <span class="landmark-stat-label">Current Learning Level</span>
+              <strong class="landmark-stat-value" id="stat-current-level">Beginner</strong>
+            </div>
+          </div>
+
+          <div class="stitch-progress-bar-wrap">
+            <div class="learn-progress-header">
+              <span class="field-label">Completed Signs</span>
+              <span class="stitch-progress-label" id="learning-completed-summary">0 of 50 mastered</span>
+            </div>
+            <div
+              class="learn-progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="50"
+              aria-valuenow="0"
+              id="learning-progressbar"
+              aria-label="Learned ISL signs progress"
+            >
+              <div class="learn-progress-fill" id="learning-progress-fill" style="width: 0%;"></div>
+            </div>
           </div>
         </section>
 
-        <!-- Search and Category Filter Controls -->
-        <section class="card tool-panel learn-toolbar" aria-labelledby="filter-heading">
-          <div class="section-bar">
-            <h2 id="filter-heading">Search &amp; Filter Signs</h2>
-            <span class="status-pill status-pill--info" id="matching-count-pill">50 Signs Shown</span>
-          </div>
+        <!-- 3. Featured Sign of the Day + 7. Recently Learned Split -->
+        <div class="stitch-learn-top-split">
+          <!-- 3. Featured Sign of the Day Card -->
+          <section class="stitch-glass-card stitch-sign-card stitch-featured-card" aria-labelledby="featured-sign-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="featured-sign-heading">Featured Sign of the Day</h2>
+                <p class="stitch-card-sub">Highlighted demonstration from the verified ISL library</p>
+              </div>
+              <span class="status-pill status-pill--info" id="featured-sign-category">Greetings</span>
+            </div>
 
-          <div class="learn-search-row">
-            <label class="sr-only" for="learning-search-input">Search by letter or word</label>
-            <input
-              type="search"
-              id="learning-search-input"
-              class="field-control"
-              placeholder="Search by letter (e.g. A, M) or word (e.g. Hello, Water, Help)..."
-              aria-label="Search ISL signs by word or letter"
-            />
-            <button type="button" class="btn btn-secondary" id="clear-learning-search-btn">Clear Search</button>
-          </div>
+            <div class="stitch-featured-body">
+              <div class="stitch-featured-media-wrap" id="featured-sign-media"></div>
+              <div class="stitch-featured-info">
+                <h3 id="featured-sign-name">Hello</h3>
+                <p class="stitch-featured-meaning">
+                  <strong>Meaning:</strong> <span id="featured-sign-meaning">Polite greeting used to start a conversation.</span>
+                </p>
+                <p class="stitch-featured-desc" id="featured-sign-description">
+                  Watch the demonstration closely to follow the dominant handshape, palm orientation, and natural greeting motion.
+                </p>
+                <p class="stitch-featured-attr" id="featured-sign-attribution"></p>
+                <button type="button" class="btn stitch-btn-primary" id="featured-practice-btn">
+                  <span>Practice This Sign</span>
+                </button>
+              </div>
+            </div>
+          </section>
 
-          <div class="filter-pills" id="learning-category-pills" role="group" aria-label="Filter signs by category">
-            <button type="button" class="filter-pill is-active" data-category="all">All (50)</button>
-            <button type="button" class="filter-pill" data-category="Alphabet">Alphabet A–Z (26)</button>
-            <button type="button" class="filter-pill" data-category="Greetings">Greetings (5)</button>
-            <button type="button" class="filter-pill" data-category="Daily Life">Daily Life (8)</button>
-            <button type="button" class="filter-pill" data-category="Family">Family (2)</button>
-            <button type="button" class="filter-pill" data-category="Food">Food (4)</button>
-            <button type="button" class="filter-pill" data-category="Emergency">Emergency (5)</button>
-          </div>
-        </section>
+          <!-- 7. Recently Learned Signs Card -->
+          <section class="stitch-glass-card stitch-sign-card" aria-labelledby="recent-learned-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="recent-learned-heading">Recently Learned Signs</h2>
+                <p class="stitch-card-sub">Mastered signs ready for quick review</p>
+              </div>
+              <span class="status-pill status-pill--info" id="recent-learned-pill">0 Mastered</span>
+            </div>
 
-        <!-- Empty Search State -->
-        <div class="learn-empty-state" id="learning-empty-state" role="status" hidden>
-          <strong>No matching ISL signs found</strong>
-          <p>Try searching for a letter (A–Z) or a common word like Hello, Thank You, Help, Water, Yes, No, Please, or Sorry.</p>
-          <button type="button" class="btn btn-primary btn-sm" id="reset-filters-btn">Show All 50 Signs</button>
+            <div class="stitch-recent-learned-list" id="recent-learned-list" aria-live="polite">
+              <div class="stitch-recent-empty">
+                No mastered signs yet. Click <strong>Learn</strong> on any card below and mark it as mastered to track it here.
+              </div>
+            </div>
+          </section>
         </div>
 
-        <!-- Section 1: ISL Alphabet A-Z -->
-        <section class="section-block" id="alphabet-section" aria-labelledby="alphabet-heading">
-          <div class="learn-section-header">
-            <h2 id="alphabet-heading">ISL Alphabet (A–Z Fingerspelling)</h2>
-            <span class="status-pill status-pill--info" id="alphabet-count-pill">26 Letters</span>
+        <!-- 4. Explore Categories (6 Cards) -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="explore-categories-heading">
+          <div class="stitch-card-head">
+            <div>
+              <h2 id="explore-categories-heading">Explore Categories</h2>
+              <p class="stitch-card-sub">Click a category card to filter the Sign Learning Library below</p>
+            </div>
+            <button type="button" class="btn stitch-btn-soft btn-sm" id="show-all-categories-btn">Show All (50)</button>
           </div>
-          <div class="learn-grid learn-grid--alphabet" id="alphabet-grid" role="list"></div>
+
+          <div class="stitch-categories-grid" id="explore-categories-grid" role="list"></div>
         </section>
 
-        <!-- Section 2: Categorized Common ISL Words -->
-        <section class="section-block" id="words-section" aria-labelledby="words-heading">
-          <div class="learn-section-header">
-            <h2 id="words-heading">Common ISL Words by Category</h2>
-            <span class="status-pill status-pill--info" id="words-count-pill">24 Words</span>
+        <!-- 6. Learning Levels (3 Cards: Beginner, Intermediate, Advanced) -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="learning-levels-heading">
+          <div class="stitch-card-head">
+            <div>
+              <h2 id="learning-levels-heading">Learning Levels</h2>
+              <p class="stitch-card-sub">Progress across the 50 verified ISL signs organized by level</p>
+            </div>
           </div>
-          <div class="learn-grid" id="words-grid" role="list"></div>
+
+          <div class="stitch-levels-grid" id="learning-levels-grid"></div>
+        </section>
+
+        <!-- 5. Sign Learning Library (Searchable, Filterable Card Grid) -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="library-heading">
+          <div class="stitch-card-head">
+            <div>
+              <h2 id="library-heading">Sign Learning Library</h2>
+              <p class="stitch-card-sub">Browse verified ISL image, GIF, and MP4 demonstrations with proper attribution</p>
+            </div>
+            <div class="stitch-activity-controls">
+              <span class="status-pill status-pill--info" id="matching-count-pill">50 Signs Shown</span>
+              <button type="button" class="btn stitch-btn-soft btn-sm" id="clear-learning-search-btn">Clear Filter</button>
+            </div>
+          </div>
+
+          <div class="filter-pills stitch-learn-pills" id="learning-category-pills" role="group" aria-label="Filter signs by category">
+            <button type="button" class="filter-pill is-active" data-category="all">All (50)</button>
+            <button type="button" class="filter-pill" data-category="Alphabets (A–Z)">Alphabets (A–Z)</button>
+            <button type="button" class="filter-pill" data-category="Numbers">Numbers</button>
+            <button type="button" class="filter-pill" data-category="Greetings">Greetings</button>
+            <button type="button" class="filter-pill" data-category="Common Words">Common Words</button>
+            <button type="button" class="filter-pill" data-category="Daily Conversations">Daily Conversations</button>
+            <button type="button" class="filter-pill" data-category="Emergency Signs">Emergency Signs</button>
+          </div>
+
+          <!-- Empty Filter / Search / Numbers State -->
+          <div class="stitch-learn-empty" id="learning-empty-state" role="status" hidden>
+            <strong id="learning-empty-title">No matching ISL signs found</strong>
+            <p id="learning-empty-message">
+              Try searching for a letter (A–Z) or verified words such as Hello, Thank You, Help, Water, Yes, No, Please, or Sorry.
+            </p>
+            <button type="button" class="btn stitch-btn-primary btn-sm" id="reset-filters-btn">Show All 50 Signs</button>
+          </div>
+
+          <div class="stitch-library-grid" id="library-grid" role="list" aria-label="ISL Sign Learning Cards"></div>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- Larger Sign Preview Modal -->
+  <!-- Interactive Sign Preview Modal -->
   <div class="learn-modal-backdrop" id="preview-modal-backdrop" hidden>
-    <div class="learn-modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="learn-modal stitch-learn-modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
       <div class="learn-modal-header">
         <div>
           <span class="status-pill status-pill--info" id="preview-modal-category">Category</span>
           <h2 id="preview-modal-title">Sign Preview</h2>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="preview-close-btn" aria-label="Close preview">Close</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="preview-close-btn" aria-label="Close preview">Close</button>
       </div>
 
-      <div class="learn-modal-stage" id="preview-modal-stage">
+      <div class="learn-modal-stage stitch-modal-stage" id="preview-modal-stage">
         <video id="preview-video" class="learn-preview-el" controls loop muted playsinline hidden></video>
         <img id="preview-image" class="learn-preview-el" src="" alt="" hidden />
         <canvas id="preview-canvas" class="learn-preview-el" hidden></canvas>
       </div>
 
-      <div class="action-toolbar">
-        <button type="button" class="btn btn-primary btn-sm" id="preview-play-btn">Play / Replay</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="preview-pause-btn">Pause</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="preview-prev-btn">Previous</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="preview-next-btn">Next</button>
-        <button type="button" class="btn btn-navy btn-sm" id="preview-learned-btn">Mark as Learned</button>
+      <p class="stitch-modal-desc" id="preview-modal-description"></p>
+
+      <div class="stitch-sign-btn-row">
+        <button type="button" class="btn stitch-btn-primary btn-sm" id="preview-play-btn">Play / Replay</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="preview-pause-btn">Pause</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="preview-prev-btn">Previous</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="preview-next-btn">Next</button>
+        <button type="button" class="btn stitch-btn-purple btn-sm" id="preview-learned-btn">Mark as Mastered</button>
       </div>
 
       <p class="field-hint" id="preview-playback-status">Click Play or Pause to control supported video/GIF demonstrations.</p>
 
-      <div class="learn-modal-attribution" id="preview-attribution"></div>
+      <div class="learn-modal-attribution stitch-modal-attribution" id="preview-attribution"></div>
     </div>
   </div>
 

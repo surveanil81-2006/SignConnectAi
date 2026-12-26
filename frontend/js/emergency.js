@@ -1,154 +1,32 @@
 /**
  * emergency.js
- * Frontend-only Emergency Communication logic for SignConnect AI.
- * Handles quick communication phrase cards, high-contrast display toggle,
- * Clipboard API copying with fallback, and device-only localStorage demo info.
- * Makes zero backend or external API calls.
+ * Authenticated Stitch Emergency Assistance controller for SignConnect AI.
+ *
+ * Security & Honesty Guarantees:
+ * - Contacts are loaded/saved strictly for the authenticated user via MySQL APIs.
+ * - Never dials 112 or sends messages automatically.
+ * - Requires explicit user confirmation in #sos-confirm-modal before revealing
+ *   the manual tel:112 action and flashcard helper.
  */
 
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'signconnect_emergency_info_v1';
   var TOKEN_STORAGE_KEY = 'signconnect_auth_token';
-  var API_BASE_URL = 'http://127.0.0.1:5001';
-  var DEFAULT_DISPLAY_TEXT = 'Select a message card below to display it clearly.';
-  var PHONE_PATTERN = /^\+?[0-9\s\-()]{7,18}$/;
+  var synthesisSupported =
+    'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
 
   var state = {
-    selectedMessage: '',
-    highContrastCard: false,
-    info: {
-      userName: '',
-      contactName: '',
-      contactPhone: '',
-      medicalInfo: ''
-    }
+    user: null,
+    contacts: [],
+    selectedPhrase:
+      'I am Deaf / Hard of Hearing. Please communicate with me using text or Indian Sign Language.',
+    editingContactId: null,
+    deletingContactId: null,
+    lastFocusedElement: null
   };
 
   var els = {};
-
-  function cacheElements() {
-    els.alert = document.getElementById('emergency-alert');
-    els.alertTitle = document.getElementById('emergency-alert-title');
-    els.alertMsg = document.getElementById('emergency-alert-message');
-
-    els.messageStage = document.getElementById('emergency-message-stage');
-    els.displayMessage = document.getElementById('emergency-display-message');
-    els.contrastBtn = document.getElementById('emergency-contrast-btn');
-    els.copyBtn = document.getElementById('copy-emergency-msg-btn');
-    els.clearBtn = document.getElementById('clear-emergency-msg-btn');
-
-    els.phraseBtns = document.querySelectorAll('.em-phrase-btn[data-phrase]');
-    els.quickMsgBtns = document.querySelectorAll('[data-quick-msg]');
-
-    els.quickContactSummary = document.getElementById('quick-contact-summary');
-    els.quickCallBtn = document.getElementById('quick-call-contact-btn');
-    els.savedInfoBanner = document.getElementById('saved-info-banner');
-    els.syncBadge = document.getElementById('emergency-sync-badge');
-    els.syncNote = document.getElementById('emergency-sync-note');
-    els.savedInfoSummary = document.getElementById('saved-info-summary');
-    els.savedContactTelLink = document.getElementById('saved-contact-tel-link');
-
-    els.form = document.getElementById('emergency-info-form');
-    els.userName = document.getElementById('em-user-name');
-    els.contactName = document.getElementById('em-contact-name');
-    els.contactPhone = document.getElementById('em-contact-phone');
-    els.medicalInfo = document.getElementById('em-medical-info');
-
-    els.userNameErr = document.getElementById('em-user-name-error');
-    els.contactNameErr = document.getElementById('em-contact-name-error');
-    els.contactPhoneErr = document.getElementById('em-contact-phone-error');
-    els.medicalInfoErr = document.getElementById('em-medical-info-error');
-    els.resetBtn = document.getElementById('reset-emergency-info-btn');
-  }
-
-  function notifyUser(message) {
-    if (window.SignConnectUI && typeof window.SignConnectUI.showNotice === 'function') {
-      window.SignConnectUI.showNotice(message);
-    }
-  }
-
-  function showAlert(title, message, variant) {
-    if (!els.alert || !els.alertTitle || !els.alertMsg) return;
-    els.alert.classList.remove('alert-banner--info', 'alert-banner--success', 'alert-banner--warning', 'alert-banner--error');
-    els.alert.classList.add('alert-banner--' + (variant || 'info'));
-    els.alertTitle.textContent = title;
-    els.alertMsg.textContent = message;
-    els.alert.hidden = false;
-  }
-
-  function hideAlert() {
-    if (els.alert) els.alert.hidden = true;
-  }
-
-  function setFieldError(inputEl, errorEl, message) {
-    if (errorEl) errorEl.textContent = message || '';
-    if (inputEl) {
-      inputEl.classList.toggle('is-invalid', Boolean(message));
-      inputEl.setAttribute('aria-invalid', message ? 'true' : 'false');
-    }
-  }
-
-  function selectMessage(phrase) {
-    state.selectedMessage = phrase || '';
-
-    if (els.displayMessage) {
-      els.displayMessage.textContent = state.selectedMessage || DEFAULT_DISPLAY_TEXT;
-    }
-    if (els.copyBtn) els.copyBtn.disabled = !state.selectedMessage;
-    if (els.clearBtn) els.clearBtn.disabled = !state.selectedMessage;
-
-    if (els.phraseBtns && els.phraseBtns.length) {
-      els.phraseBtns.forEach(function (btn) {
-        var isMatch = btn.getAttribute('data-phrase') === state.selectedMessage;
-        btn.classList.toggle('is-selected', isMatch);
-        btn.setAttribute('aria-pressed', String(isMatch));
-      });
-    }
-  }
-
-  async function copySelectedMessage() {
-    if (!state.selectedMessage) {
-      showAlert('No Message Selected', 'Choose an emergency message card first before copying.', 'warning');
-      return;
-    }
-
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        await navigator.clipboard.writeText(state.selectedMessage);
-      } else {
-        var helper = document.createElement('textarea');
-        helper.value = state.selectedMessage;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'fixed';
-        helper.style.left = '-9999px';
-        document.body.appendChild(helper);
-        helper.select();
-        var copied = document.execCommand('copy');
-        document.body.removeChild(helper);
-        if (!copied) {
-          throw new Error('Copy command failed');
-        }
-      }
-      showAlert('Message Copied', 'Copied "' + state.selectedMessage + '" to clipboard.', 'success');
-      notifyUser('Emergency message copied.');
-    } catch (err) {
-      showAlert(
-        'Clipboard Unavailable',
-        'Could not copy automatically in this browser. The selected message remains shown above in large text.',
-        'warning'
-      );
-    }
-  }
-
-  function sanitizeTelHref(phone) {
-    return 'tel:' + String(phone || '').replace(/[^0-9+]/g, '');
-  }
-
-  function countDigits(phone) {
-    return String(phone || '').replace(/\D/g, '').length;
-  }
 
   function getApiBaseUrl() {
     if (typeof window.getSignConnectApiBaseUrl === 'function') {
@@ -157,348 +35,643 @@
     if (window.location.protocol.indexOf('http') === 0 && window.location.port === '5001') {
       return '';
     }
-    return API_BASE_URL;
+    return 'http://127.0.0.1:5001';
   }
 
   function getAuthToken() {
     try {
-      return localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+      return (
+        localStorage.getItem(TOKEN_STORAGE_KEY) ||
+        sessionStorage.getItem(TOKEN_STORAGE_KEY) ||
+        ''
+      );
     } catch (err) {
       return '';
     }
   }
 
-  function loadDeviceInfo() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      var parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        state.info = {
-          userName: String(parsed.userName || ''),
-          contactName: String(parsed.contactName || ''),
-          contactPhone: String(parsed.contactPhone || ''),
-          medicalInfo: String(parsed.medicalInfo || '')
-        };
-      }
-    } catch (err) {
-      // Ignore malformed localStorage data cleanly
-    }
+  function cacheElements() {
+    els.alertBanner = document.getElementById('emergency-alert');
+    els.alertTitle = document.getElementById('emergency-alert-title');
+    els.alertMessage = document.getElementById('emergency-alert-message');
+
+    els.activateSosBtn = document.getElementById('activate-sos-btn');
+    els.sosConfirmedPanel = document.getElementById('sos-confirmed-panel');
+    els.sosOpenFlashcardBtn = document.getElementById('sos-open-flashcard-btn');
+
+    els.sosConfirmModal = document.getElementById('sos-confirm-modal');
+    els.sosModalCloseBtn = document.getElementById('sos-modal-close-btn');
+    els.sosContinueBtn = document.getElementById('sos-continue-btn');
+    els.sosCancelBtn = document.getElementById('sos-cancel-btn');
+
+    els.contactsCountBadge = document.getElementById('contacts-count-badge');
+    els.addContactBtn = document.getElementById('add-contact-btn');
+    els.emptyAddContactBtn = document.getElementById('empty-add-contact-btn');
+    els.contactsGrid = document.getElementById('emergency-contacts-grid');
+    els.contactsEmptyState = document.getElementById('contacts-empty-state');
+
+    els.contactFormModal = document.getElementById('contact-form-modal');
+    els.contactModalTitle = document.getElementById('contact-modal-title');
+    els.contactModalCloseBtn = document.getElementById('contact-modal-close-btn');
+    els.contactModalForm = document.getElementById('contact-modal-form');
+    els.contactNameInput = document.getElementById('contact-name-input');
+    els.contactRelInput = document.getElementById('contact-relationship-input');
+    els.contactPhoneInput = document.getElementById('contact-phone-input');
+    els.contactFormError = document.getElementById('contact-form-error');
+    els.contactSaveBtn = document.getElementById('contact-save-btn');
+    els.contactCancelBtn = document.getElementById('contact-cancel-btn');
+
+    els.contactDeleteModal = document.getElementById('contact-delete-modal');
+    els.contactDeleteCloseBtn = document.getElementById('contact-delete-close-btn');
+    els.contactDeleteMessage = document.getElementById('contact-delete-message');
+    els.contactDeleteConfirmBtn = document.getElementById('contact-delete-confirm-btn');
+    els.contactDeleteCancelBtn = document.getElementById('contact-delete-cancel-btn');
+
+    els.phrasesList = document.getElementById('quick-phrases-list');
+    els.flashcardPreview = document.getElementById('visual-flashcard-preview');
+    els.flashcardPhraseText = document.getElementById('flashcard-phrase-text');
+    els.flashcardUserName = document.getElementById('flashcard-user-name');
+    els.flashcardPrimaryContact = document.getElementById('flashcard-primary-contact');
+    els.showResponderBtn = document.getElementById('show-responder-btn');
+    els.flashcardSpeakBtn = document.getElementById('flashcard-speak-btn');
+    els.flashcardCopyBtn = document.getElementById('flashcard-copy-btn');
+
+    els.presentationOverlay = document.getElementById('flashcard-presentation-overlay');
+    els.exitPresentationBtn = document.getElementById('exit-presentation-btn');
+    els.presentationPhraseText = document.getElementById('presentation-phrase-text');
+    els.presentationUserName = document.getElementById('presentation-user-name');
+    els.presentationPrimaryContact = document.getElementById('presentation-primary-contact');
+    els.presentationSpeakBtn = document.getElementById('presentation-speak-btn');
+    els.presentationCopyBtn = document.getElementById('presentation-copy-btn');
+
+    els.toast = document.getElementById('visual-toast');
+    els.toastMsg = document.getElementById('visual-toast-message');
   }
 
-  function saveDeviceInfo() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.info));
-      return true;
-    } catch (err) {
-      return false;
+  function showToast(message) {
+    if (window.SignConnectApp && typeof window.SignConnectApp.showToast === 'function') {
+      window.SignConnectApp.showToast(message);
+      return;
     }
+    if (!els.toast || !els.toastMsg) return;
+    els.toastMsg.textContent = message;
+    els.toast.classList.add('is-visible');
+    window.clearTimeout(els.toast._hideTimer);
+    els.toast._hideTimer = window.setTimeout(function () {
+      els.toast.classList.remove('is-visible');
+    }, 3000);
   }
 
-  async function loadServerContactIfSignedIn() {
+  function setAlert(title, message) {
+    if (!els.alertBanner || !els.alertTitle || !els.alertMessage) return;
+    if (!message) {
+      els.alertBanner.hidden = true;
+      return;
+    }
+    els.alertTitle.textContent = title || 'Emergency Notice';
+    els.alertMessage.textContent = message;
+    els.alertBanner.hidden = false;
+  }
+
+  function redirectUnauthenticated() {
+    try {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    } catch (err) {
+      // ignore storage errors
+    }
+    window.location.replace('login.html?auth=required');
+  }
+
+  async function apiFetch(path, options) {
     var token = getAuthToken();
-    if (!token) return;
-    try {
-      var resp = await fetch(getApiBaseUrl() + '/api/user/emergency-contact', {
-        method: 'GET',
-        headers: { Authorization: 'Bearer ' + token }
-      });
-      if (resp.status === 401 || resp.status === 403) {
-        state.info = { userName: '', contactName: '', contactPhone: '', medicalInfo: '' };
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
-        renderDeviceInfo();
-        return;
-      }
-      if (!resp.ok) return;
-      var data = await resp.json();
-      if (!data || !data.success) return;
-
-      if (els.syncBadge) {
-        els.syncBadge.textContent = 'Synced with MySQL Account';
-        els.syncBadge.className = 'status-pill status-pill--success';
-      }
-      if (data.emergency_contact) {
-        state.info = {
-          userName: String(data.emergency_contact.user_name || ''),
-          contactName: String(data.emergency_contact.contact_name || ''),
-          contactPhone: String(data.emergency_contact.contact_phone || ''),
-          medicalInfo: String(data.emergency_contact.medical_info || '')
-        };
-        saveDeviceInfo();
-      } else {
-        state.info = { userName: '', contactName: '', contactPhone: '', medicalInfo: '' };
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
-      }
-      renderDeviceInfo();
-    } catch (err) {
-      // Keep local fallback quietly
-    }
-  }
-
-  function renderDeviceInfo() {
-    if (els.userName) els.userName.value = state.info.userName;
-    if (els.contactName) els.contactName.value = state.info.contactName;
-    if (els.contactPhone) els.contactPhone.value = state.info.contactPhone;
-    if (els.medicalInfo) els.medicalInfo.value = state.info.medicalInfo;
-
-    var hasSavedContact = Boolean(state.info.contactName && state.info.contactPhone);
-    var telHref = hasSavedContact ? sanitizeTelHref(state.info.contactPhone) : '#';
-
-    if (els.quickContactSummary) {
-      els.quickContactSummary.textContent = hasSavedContact
-        ? 'Saved on this device: ' + state.info.contactName + ' (' + state.info.contactPhone + ')'
-        : 'Add a trusted contact below to view or dial them from this device.';
+    if (!token) {
+      redirectUnauthenticated();
+      throw new Error('Authentication required.');
     }
 
-    if (els.quickCallBtn) {
-      els.quickCallBtn.href = telHref;
-      els.quickCallBtn.hidden = !hasSavedContact;
-      if (hasSavedContact) {
-        els.quickCallBtn.textContent = 'Call ' + state.info.contactName;
-      }
-    }
+    var opts = options || {};
+    var headers = Object.assign(
+      {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/json'
+      },
+      opts.headers || {}
+    );
 
-    if (els.savedInfoBanner && els.savedInfoSummary && els.savedContactTelLink) {
-      if (state.info.userName && hasSavedContact) {
-        var summary =
-          'Saved on this device only — Name: ' +
-          state.info.userName +
-          ' • Contact: ' +
-          state.info.contactName +
-          ' (' +
-          state.info.contactPhone +
-          ')';
-        if (state.info.medicalInfo) {
-          summary += ' • Note: ' + state.info.medicalInfo;
-        }
-        els.savedInfoSummary.textContent = summary;
-        els.savedContactTelLink.href = telHref;
-        els.savedContactTelLink.hidden = false;
-        els.savedInfoBanner.hidden = false;
-      } else {
-        els.savedInfoBanner.hidden = true;
-        els.savedContactTelLink.hidden = true;
-      }
-    }
-  }
-
-  function initMessageControls() {
-    if (els.phraseBtns && els.phraseBtns.length) {
-      els.phraseBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          hideAlert();
-          var phrase = btn.getAttribute('data-phrase') || '';
-          selectMessage(phrase);
-          notifyUser('Displayed: ' + phrase);
-        });
-      });
-    }
-
-    if (els.quickMsgBtns && els.quickMsgBtns.length) {
-      els.quickMsgBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          hideAlert();
-          var phrase = btn.getAttribute('data-quick-msg') || '';
-          selectMessage(phrase);
-          if (els.messageStage && typeof els.messageStage.scrollIntoView === 'function') {
-            els.messageStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          notifyUser('Displayed urgent card: ' + phrase);
-        });
-      });
-    }
-
-    if (els.copyBtn) {
-      els.copyBtn.addEventListener('click', copySelectedMessage);
-    }
-
-    if (els.clearBtn) {
-      els.clearBtn.addEventListener('click', function () {
-        selectMessage('');
-        hideAlert();
-        notifyUser('Emergency message cleared.');
-      });
-    }
-
-    if (els.contrastBtn && els.messageStage) {
-      els.contrastBtn.addEventListener('click', function () {
-        state.highContrastCard = !state.highContrastCard;
-        els.messageStage.classList.toggle('is-high-contrast', state.highContrastCard);
-        els.contrastBtn.setAttribute('aria-pressed', String(state.highContrastCard));
-        notifyUser(state.highContrastCard ? 'High-contrast card enabled.' : 'Standard card theme restored.');
-      });
-    }
-  }
-
-  function initEmergencyInfoForm() {
-    [
-      [els.userName, els.userNameErr],
-      [els.contactName, els.contactNameErr],
-      [els.contactPhone, els.contactPhoneErr],
-      [els.medicalInfo, els.medicalInfoErr]
-    ].forEach(function (pair) {
-      if (pair[0]) {
-        pair[0].addEventListener('input', function () {
-          setFieldError(pair[0], pair[1], '');
-        });
-      }
+    var response = await fetch(getApiBaseUrl() + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body
     });
 
-    if (els.form) {
-      els.form.addEventListener('submit', async function (event) {
-        event.preventDefault();
-        hideAlert();
+    var payload = await response.json().catch(function () {
+      return {};
+    });
 
-        var userName = els.userName ? els.userName.value.trim() : '';
-        var contactName = els.contactName ? els.contactName.value.trim() : '';
-        var contactPhone = els.contactPhone ? els.contactPhone.value.trim() : '';
-        var medicalInfo = els.medicalInfo ? els.medicalInfo.value.trim() : '';
-        var valid = true;
+    if (response.status === 401) {
+      redirectUnauthenticated();
+      throw new Error(payload.error || 'Session expired.');
+    }
 
-        if (!userName || userName.length < 2) {
-          setFieldError(els.userName, els.userNameErr, 'Please enter your name (at least 2 characters).');
-          valid = false;
-        } else {
-          setFieldError(els.userName, els.userNameErr, '');
+    if (!response.ok || payload.success === false) {
+      throw new Error(payload.error || 'Request failed (' + response.status + ').');
+    }
+
+    return payload;
+  }
+
+  function getInitials(name) {
+    var parts = String(name || 'EC').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'EC';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function sanitizeTelHref(phone) {
+    var cleaned = String(phone || '').replace(/[^0-9+*#]/g, '');
+    return cleaned ? 'tel:' + cleaned : 'tel:112';
+  }
+
+  function syncFlashcardDisplay() {
+    var userName =
+      (state.user && state.user.full_name) ||
+      (document.getElementById('topbar-user-name')
+        ? document.getElementById('topbar-user-name').textContent
+        : '') ||
+      'SignConnect User';
+
+    var primarySummary = 'Not added yet';
+    if (state.contacts.length > 0) {
+      var first = state.contacts[0];
+      primarySummary = first.contact_name + ' (' + first.relationship + ') • ' + first.contact_phone;
+    }
+
+    if (els.flashcardPhraseText) {
+      els.flashcardPhraseText.textContent = state.selectedPhrase;
+    }
+    if (els.flashcardUserName) {
+      els.flashcardUserName.textContent = userName;
+    }
+    if (els.flashcardPrimaryContact) {
+      els.flashcardPrimaryContact.textContent = primarySummary;
+    }
+
+    if (els.presentationPhraseText) {
+      els.presentationPhraseText.textContent = state.selectedPhrase;
+    }
+    if (els.presentationUserName) {
+      els.presentationUserName.textContent = userName;
+    }
+    if (els.presentationPrimaryContact) {
+      els.presentationPrimaryContact.textContent = primarySummary;
+    }
+  }
+
+  function renderContacts() {
+    if (!els.contactsGrid || !els.contactsEmptyState || !els.contactsCountBadge) return;
+
+    var count = state.contacts.length;
+    els.contactsCountBadge.textContent = count === 1 ? '1 Contact' : count + ' Contacts';
+    els.contactsGrid.innerHTML = '';
+
+    if (count === 0) {
+      els.contactsGrid.hidden = true;
+      els.contactsEmptyState.hidden = false;
+      syncFlashcardDisplay();
+      return;
+    }
+
+    els.contactsGrid.hidden = false;
+    els.contactsEmptyState.hidden = true;
+
+    state.contacts.forEach(function (contact) {
+      var card = document.createElement('article');
+      card.className = 'stitch-contact-card';
+      card.setAttribute('data-contact-id', contact.id);
+
+      var top = document.createElement('div');
+      top.className = 'stitch-contact-card-top';
+
+      var avatar = document.createElement('span');
+      avatar.className = 'stitch-contact-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = getInitials(contact.contact_name);
+
+      var info = document.createElement('div');
+      info.className = 'stitch-contact-info';
+
+      var nameEl = document.createElement('h3');
+      nameEl.textContent = contact.contact_name;
+
+      var relEl = document.createElement('span');
+      relEl.className = 'stitch-contact-rel';
+      relEl.textContent = contact.relationship;
+
+      info.appendChild(nameEl);
+      info.appendChild(relEl);
+      top.appendChild(avatar);
+      top.appendChild(info);
+
+      var phoneEl = document.createElement('p');
+      phoneEl.className = 'stitch-contact-phone';
+      phoneEl.textContent = contact.contact_phone;
+
+      var actions = document.createElement('div');
+      actions.className = 'stitch-contact-actions';
+
+      var callLink = document.createElement('a');
+      callLink.className = 'stitch-contact-call-btn';
+      callLink.href = sanitizeTelHref(contact.contact_phone);
+      callLink.setAttribute('aria-label', 'Call ' + contact.contact_name);
+      callLink.textContent = 'Call';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn stitch-btn-soft btn-sm';
+      editBtn.setAttribute('data-contact-action', 'edit');
+      editBtn.setAttribute('data-contact-id', contact.id);
+      editBtn.textContent = 'Edit';
+
+      var deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'btn stitch-btn-danger btn-sm';
+      deleteBtn.setAttribute('data-contact-action', 'delete');
+      deleteBtn.setAttribute('data-contact-id', contact.id);
+      deleteBtn.textContent = 'Delete';
+
+      actions.appendChild(callLink);
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      card.appendChild(top);
+      card.appendChild(phoneEl);
+      card.appendChild(actions);
+      els.contactsGrid.appendChild(card);
+    });
+
+    syncFlashcardDisplay();
+  }
+
+  function buildFullFlashcardText() {
+    var userName = (state.user && state.user.full_name) || 'SignConnect User';
+    var parts = [state.selectedPhrase, 'Name: ' + userName];
+    if (state.contacts.length > 0) {
+      var first = state.contacts[0];
+      parts.push('Emergency Contact: ' + first.contact_name + ' (' + first.relationship + ') - ' + first.contact_phone);
+    }
+    return parts.join(' | ');
+  }
+
+  function speakFlashcard() {
+    if (!synthesisSupported) {
+      showToast('Speech synthesis is unavailable in this browser.');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var utterance = new window.SpeechSynthesisUtterance(buildFullFlashcardText());
+      utterance.lang = 'en-IN';
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+      showToast('Speaking emergency flashcard message aloud.');
+    } catch (err) {
+      showToast('Unable to play audio in this browser.');
+    }
+  }
+
+  async function copyFlashcard() {
+    var text = buildFullFlashcardText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast('Emergency message copied to clipboard.');
+        return;
+      }
+      throw new Error('Clipboard API unavailable');
+    } catch (err) {
+      showToast('Clipboard copy failed. Copy directly from the flashcard.');
+    }
+  }
+
+  function openModal(modalEl, focusTarget) {
+    if (!modalEl) return;
+    state.lastFocusedElement = document.activeElement;
+    modalEl.hidden = false;
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      focusTarget.focus();
+    }
+  }
+
+  function closeModal(modalEl) {
+    if (!modalEl) return;
+    modalEl.hidden = true;
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
+      state.lastFocusedElement.focus();
+    }
+    state.lastFocusedElement = null;
+  }
+
+  function openAddContactModal() {
+    state.editingContactId = null;
+    if (els.contactModalTitle) els.contactModalTitle.textContent = 'Add New Contact';
+    if (els.contactSaveBtn) els.contactSaveBtn.textContent = 'Save Contact';
+    if (els.contactNameInput) els.contactNameInput.value = '';
+    if (els.contactRelInput) els.contactRelInput.value = '';
+    if (els.contactPhoneInput) els.contactPhoneInput.value = '';
+    if (els.contactFormError) {
+      els.contactFormError.hidden = true;
+      els.contactFormError.textContent = '';
+    }
+    openModal(els.contactFormModal, els.contactNameInput);
+  }
+
+  function openEditContactModal(contactId) {
+    var found = state.contacts.find(function (item) {
+      return item.id === contactId;
+    });
+    if (!found) return;
+    state.editingContactId = found.id;
+    if (els.contactModalTitle) els.contactModalTitle.textContent = 'Edit Emergency Contact';
+    if (els.contactSaveBtn) els.contactSaveBtn.textContent = 'Update Contact';
+    if (els.contactNameInput) els.contactNameInput.value = found.contact_name;
+    if (els.contactRelInput) els.contactRelInput.value = found.relationship;
+    if (els.contactPhoneInput) els.contactPhoneInput.value = found.contact_phone;
+    if (els.contactFormError) {
+      els.contactFormError.hidden = true;
+      els.contactFormError.textContent = '';
+    }
+    openModal(els.contactFormModal, els.contactNameInput);
+  }
+
+  function openDeleteContactModal(contactId) {
+    var found = state.contacts.find(function (item) {
+      return item.id === contactId;
+    });
+    if (!found) return;
+    state.deletingContactId = found.id;
+    if (els.contactDeleteMessage) {
+      els.contactDeleteMessage.textContent =
+        'Remove "' + found.contact_name + '" (' + found.relationship + ') from your saved emergency contacts?';
+    }
+    openModal(els.contactDeleteModal, els.contactDeleteConfirmBtn);
+  }
+
+  function setContactFormError(msg) {
+    if (!els.contactFormError) return;
+    if (!msg) {
+      els.contactFormError.hidden = true;
+      els.contactFormError.textContent = '';
+      return;
+    }
+    els.contactFormError.textContent = msg;
+    els.contactFormError.hidden = false;
+  }
+
+  async function handleSaveContactSubmit(event) {
+    event.preventDefault();
+    var name = els.contactNameInput ? els.contactNameInput.value.trim() : '';
+    var rel = els.contactRelInput ? els.contactRelInput.value.trim() : '';
+    var phone = els.contactPhoneInput ? els.contactPhoneInput.value.trim() : '';
+    var digits = phone.replace(/\D/g, '');
+
+    if (name.length < 2 || name.length > 120) {
+      setContactFormError('Contact name must be between 2 and 120 characters.');
+      return;
+    }
+    if (rel.length < 2 || rel.length > 60) {
+      setContactFormError('Relationship must be between 2 and 60 characters.');
+      return;
+    }
+    if (!/^[0-9+\-\s()]{7,32}$/.test(phone) || digits.length < 7 || digits.length > 15) {
+      setContactFormError('Enter a valid phone number containing 7 to 15 digits.');
+      return;
+    }
+
+    setContactFormError('');
+    if (els.contactSaveBtn) els.contactSaveBtn.disabled = true;
+
+    try {
+      var endpoint = state.editingContactId
+        ? '/api/user/emergency-contacts/' + encodeURIComponent(state.editingContactId)
+        : '/api/user/emergency-contacts';
+      var method = state.editingContactId ? 'PUT' : 'POST';
+
+      var data = await apiFetch(endpoint, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contact_name: name,
+          relationship: rel,
+          contact_phone: phone
+        })
+      });
+
+      state.contacts = Array.isArray(data.contacts) ? data.contacts : [];
+      renderContacts();
+      closeModal(els.contactFormModal);
+      showToast(state.editingContactId ? 'Emergency contact updated.' : 'Emergency contact added.');
+      state.editingContactId = null;
+    } catch (err) {
+      setContactFormError(err.message || 'Unable to save emergency contact.');
+    } finally {
+      if (els.contactSaveBtn) els.contactSaveBtn.disabled = false;
+    }
+  }
+
+  async function handleConfirmDeleteContact() {
+    if (!state.deletingContactId) return;
+    if (els.contactDeleteConfirmBtn) els.contactDeleteConfirmBtn.disabled = true;
+
+    try {
+      var data = await apiFetch(
+        '/api/user/emergency-contacts/' + encodeURIComponent(state.deletingContactId),
+        { method: 'DELETE' }
+      );
+      state.contacts = Array.isArray(data.contacts) ? data.contacts : [];
+      renderContacts();
+      closeModal(els.contactDeleteModal);
+      showToast('Emergency contact removed.');
+      state.deletingContactId = null;
+    } catch (err) {
+      setAlert('Delete Failed', err.message || 'Unable to remove emergency contact.');
+      closeModal(els.contactDeleteModal);
+    } finally {
+      if (els.contactDeleteConfirmBtn) els.contactDeleteConfirmBtn.disabled = false;
+    }
+  }
+
+  function openPresentationMode() {
+    syncFlashcardDisplay();
+    openModal(els.presentationOverlay, els.exitPresentationBtn);
+  }
+
+  function closePresentationMode() {
+    closeModal(els.presentationOverlay);
+  }
+
+  function bindEvents() {
+    if (els.activateSosBtn) {
+      els.activateSosBtn.addEventListener('click', function () {
+        openModal(els.sosConfirmModal, els.sosContinueBtn);
+      });
+    }
+
+    if (els.sosContinueBtn) {
+      els.sosContinueBtn.addEventListener('click', function () {
+        closeModal(els.sosConfirmModal);
+        if (els.sosConfirmedPanel) {
+          els.sosConfirmedPanel.hidden = false;
         }
+        showToast('Manual 112 dialer link and Emergency Card ready.');
+      });
+    }
 
-        if (!contactName || contactName.length < 2) {
-          setFieldError(els.contactName, els.contactNameErr, 'Please enter an emergency contact name.');
-          valid = false;
-        } else {
-          setFieldError(els.contactName, els.contactNameErr, '');
-        }
+    if (els.sosCancelBtn) {
+      els.sosCancelBtn.addEventListener('click', function () {
+        closeModal(els.sosConfirmModal);
+      });
+    }
+    if (els.sosModalCloseBtn) {
+      els.sosModalCloseBtn.addEventListener('click', function () {
+        closeModal(els.sosConfirmModal);
+      });
+    }
 
-        if (!contactPhone || !PHONE_PATTERN.test(contactPhone) || countDigits(contactPhone) < 7 || countDigits(contactPhone) > 15) {
-          setFieldError(
-            els.contactPhone,
-            els.contactPhoneErr,
-            'Enter a valid phone number (7 to 15 digits, e.g. +91 98765 43210).'
-          );
-          valid = false;
-        } else {
-          setFieldError(els.contactPhone, els.contactPhoneErr, '');
-        }
+    if (els.sosOpenFlashcardBtn) {
+      els.sosOpenFlashcardBtn.addEventListener('click', openPresentationMode);
+    }
 
-        if (medicalInfo.length > 200) {
-          setFieldError(els.medicalInfo, els.medicalInfoErr, 'Keep note under 200 characters.');
-          valid = false;
-        } else {
-          setFieldError(els.medicalInfo, els.medicalInfoErr, '');
-        }
+    if (els.addContactBtn) {
+      els.addContactBtn.addEventListener('click', openAddContactModal);
+    }
+    if (els.emptyAddContactBtn) {
+      els.emptyAddContactBtn.addEventListener('click', openAddContactModal);
+    }
+    if (els.contactModalCloseBtn) {
+      els.contactModalCloseBtn.addEventListener('click', function () {
+        closeModal(els.contactFormModal);
+      });
+    }
+    if (els.contactCancelBtn) {
+      els.contactCancelBtn.addEventListener('click', function () {
+        closeModal(els.contactFormModal);
+      });
+    }
+    if (els.contactModalForm) {
+      els.contactModalForm.addEventListener('submit', handleSaveContactSubmit);
+    }
 
-        if (!valid) {
-          showAlert('Validation Error', 'Please fix the highlighted fields before saving.', 'error');
-          return;
-        }
-
-        state.info = {
-          userName: userName,
-          contactName: contactName,
-          contactPhone: contactPhone,
-          medicalInfo: medicalInfo
-        };
-
-        var stored = saveDeviceInfo();
-        var token = getAuthToken();
-        if (token) {
-          try {
-            var resp = await fetch(getApiBaseUrl() + '/api/user/emergency-contact', {
-              method: 'PUT',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + token
-              },
-              body: JSON.stringify({
-                user_name: userName,
-                contact_name: contactName,
-                contact_phone: contactPhone,
-                medical_info: medicalInfo
-              })
-            });
-            var data = await resp.json();
-            if (resp.ok && data && data.success) {
-              renderDeviceInfo();
-              showAlert(
-                'Emergency Contact Saved to MySQL',
-                'Emergency contact saved in your SignConnect AI MySQL account and local cache. It is NOT sent automatically to emergency services.',
-                'success'
-              );
-              notifyUser('Emergency contact saved to MySQL.');
-              return;
-            }
-          } catch (err) {
-            // Fall through to local notice if server unreachable
-          }
-        }
-
-        renderDeviceInfo();
-        if (stored) {
-          showAlert(
-            'Saved on This Device Only',
-            'Emergency contact saved in browser localStorage only. Sign in to sync with MySQL. It is not transmitted to emergency services.',
-            'success'
-          );
-          notifyUser('Emergency info saved on this device.');
-        } else {
-          showAlert(
-            'Browser Storage Unavailable',
-            'Could not access localStorage in this browser context.',
-            'warning'
-          );
+    if (els.contactsGrid) {
+      els.contactsGrid.addEventListener('click', function (event) {
+        var btn = event.target.closest('button[data-contact-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-contact-action');
+        var id = btn.getAttribute('data-contact-id');
+        if (action === 'edit') {
+          openEditContactModal(id);
+        } else if (action === 'delete') {
+          openDeleteContactModal(id);
         }
       });
     }
 
-    if (els.resetBtn) {
-      els.resetBtn.addEventListener('click', async function () {
-        state.info = { userName: '', contactName: '', contactPhone: '', medicalInfo: '' };
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {
-          // Ignore storage removal errors
-        }
-
-        var token = getAuthToken();
-        if (token) {
-          try {
-            await fetch(getApiBaseUrl() + '/api/user/emergency-contact', {
-              method: 'DELETE',
-              headers: { Authorization: 'Bearer ' + token }
-            });
-          } catch (err) {
-            // Ignore network error during reset
-          }
-        }
-
-        [
-          [els.userName, els.userNameErr],
-          [els.contactName, els.contactNameErr],
-          [els.contactPhone, els.contactPhoneErr],
-          [els.medicalInfo, els.medicalInfoErr]
-        ].forEach(function (pair) {
-          setFieldError(pair[0], pair[1], '');
-        });
-        renderDeviceInfo();
-        showAlert('Emergency Info Reset', 'Saved emergency contact information has been cleared.', 'info');
-        notifyUser('Emergency info cleared.');
+    if (els.contactDeleteConfirmBtn) {
+      els.contactDeleteConfirmBtn.addEventListener('click', handleConfirmDeleteContact);
+    }
+    if (els.contactDeleteCancelBtn) {
+      els.contactDeleteCancelBtn.addEventListener('click', function () {
+        closeModal(els.contactDeleteModal);
       });
+    }
+    if (els.contactDeleteCloseBtn) {
+      els.contactDeleteCloseBtn.addEventListener('click', function () {
+        closeModal(els.contactDeleteModal);
+      });
+    }
+
+    if (els.phrasesList) {
+      els.phrasesList.addEventListener('click', function (event) {
+        var btn = event.target.closest('.stitch-phrase-option');
+        if (!btn) return;
+        var phrase = btn.getAttribute('data-phrase');
+        if (!phrase) return;
+
+        els.phrasesList.querySelectorAll('.stitch-phrase-option').forEach(function (opt) {
+          var active = opt === btn;
+          opt.classList.toggle('is-selected', active);
+          opt.setAttribute('aria-checked', String(active));
+        });
+
+        state.selectedPhrase = phrase;
+        syncFlashcardDisplay();
+      });
+    }
+
+    if (els.showResponderBtn) {
+      els.showResponderBtn.addEventListener('click', openPresentationMode);
+    }
+    if (els.flashcardSpeakBtn) {
+      els.flashcardSpeakBtn.addEventListener('click', speakFlashcard);
+    }
+    if (els.flashcardCopyBtn) {
+      els.flashcardCopyBtn.addEventListener('click', copyFlashcard);
+    }
+
+    if (els.exitPresentationBtn) {
+      els.exitPresentationBtn.addEventListener('click', closePresentationMode);
+    }
+    if (els.presentationSpeakBtn) {
+      els.presentationSpeakBtn.addEventListener('click', speakFlashcard);
+    }
+    if (els.presentationCopyBtn) {
+      els.presentationCopyBtn.addEventListener('click', copyFlashcard);
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      if (els.presentationOverlay && !els.presentationOverlay.hidden) {
+        closePresentationMode();
+        return;
+      }
+      if (els.contactDeleteModal && !els.contactDeleteModal.hidden) {
+        closeModal(els.contactDeleteModal);
+        return;
+      }
+      if (els.contactFormModal && !els.contactFormModal.hidden) {
+        closeModal(els.contactFormModal);
+        return;
+      }
+      if (els.sosConfirmModal && !els.sosConfirmModal.hidden) {
+        closeModal(els.sosConfirmModal);
+      }
+    });
+  }
+
+  async function loadAuthenticatedEmergencyState() {
+    setAlert('', '');
+    try {
+      var results = await Promise.all([
+        apiFetch('/api/user/profile'),
+        apiFetch('/api/user/emergency-contacts')
+      ]);
+
+      var profileData = results[0];
+      var contactsData = results[1];
+
+      state.user = profileData.user || null;
+      state.contacts = Array.isArray(contactsData.contacts) ? contactsData.contacts : [];
+      renderContacts();
+    } catch (err) {
+      if (err && err.message === 'Authentication required.') return;
+      setAlert('Unable to Load Contacts', err.message || 'Could not reach MySQL service.');
     }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     cacheElements();
-    if (!getAuthToken()) {
-      loadDeviceInfo();
-    }
-    renderDeviceInfo();
-    selectMessage('');
-    initMessageControls();
-    initEmergencyInfoForm();
-    loadServerContactIfSignedIn();
+    bindEvents();
+    syncFlashcardDisplay();
+    loadAuthenticatedEmergencyState();
   });
 })();

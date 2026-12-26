@@ -385,3 +385,434 @@
     border-radius: var(--radius-lg);
   }
 }
+
+
+/* ==========================================================================
+   Google Stitch Login Page Redesign (Scoped to body.stitch-login)
+   ========================================================================== */
+
+body.stitch-login {
+  position: relative;
+  min-height: 100vh;
+  background-color: #cfe1ff;
+  background-image: linear-gradient(150deg, #dcebff 0%, #e7e3ff 50%, #b8ccff 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: #142b5c;
+  font-family: 'Instrument Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+body.stitch-login h1,
+body.stitch-login h2,
+body.stitch-login .brand {
+  font-family: 'Mulish', 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #142b5c;
+}
+
+.stitch-login-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stitch-login-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+}
+
+.stitch-login-orb--blue {
+  width: 440px;
+  height: 440px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(191, 219, 254, 0.25) 70%);
+}
+
+.stitch-login-orb--lavender {
+  width: 500px;
+  height: 500px;
+  right: -130px;
+  bottom: -140px;
+  background: radial-gradient(circle, rgba(231, 227, 255, 0.95) 0%, rgba(139, 92, 246, 0.24) 72%);
+}
+
+.stitch-login-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+  min-height: 100vh;
+}
+
+.stitch-login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stitch-login-shell > * {
+  min-width: 0;
+}
+
+/* Left Branding & Illustration Column */
+.stitch-login-left {
+  display: grid;
+  gap: 22px;
+  align-content: center;
+}
+
+.stitch-login-brand {
+  width: fit-content;
+  font-size: 1.35rem;
+}
+
+body.stitch-login .brand-mark {
+  background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+}
+
+body.stitch-login .brand-accent {
+  color: #2563eb;
+}
+
+.stitch-login-copy h1 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.stitch-login-copy p {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #324a78;
+}
+
+.stitch-login-illustration {
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  padding: 16px;
+  box-shadow: 0 20px 44px rgba(20, 43, 92, 0.1);
+}
+
+/* Right Glassmorphism Card */
+.stitch-login-card {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  padding: 38px 36px;
+  box-shadow: 0 24px 56px rgba(20, 43, 92, 0.12);
+}
+
+.stitch-login-card-header h2 {
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #142b5c;
+  margin-bottom: 6px;
+}
+
+.stitch-login-card-header p {
+  color: #3a4f7a;
+  font-size: 0.96rem;
+}
+
+body.stitch-login .form-label {
+  color: #142b5c;
+  font-weight: 700;
+}
+
+.stitch-input-wrapper {
+  position: relative;
+}
+
+.stitch-input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: #5b6d96;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stitch-input-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.stitch-form-input {
+  padding-left: 44px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(199, 210, 254, 0.95);
+  border-radius: 14px;
+  color: #142b5c;
+}
+
+.stitch-form-input:hover {
+  border-color: #93c5fd;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.stitch-form-input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Remember Me & Forgot Password */
+.stitch-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: -2px;
+}
+
+.stitch-remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #2a4375;
+  cursor: pointer;
+}
+
+.stitch-remember-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.stitch-forgot-link {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #2563eb;
+  transition: color 0.2s ease;
+}
+
+.stitch-forgot-link:hover {
+  color: #7c3aed;
+  text-decoration: underline;
+}
+
+/* Electric Blue Sign In Button */
+.stitch-btn-login {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+}
+
+.stitch-btn-login:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.38);
+}
+
+/* OR Divider */
+.stitch-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 18px;
+  color: #5c738e;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.stitch-or-divider::before,
+.stitch-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(20, 43, 92, 0.14);
+}
+
+/* Secondary Actions: Create Account & Back to Home */
+.stitch-login-links {
+  display: grid;
+  gap: 14px;
+}
+
+.stitch-btn-create {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(139, 92, 246, 0.32);
+  color: #142b5c;
+  border-radius: 14px;
+  white-space: normal;
+  text-align: center;
+}
+
+.stitch-btn-create:hover {
+  background: #ffffff;
+  border-color: #8b5cf6;
+  color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.stitch-back-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin: 0 auto;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #2a4375;
+  border-radius: 9999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.stitch-back-home svg {
+  width: 18px;
+  height: 18px;
+}
+
+.stitch-back-home:hover {
+  color: #142b5c;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* Responsive Login Layout */
+@media (max-width: 960px) {
+  .stitch-login-main {
+    padding: 28px 0 44px;
+    align-items: flex-start;
+  }
+
+  .stitch-login-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .stitch-login-illustration {
+    max-width: 540px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stitch-login-card {
+    padding: 28px 20px;
+    border-radius: 22px;
+  }
+
+  .stitch-login-copy h1 {
+    font-size: 2rem;
+  }
+}
+
+
+/* ==========================================================================
+   Google Stitch Registration Additions (Scoped to body.stitch-register)
+   ========================================================================== */
+
+.stitch-register-tagline {
+  font-family: 'Mulish', 'Instrument Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #4338ca;
+  margin-top: 4px;
+}
+
+.stitch-strength {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.stitch-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stitch-strength-bar {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(20, 43, 92, 0.12);
+  transition: background-color 0.22s ease;
+}
+
+.stitch-strength[data-strength="1"] .stitch-strength-bar:nth-child(1) {
+  background-color: #ef4444;
+}
+
+.stitch-strength[data-strength="2"] .stitch-strength-bar:nth-child(-n+2) {
+  background-color: #f59e0b;
+}
+
+.stitch-strength[data-strength="3"] .stitch-strength-bar:nth-child(-n+3) {
+  background-color: #3b82f6;
+}
+
+.stitch-strength[data-strength="4"] .stitch-strength-bar:nth-child(-n+4) {
+  background-color: #16a34a;
+}
+
+.stitch-strength-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3a4f7a;
+}
+
+.stitch-strength[data-strength="1"] .stitch-strength-text {
+  color: #b91c1c;
+}
+
+.stitch-strength[data-strength="2"] .stitch-strength-text {
+  color: #b45309;
+}
+
+.stitch-strength[data-strength="3"] .stitch-strength-text {
+  color: #1d4ed8;
+}
+
+.stitch-strength[data-strength="4"] .stitch-strength-text {
+  color: #15803d;
+}
+
+.stitch-terms-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #2a4375;
+  cursor: pointer;
+}
+
+.stitch-terms-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #2563eb;
+  flex-shrink: 0;
+  cursor: pointer;
+}

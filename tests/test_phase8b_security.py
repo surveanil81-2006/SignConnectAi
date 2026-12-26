@@ -84,7 +84,13 @@ class Phase8BSecurityIntegrityTests(unittest.TestCase):
                 fk_tables = {r["TABLE_NAME"] for r in cur.fetchall()}
                 self.assertEqual(
                     fk_tables,
-                    {"revoked_tokens", "user_preferences", "learning_progress", "emergency_contacts"},
+                    {
+                        "revoked_tokens",
+                        "user_preferences",
+                        "learning_progress",
+                        "emergency_contacts",
+                        "translation_history",
+                    },
                 )
 
                 cur.execute(

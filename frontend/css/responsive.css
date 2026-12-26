@@ -230,3 +230,72 @@
     bottom: 16px;
   }
 }
+
+
+/* ==========================================================================
+   Google Stitch Homepage Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .stitch-hero-grid,
+  .stitch-about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .stitch-grid-4,
+  .stitch-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stitch-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stitch-hero {
+    padding: 40px 0 54px;
+  }
+
+  .stitch-section {
+    padding: 60px 0;
+  }
+
+  .stitch-compact-grid,
+  .stitch-grid-4,
+  .stitch-steps-grid,
+  .stitch-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stitch-hero-actions,
+  .stitch-about-actions,
+  .stitch-cta-actions {
+    flex-direction: column;
+  }
+
+  .stitch-hero-actions .btn,
+  .stitch-about-actions .btn,
+  .stitch-cta-actions .btn {
+    width: 100%;
+  }
+
+  .stitch-final-cta {
+    padding: 36px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stitch-illustration-card,
+  .stitch-feature-card,
+  .stitch-why-card,
+  .stitch-step-card {
+    padding: 20px 18px;
+  }
+
+  .stitch-pillar-card {
+    flex-direction: column;
+  }
+}

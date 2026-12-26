@@ -139,8 +139,15 @@
 
   function initSavedAccessibilityPrefs() {
     try {
-      if (localStorage.getItem('signconnect_large_text') === 'true') {
+      var savedSize = localStorage.getItem('signconnect_text_size');
+      document.documentElement.classList.remove('a11y-text-small', 'a11y-large-text');
+      if (savedSize === 'Small') {
+        document.documentElement.classList.add('a11y-text-small');
+      } else if (savedSize === 'Large' || (!savedSize && localStorage.getItem('signconnect_large_text') === 'true')) {
         document.documentElement.classList.add('a11y-large-text');
+      }
+      if (localStorage.getItem('signconnect_high_contrast') === 'true') {
+        document.documentElement.classList.add('a11y-high-contrast');
       }
     } catch (err) {
       // Storage may be unavailable in restricted contexts; fail silently.

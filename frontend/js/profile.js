@@ -1,15 +1,19 @@
 /**
  * profile.js
- * Authenticated Profile Page controller for SignConnect AI.
- * Verifies the stored JWT via GET /api/user/profile, redirects unauthenticated
- * visitors to login.html, populates real MySQL user fields, and connects Logout
- * to POST /api/auth/logout with JTI revocation and session cleanup.
+ * Authenticated Stitch My Profile controller for SignConnect AI.
+ *
+ * Security & Persistence Guarantees:
+ * - Loads real user data & preferences from GET /api/user/profile.
+ * - Redirects unauthenticated or expired sessions cleanly to login.html.
+ * - Saves Personal Information + photo avatar via PUT /api/user/profile.
+ * - Updates password via PUT /api/user/password (rotates server token_version).
+ * - Saves Language, Text Size, and Notification Preferences via PUT /api/user/preferences.
+ * - Revokes JWT on Logout (POST /api/auth/logout) and deletes own account via DELETE /api/user/account.
  */
 
 (function () {
   'use strict';
 
-  var API_BASE_URL = 'http://127.0.0.1:5001';
   var TOKEN_STORAGE_KEY = 'signconnect_auth_token';
   var USER_STORAGE_KEY = 'signconnect_auth_user';
   var MAX_AVATAR_BYTES = 2 * 1024 * 1024;
@@ -29,20 +33,25 @@
     '<line x1="2" x2="22" y1="2" y2="22" />' +
     '</svg>';
 
-  var profileState = {
-    id: null,
-    fullName: '',
-    email: '',
-    createdAt: '',
-    avatarDataUrl: '',
-    signLanguage: 'Indian Sign Language (ISL)',
-    visualAlerts: true,
-    highContrast: false,
-    authenticated: false,
+  var state = {
+    user: null,
+    preferences: {
+      preferred_sign_language: 'Indian Sign Language (ISL)',
+      preferred_language: 'English',
+      text_size: 'Medium',
+      notify_translation_alerts: true,
+      notify_learning_reminders: true,
+      notify_security_updates: true,
+      visual_alerts: true,
+      high_contrast: false,
+      large_text: false,
+      avatar_data_url: ''
+    },
+    draftAvatarDataUrl: '',
+    lastFocusedEl: null,
     logoutInProgress: false
   };
 
-  var draftAvatarDataUrl = '';
   var els = {};
 
   function getApiBaseUrl() {
@@ -52,22 +61,35 @@
     if (window.location && window.location.protocol.indexOf('http') === 0 && window.location.port === '5001') {
       return '';
     }
-    return API_BASE_URL;
+    return 'http://127.0.0.1:5001';
   }
 
-  function getStoredToken() {
+  function getToken() {
     try {
-      return localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+      return (
+        localStorage.getItem(TOKEN_STORAGE_KEY) ||
+        sessionStorage.getItem(TOKEN_STORAGE_KEY) ||
+        ''
+      );
     } catch (err) {
       return '';
     }
   }
 
-  function saveStoredUser(user) {
+  function storeTokenAndUser(token, user) {
     try {
-      if (user) localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      if (token) {
+        if (sessionStorage.getItem(TOKEN_STORAGE_KEY) && !localStorage.getItem(TOKEN_STORAGE_KEY)) {
+          sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+        } else {
+          localStorage.setItem(TOKEN_STORAGE_KEY, token);
+        }
+      }
+      if (user) {
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      }
     } catch (err) {
-      // Ignore storage errors if blocked
+      // ignore storage errors
     }
   }
 
@@ -75,58 +97,74 @@
     try {
       localStorage.removeItem(TOKEN_STORAGE_KEY);
       localStorage.removeItem(USER_STORAGE_KEY);
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
       localStorage.removeItem('signconnect_learned_signs_v1');
       localStorage.removeItem('signconnect_emergency_info_v1');
     } catch (err) {
-      // Ignore storage errors if blocked
+      // ignore storage errors
     }
   }
 
-  function redirectToLogin(reason) {
-    var target = 'login.html' + (reason ? '?auth=' + encodeURIComponent(reason) : '');
-    if (window.location && typeof window.location.replace === 'function') {
-      window.location.replace(target);
-    } else if (window.location) {
-      window.location.href = target;
-    }
+  function redirectToLogin(query) {
+    var suffix = query ? '?' + query : '?auth=required';
+    window.location.replace('login.html' + suffix);
   }
 
   function cacheElements() {
-    els.statusCard = document.getElementById('profile-status-card');
-    els.statusText = document.getElementById('profile-status-text');
     els.alert = document.getElementById('profile-alert');
     els.alertTitle = document.getElementById('profile-alert-title');
     els.alertMsg = document.getElementById('profile-alert-message');
 
     els.avatarImg = document.getElementById('profile-avatar-img');
     els.avatarInitials = document.getElementById('profile-avatar-initials');
-    els.sidebarAvatar = document.getElementById('sidebar-avatar-initials');
-    els.sidebarName = document.getElementById('sidebar-user-name');
-    els.sidebarRole = document.getElementById('sidebar-user-role');
-
     els.displayName = document.getElementById('profile-display-name');
     els.displayEmail = document.getElementById('profile-display-email');
-    els.accountBadge = document.getElementById('profile-account-badge');
-    els.infoAccountId = document.getElementById('info-account-id');
-    els.infoMemberSince = document.getElementById('info-member-since');
-    els.infoSignPref = document.getElementById('info-sign-pref');
-    els.infoSyncStatus = document.getElementById('info-sync-status');
+    els.accountStatus = document.getElementById('profile-account-status');
+    els.memberSince = document.getElementById('info-member-since');
+    els.displayLocation = document.getElementById('profile-display-location');
 
-    els.editBtn = document.getElementById('edit-profile-btn');
-    els.logoutBtn = document.getElementById('profile-logout-btn');
-    els.editPanel = document.getElementById('profile-edit-panel');
-    els.editNameInput = document.getElementById('edit-full-name');
-    els.editEmailInput = document.getElementById('edit-email-readonly');
-    els.editNameError = document.getElementById('edit-full-name-error');
+    els.topbarAvatar = document.getElementById('topbar-user-avatar');
+    els.topbarName = document.getElementById('topbar-user-name');
+    els.topbarEmail = document.getElementById('topbar-user-email');
+
+    els.personalFullName = document.getElementById('personal-full-name');
+    els.personalEmail = document.getElementById('personal-email');
+    els.personalPhone = document.getElementById('personal-phone');
+    els.personalDob = document.getElementById('personal-dob');
+    els.personalGender = document.getElementById('personal-gender');
+    els.personalLocation = document.getElementById('personal-location');
+
+    els.editProfileBtn = document.getElementById('edit-profile-btn');
+    els.editPersonalBtn = document.getElementById('edit-personal-info-btn');
+    els.editModal = document.getElementById('profile-edit-modal');
+    els.editModalCloseBtn = document.getElementById('profile-modal-close-btn');
+    els.editForm = document.getElementById('profile-edit-form');
+    els.modalAvatarImg = document.getElementById('modal-avatar-img');
+    els.modalAvatarInitials = document.getElementById('modal-avatar-initials');
     els.photoInput = document.getElementById('profile-photo-input');
-    els.photoError = document.getElementById('profile-photo-error');
     els.photoHint = document.getElementById('photo-file-hint');
+    els.photoError = document.getElementById('profile-photo-error');
     els.removePhotoBtn = document.getElementById('remove-photo-btn');
-    els.cancelEditBtn = document.getElementById('cancel-profile-btn');
 
-    els.signLangSelect = document.getElementById('setting-sign-language');
-    els.visualAlertsCheck = document.getElementById('setting-visual-alerts');
-    els.highContrastCheck = document.getElementById('setting-high-contrast');
+    els.editNameInput = document.getElementById('edit-full-name');
+    els.editNameError = document.getElementById('edit-full-name-error');
+    els.editEmailReadonly = document.getElementById('edit-email-readonly');
+    els.editPhoneInput = document.getElementById('edit-phone-number');
+    els.editPhoneError = document.getElementById('edit-phone-error');
+    els.editDobInput = document.getElementById('edit-date-of-birth');
+    els.editDobError = document.getElementById('edit-dob-error');
+    els.editGenderSelect = document.getElementById('edit-gender');
+    els.editLocationInput = document.getElementById('edit-location');
+    els.editLocationError = document.getElementById('edit-location-error');
+    els.profileModalError = document.getElementById('profile-modal-error');
+    els.saveProfileBtn = document.getElementById('save-profile-btn');
+    els.cancelProfileBtn = document.getElementById('cancel-profile-btn');
+
+    els.prefLangGroup = document.getElementById('pref-language-group');
+    els.prefSizeGroup = document.getElementById('pref-size-group');
+    els.notifyTranslation = document.getElementById('pref-notify-translation');
+    els.notifyLearning = document.getElementById('pref-notify-learning');
+    els.notifySecurity = document.getElementById('pref-notify-security');
     els.saveSettingsBtn = document.getElementById('save-settings-btn');
 
     els.passwordForm = document.getElementById('change-password-form');
@@ -136,11 +174,58 @@
     els.currentPwError = document.getElementById('current-password-error');
     els.newPwError = document.getElementById('new-password-error');
     els.confirmPwError = document.getElementById('confirm-new-password-error');
+    els.updatePasswordBtn = document.getElementById('update-password-btn');
+
+    els.logoutBtn = document.getElementById('profile-logout-btn');
+    els.openDeleteBtn = document.getElementById('open-delete-account-btn');
+    els.deleteModal = document.getElementById('delete-account-modal');
+    els.deleteModalCloseBtn = document.getElementById('delete-modal-close-btn');
+    els.deleteForm = document.getElementById('delete-account-form');
+    els.deleteConfirmText = document.getElementById('delete-confirm-text-input');
+    els.deleteConfirmPw = document.getElementById('delete-confirm-password-input');
+    els.deleteError = document.getElementById('delete-account-error');
+    els.confirmDeleteBtn = document.getElementById('confirm-delete-account-btn');
+    els.cancelDeleteBtn = document.getElementById('cancel-delete-account-btn');
+
+    els.toast = document.getElementById('visual-toast');
+    els.toastMsg = document.getElementById('visual-toast-message');
+  }
+
+  function showToast(message) {
+    if (window.SignConnectUI && typeof window.SignConnectUI.showNotice === 'function') {
+      window.SignConnectUI.showNotice(message);
+      return;
+    }
+    if (!els.toast || !els.toastMsg) return;
+    els.toastMsg.textContent = message;
+    els.toast.classList.add('is-visible');
+    window.clearTimeout(els.toast._timer);
+    els.toast._timer = window.setTimeout(function () {
+      els.toast.classList.remove('is-visible');
+    }, 3000);
+  }
+
+  function showAlert(title, message, variant) {
+    if (!els.alert || !els.alertTitle || !els.alertMsg) return;
+    els.alert.classList.remove(
+      'alert-banner--info',
+      'alert-banner--success',
+      'alert-banner--warning',
+      'alert-banner--error'
+    );
+    els.alert.classList.add('alert-banner--' + (variant || 'info'));
+    els.alertTitle.textContent = title;
+    els.alertMsg.textContent = message;
+    els.alert.hidden = false;
+  }
+
+  function hideAlert() {
+    if (els.alert) els.alert.hidden = true;
   }
 
   function computeInitials(name) {
     var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return '--';
+    if (!parts.length) return 'SC';
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
@@ -156,219 +241,220 @@
     });
   }
 
-  function notifyUser(message) {
-    if (!profileState.visualAlerts) return;
-    if (window.SignConnectUI && typeof window.SignConnectUI.showNotice === 'function') {
-      window.SignConnectUI.showNotice(message);
+  function applyTextSizePreference(sizeValue) {
+    var size = sizeValue === 'Small' || sizeValue === 'Large' ? sizeValue : 'Medium';
+    if (document.documentElement && document.documentElement.classList) {
+      document.documentElement.classList.remove('a11y-text-small', 'a11y-large-text');
+      if (size === 'Small') {
+        document.documentElement.classList.add('a11y-text-small');
+      } else if (size === 'Large') {
+        document.documentElement.classList.add('a11y-large-text');
+      }
+    }
+    try {
+      localStorage.setItem('signconnect_text_size', size);
+      localStorage.setItem('signconnect_large_text', String(size === 'Large'));
+    } catch (err) {
+      // ignore storage errors
     }
   }
 
-  function showAlert(title, message, variant) {
-    if (!els.alert || !els.alertTitle || !els.alertMsg) return;
-    els.alert.classList.remove('alert-banner--info', 'alert-banner--success', 'alert-banner--warning', 'alert-banner--error');
-    els.alert.classList.add('alert-banner--' + (variant || 'info'));
-    els.alertTitle.textContent = title;
-    els.alertMsg.textContent = message;
-    els.alert.hidden = false;
-  }
-
-  function hideAlert() {
-    if (els.alert) els.alert.hidden = true;
-  }
-
-  function setStatus(mode, text) {
-    if (!els.statusCard || !els.statusText) return;
-    els.statusCard.classList.remove('is-active', 'is-paused', 'is-error');
-    if (mode === 'active') els.statusCard.classList.add('is-active');
-    if (mode === 'warning') els.statusCard.classList.add('is-paused');
-    if (mode === 'error') els.statusCard.classList.add('is-error');
-    els.statusText.textContent = text;
-  }
-
-  function setFieldError(inputEl, errorEl, message) {
-    if (errorEl) errorEl.textContent = message || '';
-    if (inputEl) {
-      inputEl.classList.toggle('is-invalid', Boolean(message));
-      inputEl.setAttribute('aria-invalid', message ? 'true' : 'false');
-    }
-  }
-
-  function renderAvatar(avatarSrc, fullName) {
+  function renderAvatarPair(imgEl, initialsEl, avatarDataUrl, fullName) {
     var initials = computeInitials(fullName);
-    if (els.avatarInitials) els.avatarInitials.textContent = initials;
-    if (els.sidebarAvatar) els.sidebarAvatar.textContent = initials;
+    if (initialsEl) initialsEl.textContent = initials;
+    if (!imgEl || !initialsEl) return;
 
-    if (els.avatarImg && els.avatarInitials) {
-      if (avatarSrc) {
-        els.avatarImg.src = avatarSrc;
-        els.avatarImg.hidden = false;
-        els.avatarInitials.hidden = true;
-      } else {
-        els.avatarImg.removeAttribute('src');
-        els.avatarImg.hidden = true;
-        els.avatarInitials.hidden = false;
-      }
-    }
-  }
-
-  function renderProfileView() {
-    var displayName = profileState.fullName || 'Unverified User';
-    var displayEmail = profileState.email || 'Session verification pending';
-
-    if (els.displayName) els.displayName.textContent = displayName;
-    if (els.displayEmail) els.displayEmail.textContent = displayEmail;
-    if (els.sidebarName) els.sidebarName.textContent = displayName;
-    if (els.sidebarRole) {
-      els.sidebarRole.textContent = profileState.authenticated ? displayEmail : 'Session unverified';
-    }
-    if (els.editNameInput && !els.editPanel.hidden) {
-      els.editNameInput.value = profileState.fullName;
-    }
-    if (els.editEmailInput) {
-      els.editEmailInput.value = profileState.email;
-    }
-
-    if (els.infoAccountId) {
-      els.infoAccountId.textContent = profileState.id !== null ? '#' + profileState.id : '--';
-    }
-    if (els.infoMemberSince) {
-      els.infoMemberSince.textContent = formatMemberDate(profileState.createdAt);
-    }
-    if (els.infoSignPref) els.infoSignPref.textContent = profileState.signLanguage;
-    if (els.infoSyncStatus) {
-      els.infoSyncStatus.textContent = profileState.authenticated
-        ? 'Authenticated (MySQL)'
-        : 'Not Authenticated';
-    }
-    if (els.accountBadge) {
-      els.accountBadge.textContent = profileState.authenticated
-        ? 'Verified Account'
-        : 'Verification Required';
-    }
-
-    renderAvatar(profileState.avatarDataUrl, displayName);
-  }
-
-  function setEditPanelOpen(isOpen) {
-    if (!els.editPanel || !els.editBtn) return;
-    els.editPanel.hidden = !isOpen;
-    els.editBtn.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen) {
-      draftAvatarDataUrl = profileState.avatarDataUrl;
-      if (els.editNameInput) {
-        els.editNameInput.value = profileState.fullName;
-        els.editNameInput.focus();
-      }
-      if (els.editEmailInput) {
-        els.editEmailInput.value = profileState.email;
-      }
-      setFieldError(els.editNameInput, els.editNameError, '');
-      setFieldError(els.photoInput, els.photoError, '');
+    if (avatarDataUrl) {
+      imgEl.src = avatarDataUrl;
+      imgEl.hidden = false;
+      initialsEl.hidden = true;
     } else {
-      draftAvatarDataUrl = profileState.avatarDataUrl;
-      renderAvatar(profileState.avatarDataUrl, profileState.fullName);
-      if (els.photoInput) els.photoInput.value = '';
-      if (els.photoHint) {
-        els.photoHint.textContent = 'PNG, JPG, or WebP up to 2 MB (previewed locally only).';
-      }
+      imgEl.removeAttribute('src');
+      imgEl.hidden = true;
+      initialsEl.hidden = false;
     }
   }
 
-  async function loadAuthenticatedProfile() {
-    var token = getStoredToken();
+  function renderProfile() {
+    var user = state.user || {};
+    var prefs = state.preferences || {};
+    var fullName = user.full_name || 'SignConnect User';
+    var email = user.email || '--';
+    var locationText = user.location ? user.location : 'Location not set';
+
+    if (els.displayName) els.displayName.textContent = fullName;
+    if (els.displayEmail) els.displayEmail.textContent = email;
+    if (els.accountStatus) els.accountStatus.textContent = 'Verified Active Account';
+    if (els.memberSince) els.memberSince.textContent = formatMemberDate(user.created_at);
+    if (els.displayLocation) els.displayLocation.textContent = locationText;
+
+    if (els.topbarAvatar) els.topbarAvatar.textContent = computeInitials(fullName);
+    if (els.topbarName) els.topbarName.textContent = fullName;
+    if (els.topbarEmail) els.topbarEmail.textContent = email;
+
+    renderAvatarPair(els.avatarImg, els.avatarInitials, prefs.avatar_data_url || '', fullName);
+
+    if (els.personalFullName) els.personalFullName.textContent = fullName;
+    if (els.personalEmail) els.personalEmail.textContent = email;
+    if (els.personalPhone) els.personalPhone.textContent = user.phone_number || 'Not provided';
+    if (els.personalDob) els.personalDob.textContent = user.date_of_birth || 'Not provided';
+    if (els.personalGender) els.personalGender.textContent = user.gender || 'Not specified';
+    if (els.personalLocation) els.personalLocation.textContent = user.location || 'Not provided';
+
+    renderPreferencesControls();
+  }
+
+  function renderPreferencesControls() {
+    var prefs = state.preferences;
+    if (els.prefLangGroup) {
+      els.prefLangGroup.querySelectorAll('.stitch-segment-btn').forEach(function (btn) {
+        var active = btn.getAttribute('data-pref-lang') === prefs.preferred_language;
+        btn.classList.toggle('is-selected', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+    }
+    if (els.prefSizeGroup) {
+      els.prefSizeGroup.querySelectorAll('.stitch-segment-btn').forEach(function (btn) {
+        var active = btn.getAttribute('data-pref-size') === prefs.text_size;
+        btn.classList.toggle('is-selected', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+    }
+    if (els.notifyTranslation) {
+      els.notifyTranslation.checked = prefs.notify_translation_alerts !== false;
+    }
+    if (els.notifyLearning) {
+      els.notifyLearning.checked = prefs.notify_learning_reminders !== false;
+    }
+    if (els.notifySecurity) {
+      els.notifySecurity.checked = prefs.notify_security_updates !== false;
+    }
+  }
+
+  function setFieldError(inputEl, errorEl, msg) {
+    if (errorEl) errorEl.textContent = msg || '';
+    if (inputEl) {
+      inputEl.classList.toggle('is-invalid', Boolean(msg));
+      inputEl.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+  }
+
+  function openModal(modalEl, focusEl) {
+    if (!modalEl) return;
+    state.lastFocusedEl = document.activeElement;
+    modalEl.hidden = false;
+    if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+  }
+
+  function closeModal(modalEl) {
+    if (!modalEl) return;
+    modalEl.hidden = true;
+    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+      state.lastFocusedEl.focus();
+    }
+    state.lastFocusedEl = null;
+  }
+
+  function openEditModal() {
+    var user = state.user || {};
+    state.draftAvatarDataUrl = state.preferences.avatar_data_url || '';
+    if (els.editNameInput) els.editNameInput.value = user.full_name || '';
+    if (els.editEmailReadonly) els.editEmailReadonly.value = user.email || '';
+    if (els.editPhoneInput) els.editPhoneInput.value = user.phone_number || '';
+    if (els.editDobInput) els.editDobInput.value = user.date_of_birth || '';
+    if (els.editGenderSelect) els.editGenderSelect.value = user.gender || '';
+    if (els.editLocationInput) els.editLocationInput.value = user.location || '';
+    if (els.photoInput) els.photoInput.value = '';
+    if (els.photoHint) els.photoHint.textContent = 'PNG, JPG, or WebP up to 2 MB.';
+    if (els.profileModalError) {
+      els.profileModalError.hidden = true;
+      els.profileModalError.textContent = '';
+    }
+    setFieldError(els.editNameInput, els.editNameError, '');
+    setFieldError(els.editPhoneInput, els.editPhoneError, '');
+    setFieldError(els.editDobInput, els.editDobError, '');
+    setFieldError(els.editLocationInput, els.editLocationError, '');
+    setFieldError(els.photoInput, els.photoError, '');
+
+    renderAvatarPair(
+      els.modalAvatarImg,
+      els.modalAvatarInitials,
+      state.draftAvatarDataUrl,
+      user.full_name || ''
+    );
+    openModal(els.editModal, els.editNameInput);
+  }
+
+  async function apiRequest(path, options) {
+    var token = getToken();
     if (!token) {
       clearAuthSession();
-      redirectToLogin('required');
-      return false;
+      redirectToLogin('auth=required');
+      throw new Error('Authentication required.');
     }
 
-    setStatus('warning', 'Loading Profile...');
+    var opts = options || {};
+    var headers = Object.assign(
+      {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/json'
+      },
+      opts.headers || {}
+    );
 
+    var response = await fetch(getApiBaseUrl() + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body
+    });
+
+    var payload = await response.json().catch(function () {
+      return {};
+    });
+
+    return { response: response, payload: payload };
+  }
+
+  async function loadProfile() {
     try {
-      var response = await fetch(getApiBaseUrl() + '/api/user/profile', {
-        method: 'GET',
-        headers: {
-          Authorization: 'Bearer ' + token
-        }
-      });
-
-      if (response.status === 401 || response.status === 403) {
+      var res = await apiRequest('/api/user/profile');
+      if (res.response.status === 401 || res.response.status === 403) {
         clearAuthSession();
-        redirectToLogin('expired');
-        return false;
+        redirectToLogin('auth=expired');
+        return;
+      }
+      if (!res.response.ok || !res.payload || !res.payload.success || !res.payload.user) {
+        throw new Error((res.payload && res.payload.error) || 'Could not load profile.');
       }
 
-      var data = await response.json();
-      if (!response.ok || !data || !data.success || !data.user || !data.user.id) {
-        clearAuthSession();
-        redirectToLogin('expired');
-        return false;
-      }
-
-      profileState.id = data.user.id;
-      profileState.fullName = data.user.full_name || '';
-      profileState.email = data.user.email || '';
-      profileState.createdAt = data.user.created_at || '';
-      profileState.authenticated = true;
-
-      if (data.preferences && typeof data.preferences === 'object') {
-        profileState.signLanguage = data.preferences.preferred_sign_language || 'Indian Sign Language (ISL)';
-        profileState.visualAlerts = data.preferences.visual_alerts !== false;
-        profileState.highContrast = Boolean(data.preferences.high_contrast);
-        profileState.avatarDataUrl = data.preferences.avatar_data_url || '';
-
-        if (els.signLangSelect) els.signLangSelect.value = profileState.signLanguage;
-        if (els.visualAlertsCheck) els.visualAlertsCheck.checked = profileState.visualAlerts;
-        if (els.highContrastCheck) els.highContrastCheck.checked = profileState.highContrast;
-        if (document.documentElement && document.documentElement.classList) {
-          document.documentElement.classList.toggle('a11y-high-contrast', profileState.highContrast);
-          if (typeof data.preferences.large_text === 'boolean') {
-            document.documentElement.classList.toggle('a11y-large-text', data.preferences.large_text);
-            try {
-              localStorage.setItem('signconnect_large_text', String(data.preferences.large_text));
-            } catch (e) {}
-          }
+      state.user = res.payload.user;
+      if (res.payload.preferences) {
+        state.preferences = Object.assign({}, state.preferences, res.payload.preferences);
+        if (!res.payload.preferences.text_size && typeof res.payload.preferences.large_text === 'boolean') {
+          state.preferences.text_size = res.payload.preferences.large_text ? 'Large' : 'Medium';
         }
       }
 
-      saveStoredUser(data.user);
-      renderProfileView();
-      setStatus('active', 'Session Verified');
-      return true;
+      storeTokenAndUser(null, state.user);
+      applyTextSizePreference(state.preferences.text_size);
+      renderProfile();
     } catch (err) {
-      profileState.authenticated = false;
-      renderProfileView();
-      setStatus('error', 'Server Unreachable');
-      showAlert(
-        'Connection Error',
-        'Unable to verify your profile with the SignConnect AI backend at http://127.0.0.1:5001. Check that Flask is running or sign in again.',
-        'error'
-      );
-      return false;
+      if (err && err.message === 'Authentication required.') return;
+      showAlert('Profile Load Failed', err.message || 'Unable to connect to MySQL backend.', 'error');
     }
   }
 
-  function initProfileEditing() {
-    if (els.editBtn) {
-      els.editBtn.addEventListener('click', function () {
-        if (!profileState.authenticated) return;
-        hideAlert();
-        var isCurrentlyHidden = els.editPanel ? els.editPanel.hidden : true;
-        setEditPanelOpen(isCurrentlyHidden);
+  function bindEditProfileEvents() {
+    if (els.editProfileBtn) els.editProfileBtn.addEventListener('click', openEditModal);
+    if (els.editPersonalBtn) els.editPersonalBtn.addEventListener('click', openEditModal);
+    if (els.editModalCloseBtn) {
+      els.editModalCloseBtn.addEventListener('click', function () {
+        closeModal(els.editModal);
       });
     }
-
-    if (els.cancelEditBtn) {
-      els.cancelEditBtn.addEventListener('click', function () {
-        setEditPanelOpen(false);
-        hideAlert();
-        notifyUser('Edit cancelled.');
-      });
-    }
-
-    if (els.editNameInput) {
-      els.editNameInput.addEventListener('input', function () {
-        setFieldError(els.editNameInput, els.editNameError, '');
+    if (els.cancelProfileBtn) {
+      els.cancelProfileBtn.addEventListener('click', function () {
+        closeModal(els.editModal);
       });
     }
 
@@ -379,203 +465,213 @@
         if (!file) return;
 
         if (ALLOWED_IMAGE_TYPES.indexOf(file.type) === -1) {
-          setFieldError(
-            els.photoInput,
-            els.photoError,
-            'Unsupported file format. Choose a PNG, JPG, or WebP image.'
-          );
+          setFieldError(els.photoInput, els.photoError, 'Choose a valid PNG, JPG, or WebP image.');
           els.photoInput.value = '';
           return;
         }
         if (file.size > MAX_AVATAR_BYTES) {
-          setFieldError(
-            els.photoInput,
-            els.photoError,
-            'Image file exceeds 2 MB. Choose a smaller photo.'
-          );
+          setFieldError(els.photoInput, els.photoError, 'Image file must be under 2 MB.');
           els.photoInput.value = '';
           return;
         }
 
-        if (typeof FileReader !== 'undefined') {
-          var reader = new FileReader();
-          reader.onload = function (loadEvt) {
-            draftAvatarDataUrl = String(loadEvt.target.result || '');
-            renderAvatar(draftAvatarDataUrl, els.editNameInput ? els.editNameInput.value : profileState.fullName);
-            if (els.photoHint) {
-              els.photoHint.textContent = 'Selected preview: ' + file.name + ' (click Save Changes to keep browser preview).';
-            }
-          };
-          reader.readAsDataURL(file);
-        }
+        var reader = new FileReader();
+        reader.onload = function (evt) {
+          state.draftAvatarDataUrl = String(evt.target.result || '');
+          renderAvatarPair(
+            els.modalAvatarImg,
+            els.modalAvatarInitials,
+            state.draftAvatarDataUrl,
+            els.editNameInput ? els.editNameInput.value : ''
+          );
+          if (els.photoHint) els.photoHint.textContent = 'Ready to save: ' + file.name;
+        };
+        reader.readAsDataURL(file);
       });
     }
 
     if (els.removePhotoBtn) {
       els.removePhotoBtn.addEventListener('click', function () {
-        draftAvatarDataUrl = '';
+        state.draftAvatarDataUrl = '';
         if (els.photoInput) els.photoInput.value = '';
-        if (els.photoHint) {
-          els.photoHint.textContent = 'Avatar reset to initials (click Save Changes to apply preview).';
-        }
-        setFieldError(els.photoInput, els.photoError, '');
-        renderAvatar('', els.editNameInput ? els.editNameInput.value : profileState.fullName);
+        if (els.photoHint) els.photoHint.textContent = 'Reset to initials preview (Save Changes to apply).';
+        renderAvatarPair(
+          els.modalAvatarImg,
+          els.modalAvatarInitials,
+          '',
+          els.editNameInput ? els.editNameInput.value : ''
+        );
       });
     }
 
-    if (els.editPanel) {
-      els.editPanel.addEventListener('submit', async function (event) {
+    if (els.editForm) {
+      els.editForm.addEventListener('submit', async function (event) {
         event.preventDefault();
         hideAlert();
 
-        var nextName = els.editNameInput ? els.editNameInput.value.trim() : '';
-        if (!nextName) {
-          setFieldError(els.editNameInput, els.editNameError, 'Full name cannot be empty.');
-          showAlert('Validation Error', 'Please enter a valid Full Name before saving.', 'error');
-          if (els.editNameInput) els.editNameInput.focus();
-          return;
-        }
-        if (nextName.length < 2 || nextName.length > 120) {
-          setFieldError(
-            els.editNameInput,
-            els.editNameError,
-            'Full name must be between 2 and 120 characters.'
-          );
-          showAlert('Validation Error', 'Full name length must be between 2 and 120 characters.', 'error');
-          if (els.editNameInput) els.editNameInput.focus();
-          return;
+        var fullName = els.editNameInput ? els.editNameInput.value.trim() : '';
+        var phone = els.editPhoneInput ? els.editPhoneInput.value.trim() : '';
+        var dob = els.editDobInput ? els.editDobInput.value.trim() : '';
+        var gender = els.editGenderSelect ? els.editGenderSelect.value : '';
+        var location = els.editLocationInput ? els.editLocationInput.value.trim() : '';
+        var valid = true;
+
+        if (fullName.length < 2 || fullName.length > 120) {
+          setFieldError(els.editNameInput, els.editNameError, 'Full name must be 2 to 120 characters.');
+          valid = false;
+        } else {
+          setFieldError(els.editNameInput, els.editNameError, '');
         }
 
-        var token = getStoredToken();
-        if (!token) {
-          redirectToLogin('required');
-          return;
+        var phoneDigits = phone.replace(/\D/g, '');
+        if (phone && (!/^[0-9+\-\s()]{7,32}$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15)) {
+          setFieldError(els.editPhoneInput, els.editPhoneError, 'Enter 7 to 15 digits.');
+          valid = false;
+        } else {
+          setFieldError(els.editPhoneInput, els.editPhoneError, '');
         }
 
-        var saveBtn = els.editPanel.querySelector('button[type="submit"]');
-        if (saveBtn) saveBtn.disabled = true;
+        if (dob && !/^\d{4}-\d{2}-\d{2}$/.test(dob)) {
+          setFieldError(els.editDobInput, els.editDobError, 'Use a valid YYYY-MM-DD date.');
+          valid = false;
+        } else {
+          setFieldError(els.editDobInput, els.editDobError, '');
+        }
+
+        if (location.length > 120) {
+          setFieldError(els.editLocationInput, els.editLocationError, 'Max 120 characters.');
+          valid = false;
+        } else {
+          setFieldError(els.editLocationInput, els.editLocationError, '');
+        }
+
+        if (!valid) return;
+
+        if (els.profileModalError) els.profileModalError.hidden = true;
+        if (els.saveProfileBtn) els.saveProfileBtn.disabled = true;
 
         try {
-          var resp = await fetch(getApiBaseUrl() + '/api/user/profile', {
+          var res = await apiRequest('/api/user/profile', {
             method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + token
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              full_name: nextName,
-              avatar_data_url: draftAvatarDataUrl
+              full_name: fullName,
+              phone_number: phone,
+              date_of_birth: dob,
+              gender: gender,
+              location: location,
+              avatar_data_url: state.draftAvatarDataUrl
             })
           });
 
-          if (resp.status === 401 || resp.status === 403) {
+          if (res.response.status === 401 || res.response.status === 403) {
             clearAuthSession();
-            redirectToLogin('expired');
+            redirectToLogin('auth=expired');
             return;
           }
-
-          var data = await resp.json();
-          if (!resp.ok || !data || !data.success || !data.user) {
-            showAlert('Profile Update Failed', (data && data.error) || 'Could not update profile in MySQL.', 'error');
-            return;
+          if (!res.response.ok || !res.payload || !res.payload.success) {
+            throw new Error((res.payload && res.payload.error) || 'Profile update failed.');
           }
 
-          profileState.fullName = data.user.full_name || nextName;
-          profileState.avatarDataUrl = (data.preferences && data.preferences.avatar_data_url) || '';
-          saveStoredUser(data.user);
-          renderProfileView();
-          setEditPanelOpen(false);
-          showAlert('Profile Saved', 'Your profile details have been updated in MySQL.', 'success');
-          notifyUser('Profile saved to MySQL.');
+          state.user = res.payload.user;
+          if (res.payload.preferences) {
+            state.preferences = Object.assign({}, state.preferences, res.payload.preferences);
+          }
+          storeTokenAndUser(null, state.user);
+          renderProfile();
+          closeModal(els.editModal);
+          showAlert('Profile Saved', 'Your personal information has been saved to MySQL.', 'success');
+          showToast('Profile details updated in MySQL.');
         } catch (err) {
-          showAlert('Connection Error', 'Unable to reach backend to update profile.', 'error');
+          if (els.profileModalError) {
+            els.profileModalError.textContent = err.message || 'Unable to save profile.';
+            els.profileModalError.hidden = false;
+          }
         } finally {
-          if (saveBtn) saveBtn.disabled = false;
+          if (els.saveProfileBtn) els.saveProfileBtn.disabled = false;
         }
       });
     }
   }
 
-  function initAccountSettings() {
-    if (!els.saveSettingsBtn) return;
+  function bindPreferencesEvents() {
+    if (els.prefLangGroup) {
+      els.prefLangGroup.addEventListener('click', function (event) {
+        var btn = event.target.closest('.stitch-segment-btn[data-pref-lang]');
+        if (!btn) return;
+        state.preferences.preferred_language = btn.getAttribute('data-pref-lang');
+        renderPreferencesControls();
+      });
+    }
 
-    els.saveSettingsBtn.addEventListener('click', async function () {
-      hideAlert();
-      var nextLang = els.signLangSelect ? els.signLangSelect.value : 'Indian Sign Language (ISL)';
-      var nextVisual = els.visualAlertsCheck ? Boolean(els.visualAlertsCheck.checked) : true;
-      var nextContrast = els.highContrastCheck ? Boolean(els.highContrastCheck.checked) : false;
-      var largeTextEnabled = document.documentElement
-        ? document.documentElement.classList.contains('a11y-large-text')
-        : false;
+    if (els.prefSizeGroup) {
+      els.prefSizeGroup.addEventListener('click', function (event) {
+        var btn = event.target.closest('.stitch-segment-btn[data-pref-size]');
+        if (!btn) return;
+        state.preferences.text_size = btn.getAttribute('data-pref-size');
+        state.preferences.large_text = state.preferences.text_size === 'Large';
+        renderPreferencesControls();
+      });
+    }
 
-      var token = getStoredToken();
-      if (!token) {
-        redirectToLogin('required');
-        return;
-      }
+    if (els.saveSettingsBtn) {
+      els.saveSettingsBtn.addEventListener('click', async function () {
+        hideAlert();
+        els.saveSettingsBtn.disabled = true;
 
-      els.saveSettingsBtn.disabled = true;
-      try {
-        var resp = await fetch(getApiBaseUrl() + '/api/user/preferences', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + token
-          },
-          body: JSON.stringify({
-            preferred_sign_language: nextLang,
-            visual_alerts: nextVisual,
-            high_contrast: nextContrast,
-            large_text: largeTextEnabled
-          })
-        });
+        var payload = {
+          preferred_language: state.preferences.preferred_language || 'English',
+          text_size: state.preferences.text_size || 'Medium',
+          notify_translation_alerts: els.notifyTranslation ? Boolean(els.notifyTranslation.checked) : true,
+          notify_learning_reminders: els.notifyLearning ? Boolean(els.notifyLearning.checked) : true,
+          notify_security_updates: els.notifySecurity ? Boolean(els.notifySecurity.checked) : true
+        };
 
-        if (resp.status === 401 || resp.status === 403) {
-          clearAuthSession();
-          redirectToLogin('expired');
-          return;
+        try {
+          var res = await apiRequest('/api/user/preferences', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (res.response.status === 401 || res.response.status === 403) {
+            clearAuthSession();
+            redirectToLogin('auth=expired');
+            return;
+          }
+          if (!res.response.ok || !res.payload || !res.payload.success) {
+            throw new Error((res.payload && res.payload.error) || 'Could not save preferences.');
+          }
+
+          state.preferences = Object.assign({}, state.preferences, res.payload.preferences);
+          applyTextSizePreference(state.preferences.text_size);
+          renderPreferencesControls();
+          showAlert('Preferences Saved', 'Language, text size, and notification settings saved to MySQL.', 'success');
+          showToast('Preferences saved to MySQL.');
+        } catch (err) {
+          showAlert('Preferences Failed', err.message || 'Unable to save preferences.', 'error');
+        } finally {
+          els.saveSettingsBtn.disabled = false;
         }
-
-        var data = await resp.json();
-        if (!resp.ok || !data || !data.success) {
-          showAlert('Preferences Save Failed', (data && data.error) || 'Could not save preferences to MySQL.', 'error');
-          return;
-        }
-
-        profileState.signLanguage = data.preferences.preferred_sign_language;
-        profileState.visualAlerts = Boolean(data.preferences.visual_alerts);
-        profileState.highContrast = Boolean(data.preferences.high_contrast);
-
-        if (document.documentElement && document.documentElement.classList) {
-          document.documentElement.classList.toggle('a11y-high-contrast', profileState.highContrast);
-        }
-
-        renderProfileView();
-        showAlert('Preferences Saved', 'Accessibility preferences saved to your MySQL account.', 'success');
-        notifyUser('Preferences saved to MySQL.');
-      } catch (err) {
-        showAlert('Connection Error', 'Unable to save preferences to the backend.', 'error');
-      } finally {
-        els.saveSettingsBtn.disabled = false;
-      }
-    });
+      });
+    }
   }
 
-  function initPasswordSection() {
-    var eyeButtons = document.querySelectorAll('.profile-eye-btn[data-toggle-pw]');
-    eyeButtons.forEach(function (btn) {
+  function bindPasswordToggleButtons() {
+    document.querySelectorAll('.profile-eye-btn[data-toggle-pw]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var targetId = btn.getAttribute('data-toggle-pw');
         var input = document.getElementById(targetId);
         if (!input) return;
-        var isVisible = input.type === 'text';
-        input.type = isVisible ? 'password' : 'text';
-        btn.setAttribute('aria-pressed', String(!isVisible));
-        btn.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
-        btn.innerHTML = isVisible ? EYE_OPEN_SVG : EYE_OFF_SVG;
+        var visible = input.type === 'text';
+        input.type = visible ? 'password' : 'text';
+        btn.setAttribute('aria-pressed', String(!visible));
+        btn.innerHTML = visible ? EYE_OPEN_SVG : EYE_OFF_SVG;
       });
     });
+  }
 
+  function bindPasswordEvents() {
     [
       [els.currentPw, els.currentPwError],
       [els.newPw, els.newPwError],
@@ -594,133 +690,194 @@
       event.preventDefault();
       hideAlert();
 
-      var currentVal = els.currentPw ? els.currentPw.value : '';
-      var newVal = els.newPw ? els.newPw.value : '';
-      var confirmVal = els.confirmPw ? els.confirmPw.value : '';
+      var cur = els.currentPw ? els.currentPw.value : '';
+      var next = els.newPw ? els.newPw.value : '';
+      var conf = els.confirmPw ? els.confirmPw.value : '';
       var valid = true;
 
-      if (!currentVal) {
+      if (!cur) {
         setFieldError(els.currentPw, els.currentPwError, 'Current password is required.');
         valid = false;
       } else {
         setFieldError(els.currentPw, els.currentPwError, '');
       }
 
-      if (!newVal) {
-        setFieldError(els.newPw, els.newPwError, 'New password is required.');
-        valid = false;
-      } else if (newVal.length < 8) {
+      if (next.length < 8) {
         setFieldError(els.newPw, els.newPwError, 'New password must be at least 8 characters.');
         valid = false;
-      } else if (newVal === currentVal && currentVal) {
+      } else if (cur && next === cur) {
         setFieldError(els.newPw, els.newPwError, 'New password must differ from current password.');
         valid = false;
       } else {
         setFieldError(els.newPw, els.newPwError, '');
       }
 
-      if (!confirmVal) {
-        setFieldError(els.confirmPw, els.confirmPwError, 'Please confirm your new password.');
-        valid = false;
-      } else if (newVal !== confirmVal) {
+      if (conf !== next || !conf) {
         setFieldError(els.confirmPw, els.confirmPwError, 'New passwords do not match.');
         valid = false;
       } else {
         setFieldError(els.confirmPw, els.confirmPwError, '');
       }
 
-      if (!valid) {
-        showAlert('Password Validation Error', 'Please fix the highlighted password fields.', 'error');
-        return;
-      }
+      if (!valid) return;
 
-      var token = getStoredToken();
-      if (!token) {
-        redirectToLogin('required');
-        return;
-      }
-
-      var pwBtn = els.passwordForm.querySelector('button[type="submit"]');
-      if (pwBtn) pwBtn.disabled = true;
+      if (els.updatePasswordBtn) els.updatePasswordBtn.disabled = true;
 
       try {
-        var resp = await fetch(getApiBaseUrl() + '/api/user/password', {
+        var res = await apiRequest('/api/user/password', {
           method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + token
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            current_password: currentVal,
-            new_password: newVal,
-            confirm_password: confirmVal
+            current_password: cur,
+            new_password: next,
+            confirm_password: conf
           })
         });
 
-        var data = await resp.json();
-        if (resp.status === 401) {
-          var errMsg = (data && data.error) || 'Current password is incorrect.';
+        if (res.response.status === 401) {
+          var errMsg = (res.payload && res.payload.error) || 'Current password is incorrect.';
           if (/current password/i.test(errMsg)) {
             setFieldError(els.currentPw, els.currentPwError, errMsg);
-            showAlert('Password Change Failed', errMsg, 'error');
+            showAlert('Password Update Rejected', errMsg, 'error');
             return;
           }
           clearAuthSession();
-          redirectToLogin('expired');
+          redirectToLogin('auth=expired');
           return;
         }
 
-        if (!resp.ok || !data || !data.success) {
-          showAlert('Password Change Failed', (data && data.error) || 'Unable to update password.', 'error');
-          return;
+        if (!res.response.ok || !res.payload || !res.payload.success) {
+          throw new Error((res.payload && res.payload.error) || 'Unable to update password.');
         }
 
+        if (res.payload.token) {
+          storeTokenAndUser(res.payload.token, state.user);
+        }
         els.passwordForm.reset();
-        showAlert('Password Updated', 'Your password has been updated securely in MySQL.', 'success');
-        notifyUser('Password updated in MySQL.');
+        showAlert('Password Updated', 'Password changed securely and prior sessions invalidated.', 'success');
+        showToast('Password updated in MySQL.');
       } catch (err) {
-        showAlert('Connection Error', 'Unable to reach backend to update password.', 'error');
+        showAlert('Password Update Failed', err.message || 'Unable to update password.', 'error');
       } finally {
-        if (pwBtn) pwBtn.disabled = false;
+        if (els.updatePasswordBtn) els.updatePasswordBtn.disabled = false;
       }
     });
   }
 
-  function initLogoutButton() {
-    if (!els.logoutBtn) return;
-
-    els.logoutBtn.addEventListener('click', async function () {
-      if (profileState.logoutInProgress) return;
-      profileState.logoutInProgress = true;
-      els.logoutBtn.disabled = true;
-
-      var token = getStoredToken();
-      try {
-        if (token) {
-          await fetch(getApiBaseUrl() + '/api/auth/logout', {
-            method: 'POST',
-            headers: {
-              Authorization: 'Bearer ' + token
-            }
-          });
+  function bindAccountActions() {
+    if (els.logoutBtn) {
+      els.logoutBtn.addEventListener('click', async function () {
+        if (state.logoutInProgress) return;
+        state.logoutInProgress = true;
+        els.logoutBtn.disabled = true;
+        try {
+          var token = getToken();
+          if (token) {
+            await fetch(getApiBaseUrl() + '/api/auth/logout', {
+              method: 'POST',
+              headers: { Authorization: 'Bearer ' + token }
+            });
+          }
+        } catch (err) {
+          // continue cleanup even if request fails
+        } finally {
+          clearAuthSession();
+          state.logoutInProgress = false;
+          redirectToLogin('auth=logged_out');
         }
-      } catch (err) {
-        // Proceed with local session clearance even if network call fails
-      } finally {
-        clearAuthSession();
-        profileState.logoutInProgress = false;
-        redirectToLogin('logged_out');
+      });
+    }
+
+    if (els.openDeleteBtn) {
+      els.openDeleteBtn.addEventListener('click', function () {
+        if (els.deleteForm) els.deleteForm.reset();
+        if (els.deleteError) {
+          els.deleteError.hidden = true;
+          els.deleteError.textContent = '';
+        }
+        openModal(els.deleteModal, els.deleteConfirmText);
+      });
+    }
+
+    if (els.deleteModalCloseBtn) {
+      els.deleteModalCloseBtn.addEventListener('click', function () {
+        closeModal(els.deleteModal);
+      });
+    }
+    if (els.cancelDeleteBtn) {
+      els.cancelDeleteBtn.addEventListener('click', function () {
+        closeModal(els.deleteModal);
+      });
+    }
+
+    if (els.deleteForm) {
+      els.deleteForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var confirmText = els.deleteConfirmText ? els.deleteConfirmText.value.trim().toUpperCase() : '';
+        var password = els.deleteConfirmPw ? els.deleteConfirmPw.value : '';
+
+        if (confirmText !== 'DELETE') {
+          if (els.deleteError) {
+            els.deleteError.textContent = 'Type DELETE exactly to confirm permanent deletion.';
+            els.deleteError.hidden = false;
+          }
+          return;
+        }
+        if (!password) {
+          if (els.deleteError) {
+            els.deleteError.textContent = 'Enter your current password to verify deletion.';
+            els.deleteError.hidden = false;
+          }
+          return;
+        }
+
+        if (els.deleteError) els.deleteError.hidden = true;
+        if (els.confirmDeleteBtn) els.confirmDeleteBtn.disabled = true;
+
+        try {
+          var res = await apiRequest('/api/user/account', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              confirm_text: confirmText,
+              password: password
+            })
+          });
+
+          if (!res.response.ok || !res.payload || !res.payload.success) {
+            throw new Error((res.payload && res.payload.error) || 'Account deletion failed.');
+          }
+
+          clearAuthSession();
+          redirectToLogin('account=deleted');
+        } catch (err) {
+          if (els.deleteError) {
+            els.deleteError.textContent = err.message || 'Unable to delete account.';
+            els.deleteError.hidden = false;
+          }
+        } finally {
+          if (els.confirmDeleteBtn) els.confirmDeleteBtn.disabled = false;
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      if (els.deleteModal && !els.deleteModal.hidden) {
+        closeModal(els.deleteModal);
+      } else if (els.editModal && !els.editModal.hidden) {
+        closeModal(els.editModal);
       }
     });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     cacheElements();
-    setEditPanelOpen(false);
-    initProfileEditing();
-    initAccountSettings();
-    initPasswordSection();
-    initLogoutButton();
-    loadAuthenticatedProfile();
+    bindEditProfileEvents();
+    bindPreferencesEvents();
+    bindPasswordToggleButtons();
+    bindPasswordEvents();
+    bindAccountActions();
+    loadProfile();
   });
 })();

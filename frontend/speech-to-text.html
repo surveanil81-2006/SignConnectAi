@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SignConnect AI Speech to Text – Live accessible speech transcription in English, Hindi, and Marathi." />
-  <title>Speech to Text | SignConnect AI</title>
+  <meta name="description" content="SignConnect AI Speech-to-Text Translation – Live microphone transcription in English, Hindi, and Marathi using Web Speech API." />
+  <title>Speech-to-Text Translation | SignConnect AI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="dashboard-body">
-  <a class="skip-link" href="#stt-main">Skip to Speech to Text workspace</a>
+<body class="dashboard-body stitch-dashboard stitch-stt-page">
+  <a class="skip-link" href="#stt-main">Skip to Speech-to-Text workspace</a>
 
   <div class="dashboard-shell">
-    <!-- Responsive Sidebar Navigation -->
-    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+    <!-- 1. Fixed Left Glassmorphism Sidebar -->
+    <aside class="sidebar stitch-sidebar" id="dashboard-sidebar" aria-label="Workspace Navigation">
       <div class="sidebar-header">
         <a href="index.html" class="brand" aria-label="SignConnect AI Home">
           <span class="brand-mark" aria-hidden="true">
@@ -36,139 +42,128 @@
         </button>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Sidebar Links">
-        <div>
-          <p class="sidebar-group-title">Workspace</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="dashboard.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="7" height="9" x="3" y="3" rx="1" />
-                  <rect width="7" height="5" x="14" y="3" rx="1" />
-                  <rect width="7" height="9" x="14" y="12" rx="1" />
-                  <rect width="7" height="5" x="3" y="16" rx="1" />
-                </svg>
-                <span>Dashboard Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                  <polyline points="9 22 9 12 15 12 15 22" />
-                </svg>
-                <span>Homepage</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Communication Modules</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="sign-to-text.html" class="sidebar-link" data-module-link="Sign Language to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m22 8-6 4 6 4V8Z" />
-                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
-                </svg>
-                <span>Sign Language to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="speech-to-text.html" class="sidebar-link is-active" aria-current="page" data-module-link="Speech to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" x2="12" y1="19" y2="22" />
-                </svg>
-                <span>Speech to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-speech.html" class="sidebar-link" data-module-link="Text to Speech">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                <span>Text to Speech</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-sign.html" class="sidebar-link" data-module-link="Text to Sign">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                </svg>
-                <span>Text to Sign</span>
-              </a>
-            </li>
-            <li>
-              <a href="sign-learning.html" class="sidebar-link" data-module-link="Sign Language Learning">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                <span>Sign Language Learning</span>
-              </a>
-            </li>
-            <li>
-              <a href="emergency.html" class="sidebar-link sidebar-link--emergency" data-module-link="Emergency Communication">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <line x1="12" x2="12" y1="9" y2="13" />
-                  <line x1="12" x2="12.01" y1="17" y2="17" />
-                </svg>
-                <span>Emergency</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Account</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="profile.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>Profile Settings</span>
-              </a>
-            </li>
-            <li>
-              <a href="login.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" x2="3" y1="12" y2="12" />
-                </svg>
-                <span>Sign In / Switch User</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+      <nav class="sidebar-nav stitch-sidebar-nav" aria-label="Sidebar Links">
+        <ul class="sidebar-list stitch-sidebar-list">
+          <li>
+            <a href="dashboard.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Sign-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-sign.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Sign">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <span>Text-to-Sign</span>
+            </a>
+          </li>
+          <li>
+            <a href="speech-to-text.html" class="sidebar-link stitch-sidebar-link is-active" aria-current="page" data-module-link="Speech-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span>Speech-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-speech.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Speech">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Text-to-Speech</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-learning.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign Learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Sign Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="two-way-communication.html" class="sidebar-link stitch-sidebar-link" data-module-link="Two-Way Communication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Two-Way Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="translation-history.html" class="sidebar-link stitch-sidebar-link" data-module-link="Translation History">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <span>Translation History</span>
+            </a>
+          </li>
+          <li>
+            <a href="emergency.html" class="sidebar-link stitch-sidebar-link sidebar-link--emergency" data-module-link="Emergency Assistance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" x2="12" y1="9" y2="13" />
+                <line x1="12" x2="12.01" y1="17" y2="17" />
+              </svg>
+              <span>Emergency Assistance</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
       </nav>
 
-      <div class="sidebar-footer">
-        <a href="profile.html" class="sidebar-user" aria-label="Open User Profile">
-          <span class="user-avatar" aria-hidden="true">SC</span>
-          <span class="user-meta">
-            <span class="user-name">Guest Communicator</span>
-            <span class="user-role">Visual Accessibility Profile</span>
-          </span>
-        </a>
+      <div class="sidebar-footer stitch-sidebar-footer">
+        <button type="button" class="sidebar-link stitch-sidebar-link stitch-logout-btn" id="dashboard-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
       </div>
     </aside>
 
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Main Workspace -->
-    <div class="dashboard-main">
-      <header class="topbar">
+    <div class="dashboard-main stitch-dashboard-main">
+      <!-- 2. Top Header -->
+      <header class="topbar stitch-topbar">
         <div class="topbar-left">
           <button
             type="button"
@@ -184,16 +179,16 @@
               <line x1="4" x2="20" y1="18" y2="18" />
             </svg>
           </button>
-          <div class="topbar-title">
-            <h1>Speech to Text</h1>
-            <p>Live microphone transcription in English, Hindi, and Marathi</p>
+          <div class="topbar-title stitch-topbar-title">
+            <h1 id="stt-page-heading">Speech-to-Text Translation</h1>
+            <p>Convert your spoken words into readable text instantly.</p>
           </div>
         </div>
 
-        <div class="topbar-actions">
+        <div class="stitch-topbar-right">
           <button
             type="button"
-            class="a11y-toggle-btn"
+            class="a11y-toggle-btn stitch-a11y-btn"
             id="large-text-toggle"
             aria-pressed="false"
             aria-label="Toggle larger text size"
@@ -205,36 +200,25 @@
             <span>Large Text</span>
           </button>
 
-          <a href="text-to-speech.html" class="btn btn-secondary btn-sm">
-            <span>Switch to Text to Speech</span>
-          </a>
-
-          <a href="emergency.html" class="btn btn-danger btn-sm" data-module-link="Emergency Communication">
+          <button type="button" class="stitch-icon-btn" id="dashboard-notify-btn" aria-label="Show workspace notifications">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-              <line x1="12" x2="12" y1="9" y2="13" />
-              <line x1="12" x2="12.01" y1="17" y2="17" />
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
             </svg>
-            <span>Emergency</span>
+            <span class="stitch-notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <a href="profile.html" class="stitch-user-pill" aria-label="Open User Profile">
+            <span class="stitch-user-avatar" id="topbar-user-avatar" aria-hidden="true">SC</span>
+            <span class="stitch-user-meta">
+              <strong id="topbar-user-name">Guest Communicator</strong>
+              <span id="topbar-user-email">ISL Workspace</span>
+            </span>
           </a>
         </div>
       </header>
 
-      <main class="dashboard-content tool-workspace" id="stt-main">
-        <!-- Hero Status Card -->
-        <section class="tool-hero-card" aria-labelledby="stt-heading">
-          <div class="tool-hero-copy">
-            <h2 id="stt-heading">Live Speech Captioning</h2>
-            <p>
-              Select a language, grant microphone permission, and click Start Listening to view live spoken words in a large, high-contrast transcript display.
-            </p>
-          </div>
-          <div class="tool-status-card" id="stt-status-card" role="status" aria-live="polite">
-            <span class="listening-dot" aria-hidden="true"></span>
-            <span id="stt-status-text">Ready to Listen</span>
-          </div>
-        </section>
-
+      <main class="dashboard-content stitch-dash-content" id="stt-main">
         <!-- Error / Browser Support Alert Banner -->
         <div class="alert-banner alert-banner--error" id="stt-alert" role="alert" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -248,84 +232,279 @@
           </div>
         </div>
 
-        <!-- Controls & Live Transcript Panel -->
-        <section class="card tool-panel" aria-label="Speech Recognition Controls and Transcript">
-          <div class="controls-grid">
-            <div class="field-group">
-              <label for="stt-language" class="field-label">
-                <span>Recognition Language</span>
-                <span class="status-pill status-pill--info" id="stt-lang-badge">en-IN</span>
-              </label>
-              <select id="stt-language" class="field-control">
-                <option value="en-IN">English (India) — en-IN</option>
-                <option value="en-US">English (United States) — en-US</option>
-                <option value="hi-IN">Hindi (हिन्दी) — hi-IN</option>
-                <option value="mr-IN">Marathi (मराठी) — mr-IN</option>
-              </select>
+        <!-- 3. Recognition Language Card -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="stt-lang-heading">
+          <div class="stitch-card-head">
+            <div>
+              <h2 id="stt-lang-heading">Recognition Language</h2>
+              <p class="stitch-card-sub">Choose the spoken language for built-in browser Web Speech recognition</p>
             </div>
-
-            <div class="field-group">
-              <span class="field-label">Microphone Permission &amp; Audio</span>
-              <div class="field-control" id="mic-permission-status" aria-live="polite">
-                Waiting for Start Listening
-              </div>
-            </div>
+            <span class="status-pill status-pill--info" id="stt-lang-badge">en-IN</span>
           </div>
 
-          <!-- Primary Action Buttons -->
-          <div class="action-toolbar" role="group" aria-label="Listening Controls">
-            <button type="button" class="btn btn-primary btn-lg" id="start-listening-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                <line x1="12" x2="12" y1="19" y2="22" />
-              </svg>
-              <span>Start Listening</span>
+          <div class="stitch-lang-grid" role="group" aria-label="Speech Recognition Languages">
+            <button type="button" class="stitch-lang-btn is-selected" data-lang="en-IN" data-label="English (India)" aria-pressed="true" id="stt-lang-btn-en-IN">
+              <strong>English (India)</strong>
+              <span>en-IN</span>
             </button>
-
-            <button type="button" class="btn btn-danger btn-lg" id="stop-listening-btn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="12" height="12" x="6" y="6" rx="2" />
-              </svg>
-              <span>Stop Listening</span>
+            <button type="button" class="stitch-lang-btn" data-lang="en-US" data-label="English (US)" aria-pressed="false" id="stt-lang-btn-en-US">
+              <strong>English (US)</strong>
+              <span>en-US</span>
             </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="copy-transcript-btn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-              <span>Copy Transcript</span>
+            <button type="button" class="stitch-lang-btn" data-lang="hi-IN" data-label="Hindi" aria-pressed="false" id="stt-lang-btn-hi-IN">
+              <strong>Hindi</strong>
+              <span>hi-IN</span>
             </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="clear-transcript-btn" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 6h18" />
-                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-              </svg>
-              <span>Clear Transcript</span>
+            <button type="button" class="stitch-lang-btn" data-lang="mr-IN" data-label="Marathi" aria-pressed="false" id="stt-lang-btn-mr-IN">
+              <strong>Marathi</strong>
+              <span>mr-IN</span>
             </button>
           </div>
 
-          <!-- Large Readable Transcript Display -->
-          <div class="field-group">
-            <div class="transcript-meta">
-              <label for="transcript-display" class="field-label">Recognized Speech Transcript</label>
-              <span id="transcript-stats">0 words &bull; 0 characters</span>
-            </div>
-            <div
-              id="transcript-display"
-              class="transcript-box"
-              tabindex="0"
-              role="region"
-              aria-label="Recognized Speech Transcript"
-              aria-live="polite"
-            >
-              <span class="transcript-placeholder">Your recognized speech will appear here in large, readable text once listening starts.</span>
-            </div>
-          </div>
+          <!-- Hidden synced select preserved for semantic form compatibility -->
+          <select id="stt-language" hidden aria-hidden="true">
+            <option value="en-IN" selected>English (India) — en-IN</option>
+            <option value="en-US">English (US) — en-US</option>
+            <option value="hi-IN">Hindi — hi-IN</option>
+            <option value="mr-IN">Marathi — mr-IN</option>
+          </select>
         </section>
+
+        <!-- Primary Two-Column Stitch Grid -->
+        <div class="stitch-stt-grid">
+          <!-- Left Column: Start Speaking Card + Recording Information + Helpful Instructions -->
+          <div class="stitch-sign-column">
+            <!-- 4. Start Speaking Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="start-speaking-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="start-speaking-heading">Start Speaking</h2>
+                  <p class="stitch-card-sub">Microphone capture &amp; real-time Web Speech transcription</p>
+                </div>
+                <div class="stitch-status-cluster">
+                  <div class="tool-status-card stitch-camera-status" id="stt-status-card" role="status" aria-live="polite">
+                    <span class="listening-dot" aria-hidden="true"></span>
+                    <span id="stt-status-text">Ready to Listen</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Large Microphone Stage + Animated Waveform + Timer -->
+              <div class="stitch-mic-stage" id="stitch-mic-stage">
+                <div class="stitch-mic-orb" id="stitch-mic-orb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" x2="12" y1="19" y2="22" />
+                  </svg>
+                </div>
+
+                <div class="stitch-mic-meta">
+                  <span class="status-pill status-pill--info" id="mic-permission-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="mic-permission-status">Waiting for Start Recording</span>
+                  </span>
+                  <div class="stitch-timer-pill" id="recording-timer" aria-label="Recording duration">00:00</div>
+                </div>
+
+                <!-- Audio Waveform Visualization -->
+                <div class="stitch-waveform" id="stt-waveform" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="stitch-sign-btn-row stitch-stt-btn-row" role="group" aria-label="Recording Controls">
+                <button type="button" class="btn stitch-btn-primary" id="start-listening-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" x2="12" y1="19" y2="22" />
+                  </svg>
+                  <span id="start-listening-label">Start Recording</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-purple" id="pause-listening-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="4" height="16" x="6" y="4" rx="1" />
+                    <rect width="4" height="16" x="14" y="4" rx="1" />
+                  </svg>
+                  <span>Pause</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-danger" id="stop-listening-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="12" height="12" x="6" y="6" rx="2" />
+                  </svg>
+                  <span>Stop Recording</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 6. Recording Information Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="rec-info-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="rec-info-heading">Recording Information</h2>
+                  <p class="stitch-card-sub">Live metrics updated directly from your speech session</p>
+                </div>
+              </div>
+
+              <div class="stitch-info-grid">
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Recording Duration</span>
+                  <strong class="landmark-stat-value" id="info-duration">00:00</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Words Recognized</span>
+                  <strong class="landmark-stat-value" id="info-words-recognized">0</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Selected Language</span>
+                  <strong class="landmark-stat-value" id="info-selected-lang">English (India) (en-IN)</strong>
+                </div>
+                <div class="landmark-stat stitch-mini-stat">
+                  <span class="landmark-stat-label">Recording Status</span>
+                  <strong class="landmark-stat-value" id="info-recording-status">Idle</strong>
+                </div>
+              </div>
+            </section>
+
+            <!-- 8. Helpful Instructions Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="stt-instructions-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="stt-instructions-heading">Helpful Instructions</h2>
+                  <p class="stitch-card-sub">Improve browser speech transcription accuracy with clear audio</p>
+                </div>
+              </div>
+
+              <ul class="stitch-instructions-list">
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">1</span>
+                  <div>
+                    <strong>Speak clearly into the microphone.</strong>
+                    <span>Position yourself at a comfortable distance facing your microphone input.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">2</span>
+                  <div>
+                    <strong>Maintain a quiet environment.</strong>
+                    <span>Reduce background room noise so words are transcribed accurately.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Allow microphone permission.</strong>
+                    <span>Grant browser microphone access when prompted so Web Speech can listen.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="stitch-instruction-badge" aria-hidden="true">4</span>
+                  <div>
+                    <strong>Avoid speaking too fast.</strong>
+                    <span>Pause naturally between sentences so final phrases settle cleanly.</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Right Column: Live Transcription Card + Recent Transcriptions Card -->
+          <div class="stitch-sign-column">
+            <!-- 5. Live Transcription Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="live-transcription-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="live-transcription-heading">Live Transcription</h2>
+                  <p class="stitch-card-sub">Spoken speech appears here automatically; editable for quick review</p>
+                </div>
+                <span class="status-pill status-pill--info" id="transcript-lang-indicator">en-IN</span>
+              </div>
+
+              <div class="field-group">
+                <div class="transcript-meta">
+                  <label for="transcript-display" class="field-label">Recognized Text</label>
+                  <span class="stitch-char-counter" id="transcript-stats">0 characters</span>
+                </div>
+                <textarea
+                  id="transcript-display"
+                  class="tts-textarea stitch-textarea stitch-stt-textarea"
+                  placeholder="Your recognized speech will appear here in large, readable text once recording starts..."
+                  aria-describedby="transcript-stats"
+                  aria-live="polite"
+                ></textarea>
+              </div>
+
+              <p class="stitch-interim-line" id="stt-interim-line" hidden>
+                Listening phrase: <span id="stt-interim-text"></span>
+              </p>
+
+              <div class="stitch-sign-btn-row" role="group" aria-label="Transcript Actions">
+                <button type="button" class="btn stitch-btn-primary" id="speak-transcript-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                  <span>Speak Text</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-soft" id="copy-transcript-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span>Copy Text</span>
+                </button>
+
+                <button type="button" class="btn stitch-btn-soft" id="clear-transcript-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18" />
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  </svg>
+                  <span>Clear Text</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 7. Recent Transcriptions Card -->
+            <section class="stitch-glass-card stitch-sign-card" aria-labelledby="recent-transcriptions-heading">
+              <div class="stitch-card-head">
+                <div>
+                  <h2 id="recent-transcriptions-heading">Recent Transcriptions</h2>
+                  <p class="stitch-card-sub">Completed speech sessions recorded in this browser session</p>
+                </div>
+                <div class="stitch-activity-controls">
+                  <a href="translation-history.html" class="stitch-view-all-link">View Full History</a>
+                  <button type="button" class="btn btn-secondary btn-sm" id="clear-stt-history-btn">Clear</button>
+                </div>
+              </div>
+
+              <div class="stitch-table-wrap">
+                <table class="stitch-activity-table" aria-label="Recent Speech Transcriptions">
+                  <thead>
+                    <tr>
+                      <th scope="col">Language</th>
+                      <th scope="col">Recognized Text</th>
+                      <th scope="col">Date &amp; Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-transcriptions-body">
+                    <tr>
+                      <td colspan="3" class="stitch-table-empty">
+                        No transcriptions recorded yet. Speak into your microphone to see real speech transcriptions here.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
       </main>
     </div>
   </div>

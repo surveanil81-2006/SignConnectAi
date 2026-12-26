@@ -50,4 +50,64 @@
 
     return 'http://127.0.0.1:5001';
   };
+
+  var _lastSavedSignature = '';
+  var _lastSavedAtMs = 0;
+
+  global.getSignConnectAuthToken = function () {
+    try {
+      return (
+        localStorage.getItem('signconnect_auth_token') ||
+        sessionStorage.getItem('signconnect_auth_token') ||
+        ''
+      );
+    } catch (err) {
+      return '';
+    }
+  };
+
+  global.saveSignConnectTranslationHistory = function (entry) {
+    if (!entry || typeof entry !== 'object') return Promise.resolve(null);
+    var token = global.getSignConnectAuthToken();
+    if (!token || typeof fetch !== 'function') return Promise.resolve(null);
+
+    var translationType = String(entry.translation_type || '').trim();
+    var originalInput = String(entry.original_input || '').trim().slice(0, 2000);
+    var translatedOutput = String(entry.translated_output || '').trim().slice(0, 2000);
+    var language = String(entry.language || 'English (India) (en-IN)').trim().slice(0, 64);
+    var status = String(entry.status || 'Completed').trim();
+
+    if (!translationType || !originalInput || !translatedOutput) {
+      return Promise.resolve(null);
+    }
+
+    var signature = [translationType, originalInput, translatedOutput, language, status].join('|');
+    var nowMs = Date.now();
+    if (signature === _lastSavedSignature && nowMs - _lastSavedAtMs < 6000) {
+      return Promise.resolve(null);
+    }
+    _lastSavedSignature = signature;
+    _lastSavedAtMs = nowMs;
+
+    return fetch(global.getSignConnectApiBaseUrl() + '/api/user/translation-history', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token
+      },
+      body: JSON.stringify({
+        translation_type: translationType,
+        original_input: originalInput,
+        translated_output: translatedOutput,
+        language: language,
+        status: status
+      })
+    })
+      .then(function (resp) {
+        return resp.ok ? resp.json().catch(function () { return null; }) : null;
+      })
+      .catch(function () {
+        return null;
+      });
+  };
 })(typeof window !== 'undefined' ? window : this);

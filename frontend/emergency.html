@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SignConnect AI Emergency Communication – Immediate 112/108/101/100 quick dial links, large readable communication cards, and device-only emergency contact info." />
-  <title>Emergency Communication | SignConnect AI</title>
+  <meta name="description" content="SignConnect AI Emergency Assistance – Manual 112 SOS confirmation, verified Indian helplines, private emergency contacts, and responder flashcards." />
+  <title>Emergency Assistance | SignConnect AI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="dashboard-body">
-  <a class="skip-link" href="#emergency-main">Skip to Emergency Communication workspace</a>
+<body class="dashboard-body stitch-dashboard stitch-emergency-page" data-require-auth="true">
+  <a class="skip-link" href="#emergency-main">Skip to Emergency Assistance</a>
 
   <div class="dashboard-shell">
-    <!-- Responsive Sidebar Navigation -->
-    <aside class="sidebar" id="dashboard-sidebar" aria-label="Dashboard Navigation">
+    <!-- Fixed Left Glassmorphism Sidebar -->
+    <aside class="sidebar stitch-sidebar" id="dashboard-sidebar" aria-label="Workspace Navigation">
       <div class="sidebar-header">
         <a href="index.html" class="brand" aria-label="SignConnect AI Home">
           <span class="brand-mark" aria-hidden="true">
@@ -36,189 +42,185 @@
         </button>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Sidebar Links">
-        <div>
-          <p class="sidebar-group-title">Workspace</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="dashboard.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="7" height="9" x="3" y="3" rx="1" />
-                  <rect width="7" height="5" x="14" y="3" rx="1" />
-                  <rect width="7" height="9" x="14" y="12" rx="1" />
-                  <rect width="7" height="5" x="3" y="16" rx="1" />
-                </svg>
-                <span>Dashboard Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                  <polyline points="9 22 9 12 15 12 15 22" />
-                </svg>
-                <span>Homepage</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Communication Modules</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="sign-to-text.html" class="sidebar-link" data-module-link="Sign Language to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m22 8-6 4 6 4V8Z" />
-                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
-                </svg>
-                <span>Sign Language to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="speech-to-text.html" class="sidebar-link" data-module-link="Speech to Text">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" x2="12" y1="19" y2="22" />
-                </svg>
-                <span>Speech to Text</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-speech.html" class="sidebar-link" data-module-link="Text to Speech">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                <span>Text to Speech</span>
-              </a>
-            </li>
-            <li>
-              <a href="text-to-sign.html" class="sidebar-link" data-module-link="Text to Sign">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
-                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
-                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
-                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
-                </svg>
-                <span>Text to Sign</span>
-              </a>
-            </li>
-            <li>
-              <a href="sign-learning.html" class="sidebar-link" data-module-link="Sign Language Learning">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                <span>Sign Language Learning</span>
-              </a>
-            </li>
-            <li>
-              <a href="emergency.html" class="sidebar-link sidebar-link--emergency is-active" aria-current="page" data-module-link="Emergency Communication">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <line x1="12" x2="12" y1="9" y2="13" />
-                  <line x1="12" x2="12.01" y1="17" y2="17" />
-                </svg>
-                <span>Emergency</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sidebar-group-title">Account</p>
-          <ul class="sidebar-list">
-            <li>
-              <a href="profile.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>Profile Settings</span>
-              </a>
-            </li>
-            <li>
-              <a href="login.html" class="sidebar-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" x2="3" y1="12" y2="12" />
-                </svg>
-                <span>Sign In / Switch User</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+      <nav class="sidebar-nav stitch-sidebar-nav" aria-label="Sidebar Links">
+        <ul class="sidebar-list stitch-sidebar-list">
+          <li>
+            <a href="dashboard.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Sign-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-sign.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Sign">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <span>Text-to-Sign</span>
+            </a>
+          </li>
+          <li>
+            <a href="speech-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Speech-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span>Speech-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-speech.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Speech">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Text-to-Speech</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-learning.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign Learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Sign Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="two-way-communication.html" class="sidebar-link stitch-sidebar-link" data-module-link="Two-Way Communication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Two-Way Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="translation-history.html" class="sidebar-link stitch-sidebar-link" data-module-link="Translation History">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <span>Translation History</span>
+            </a>
+          </li>
+          <li>
+            <a href="emergency.html" class="sidebar-link stitch-sidebar-link sidebar-link--emergency is-active" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" x2="12" y1="9" y2="13" />
+                <line x1="12" x2="12.01" y1="17" y2="17" />
+              </svg>
+              <span>Emergency Assistance</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
       </nav>
 
-      <div class="sidebar-footer">
-        <a href="profile.html" class="sidebar-user" aria-label="Open User Profile">
-          <span class="user-avatar" aria-hidden="true">SC</span>
-          <span class="user-meta">
-            <span class="user-name">Guest Communicator</span>
-            <span class="user-role">Visual Accessibility Profile</span>
-          </span>
-        </a>
+      <div class="sidebar-footer stitch-sidebar-footer">
+        <button type="button" class="sidebar-link stitch-sidebar-link stitch-logout-btn" id="dashboard-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Backdrop for Mobile Sidebar -->
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- Main Workspace -->
-    <div class="dashboard-main">
-      <!-- Top Header Bar -->
-      <header class="topbar">
+    <div class="dashboard-main stitch-dashboard-main">
+      <!-- Top Header -->
+      <header class="topbar stitch-topbar">
         <div class="topbar-left">
-          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar navigation" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-label="Open sidebar navigation"
+            aria-expanded="false"
+            aria-controls="dashboard-sidebar"
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" x2="20" y1="12" y2="12" />
               <line x1="4" x2="20" y1="6" y2="6" />
               <line x1="4" x2="20" y1="18" y2="18" />
             </svg>
           </button>
-          <div class="topbar-title">
-            <h1>Emergency Communication</h1>
-            <p>High-visibility emergency cards, verified Indian emergency numbers, and device-only contact info</p>
+          <div class="topbar-title stitch-topbar-title">
+            <h1 id="emergency-page-heading">Emergency Assistance</h1>
+            <p>Quick helpline preparation, private emergency contacts, and responder flashcards.</p>
           </div>
         </div>
 
-        <div class="topbar-actions">
-          <button type="button" class="a11y-toggle-btn" id="large-text-toggle" aria-pressed="false" aria-label="Toggle larger text size">
+        <div class="stitch-topbar-right">
+          <button
+            type="button"
+            class="a11y-toggle-btn stitch-a11y-btn"
+            id="large-text-toggle"
+            aria-pressed="false"
+            aria-label="Toggle larger text size"
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
               <circle cx="12" cy="12" r="3" />
             </svg>
             <span>Large Text</span>
           </button>
-          <a href="dashboard.html" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+          <button type="button" class="stitch-icon-btn" id="dashboard-notify-btn" aria-label="Show notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="stitch-notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <a href="profile.html" class="stitch-user-pill" aria-label="Open User Profile">
+            <span class="stitch-user-avatar" id="topbar-user-avatar" aria-hidden="true">SC</span>
+            <span class="stitch-user-meta">
+              <strong id="topbar-user-name">Loading Account...</strong>
+              <span id="topbar-user-email">Checking MySQL session</span>
+            </span>
+          </a>
         </div>
       </header>
 
-      <main class="dashboard-content" id="emergency-main">
-        <!-- Immediate Danger Banner -->
-        <section class="em-danger-banner" aria-label="Immediate Danger Warning">
-          <div class="em-danger-copy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-              <line x1="12" x2="12" y1="9" y2="13" />
-              <line x1="12" x2="12.01" y1="17" y2="17" />
-            </svg>
-            <div>
-              <strong>If you are in immediate danger, call 112.</strong>
-              <p>Tap a number below only when you want your phone app to open the dialer. Nothing is dialed automatically.</p>
-            </div>
-          </div>
-
-          <a href="tel:112" class="btn btn-secondary btn-lg" aria-label="Call 112 National Emergency Response Support System">
-            <span>Call 112 Now</span>
-          </a>
-        </section>
-
-        <!-- Feedback Banner -->
-        <div class="alert-banner alert-banner--info" id="emergency-alert" role="alert" hidden>
+      <main class="dashboard-content stitch-dash-content" id="emergency-main">
+        <!-- Status / API Feedback Banner -->
+        <div class="alert-banner alert-banner--error" id="emergency-alert" role="alert" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" x2="12" y1="8" y2="12" />
@@ -226,232 +228,393 @@
           </svg>
           <div>
             <strong id="emergency-alert-title">Emergency Notice</strong>
-            <p id="emergency-alert-message"></p>
+            <span id="emergency-alert-message"></span>
           </div>
         </div>
 
-        <!-- Section 1: Emergency Quick Actions & Verified Numbers -->
-        <section class="section-block" aria-labelledby="quick-actions-heading">
-          <div class="learn-section-header">
-            <h2 id="quick-actions-heading">Emergency Quick Actions</h2>
-            <span class="status-pill status-pill--danger">India Verified Helplines</span>
-          </div>
+        <!-- Top 2-Column Grid: SOS Card + What Happens Card -->
+        <section class="stitch-emergency-top-grid" aria-label="Emergency SOS Assistance">
+          <!-- Left: Main SOS Assistance Card -->
+          <article class="stitch-glass-card stitch-sos-card">
+            <div class="stitch-sos-badges">
+              <span class="stitch-sos-pill stitch-sos-pill--red">India National Helpline: 112</span>
+              <span class="stitch-sos-pill stitch-sos-pill--indigo">Manual Confirmation Required</span>
+            </div>
 
-          <div class="em-actions-grid">
-            <article class="em-action-card em-action-card--urgent">
-              <div class="em-action-top">
-                <h3>Medical Emergency</h3>
-                <span class="status-pill status-pill--danger">108 / 112</span>
-              </div>
-              <p class="em-action-desc">Request an ambulance (108 — availability can vary by state) or integrated help (112).</p>
-              <div class="em-tel-row">
-                <a href="tel:108" class="btn btn-danger btn-sm">Call 108</a>
-                <a href="tel:112" class="btn btn-secondary btn-sm">Call 112</a>
-                <button type="button" class="btn btn-navy btn-sm" data-quick-msg="Please call an ambulance.">Show Card</button>
-              </div>
-            </article>
+            <div class="stitch-sos-header">
+              <h2>Emergency SOS Assistance</h2>
+              <p>
+                Prepare urgent communication and open India's 112 helpline when needed.
+                <strong>No calls, SMS, or dispatch alerts are ever sent automatically</strong> — you always review and confirm first.
+              </p>
+            </div>
 
-            <article class="em-action-card">
-              <div class="em-action-top">
-                <h3>Police Emergency</h3>
-                <span class="status-pill status-pill--info">112 / 100</span>
-              </div>
-              <p class="em-action-desc">112 is the primary integrated emergency number; 100 is the legacy police helpline.</p>
-              <div class="em-tel-row">
-                <a href="tel:112" class="btn btn-primary btn-sm">Call 112</a>
-                <a href="tel:100" class="btn btn-secondary btn-sm">Call 100</a>
-              </div>
-            </article>
+            <div class="stitch-sos-action-wrap">
+              <button type="button" class="stitch-sos-primary-btn" id="activate-sos-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <line x1="12" x2="12" y1="9" y2="13" />
+                  <line x1="12" x2="12.01" y1="17" y2="17" />
+                </svg>
+                <span>Activate Emergency SOS</span>
+              </button>
+            </div>
 
-            <article class="em-action-card">
-              <div class="em-action-top">
-                <h3>Fire Emergency</h3>
-                <span class="status-pill status-pill--danger">101 / 112</span>
+            <!-- Post-confirmation Manual Dialer & Flashcard Banner (Hidden until confirmed) -->
+            <div class="stitch-sos-confirmed-box" id="sos-confirmed-panel" hidden>
+              <div class="stitch-sos-confirmed-head">
+                <strong>Manual SOS Prepared</strong>
+                <span>Explicit confirmation completed. Nothing was dialed automatically.</span>
               </div>
-              <p class="em-action-desc">Reach Fire Service directly via 101 or the unified 112 response helpline.</p>
-              <div class="em-tel-row">
-                <a href="tel:101" class="btn btn-danger btn-sm">Call 101</a>
-                <a href="tel:112" class="btn btn-secondary btn-sm">Call 112</a>
-              </div>
-            </article>
-
-            <article class="em-action-card">
-              <div class="em-action-top">
-                <h3>Need Help</h3>
-                <span class="status-pill status-pill--info">Immediate Card</span>
-              </div>
-              <p class="em-action-desc">Show a large "I need help." screen card to someone nearby or call 112.</p>
-              <div class="em-tel-row">
-                <button type="button" class="btn btn-navy btn-sm" data-quick-msg="I need help.">Show "I need help."</button>
-                <a href="tel:112" class="btn btn-secondary btn-sm">Call 112</a>
-              </div>
-            </article>
-
-            <article class="em-action-card">
-              <div class="em-action-top">
-                <h3>Hospital</h3>
-                <span class="status-pill status-pill--info">Medical Aid</span>
-              </div>
-              <p class="em-action-desc">Display an urgent doctor request card or call emergency medical transport.</p>
-              <div class="em-tel-row">
-                <button type="button" class="btn btn-navy btn-sm" data-quick-msg="I need a doctor.">Show "I need a doctor."</button>
-                <a href="tel:108" class="btn btn-secondary btn-sm">Call 108</a>
-              </div>
-            </article>
-
-            <article class="em-action-card">
-              <div class="em-action-top">
-                <h3>Emergency Contacts</h3>
-                <span class="status-pill status-pill--info">On Device Only</span>
-              </div>
-              <p class="em-action-desc" id="quick-contact-summary">Add a trusted contact below to view or dial them from this device.</p>
-              <div class="em-tel-row">
-                <a href="#emergency-info-section" class="btn btn-secondary btn-sm" id="jump-contacts-btn">Edit Contact</a>
-                <a href="#" class="btn btn-primary btn-sm" id="quick-call-contact-btn" hidden>Call Contact</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="card tool-panel" aria-label="Verified Indian Emergency Numbers Reference">
-            <h3>Verified Indian Emergency Helpline Numbers</h3>
-            <div class="em-numbers-list">
-              <div class="em-number-item">
-                <div>
-                  <strong>112</strong>
-                  <span>National Emergency Response Support System</span>
-                </div>
-                <a href="tel:112" class="btn btn-danger btn-sm">Dial 112</a>
-              </div>
-              <div class="em-number-item">
-                <div>
-                  <strong>108</strong>
-                  <span>Ambulance service (availability can vary by state)</span>
-                </div>
-                <a href="tel:108" class="btn btn-primary btn-sm">Dial 108</a>
-              </div>
-              <div class="em-number-item">
-                <div>
-                  <strong>101</strong>
-                  <span>Fire service</span>
-                </div>
-                <a href="tel:101" class="btn btn-primary btn-sm">Dial 101</a>
-              </div>
-              <div class="em-number-item">
-                <div>
-                  <strong>100</strong>
-                  <span>Police (legacy number; 112 is the primary integrated emergency number)</span>
-                </div>
-                <a href="tel:100" class="btn btn-secondary btn-sm">Dial 100</a>
+              <div class="stitch-sos-confirmed-actions">
+                <a href="tel:112" class="stitch-btn-danger-solid" id="sos-manual-call-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>Call 112 (Manual Dialer)</span>
+                </a>
+                <button type="button" class="btn stitch-btn-soft btn-sm" id="sos-open-flashcard-btn">
+                  Show Visual Emergency Card
+                </button>
               </div>
             </div>
+
+            <!-- Verified Indian National Helpline Block -->
+            <div class="stitch-helpline-spotlight">
+              <div class="stitch-helpline-number-badge">112</div>
+              <div class="stitch-helpline-meta">
+                <h3>National Emergency Number</h3>
+                <p>Police • Fire • Ambulance</p>
+              </div>
+              <a href="tel:112" class="stitch-helpline-dial-link" aria-label="Open device dialer for 112">Dial 112</a>
+            </div>
+
+            <!-- Verified Secondary Indian Helplines -->
+            <div class="stitch-secondary-helplines" aria-label="Additional verified Indian emergency helplines">
+              <a href="tel:108" class="stitch-helpline-mini">
+                <strong>108</strong>
+                <span>Ambulance (state availability varies)</span>
+              </a>
+              <a href="tel:101" class="stitch-helpline-mini">
+                <strong>101</strong>
+                <span>Fire Service</span>
+              </a>
+              <a href="tel:100" class="stitch-helpline-mini">
+                <strong>100</strong>
+                <span>Police (legacy helpline)</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Right: What Happens When SOS Is Activated -->
+          <article class="stitch-glass-card stitch-sos-steps-card">
+            <div class="stitch-card-header-compact">
+              <div>
+                <h2>What Happens When SOS Is Activated</h2>
+                <p>Clear 3-step manual workflow with zero hidden calls.</p>
+              </div>
+            </div>
+
+            <ol class="stitch-sos-steps-list">
+              <li class="stitch-sos-step-item">
+                <span class="stitch-sos-step-num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Explicit Confirmation First</h3>
+                  <p>A safety dialog asks you to confirm before preparing emergency actions so accidental taps do nothing.</p>
+                </div>
+              </li>
+              <li class="stitch-sos-step-item">
+                <span class="stitch-sos-step-num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Prepares Alert &amp; 112 Dialer</h3>
+                  <p>Reveals your manual Call 112 device link and highlights your private emergency contacts below.</p>
+                </div>
+              </li>
+              <li class="stitch-sos-step-item">
+                <span class="stitch-sos-step-num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Show Visual Emergency Card</h3>
+                  <p>Opens high-contrast full-screen communication support so bystanders or responders can read your need right away.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </section>
+
+        <!-- Full-Width Private Emergency Contacts Section -->
+        <section class="stitch-glass-card stitch-emergency-contacts-card" aria-label="Emergency Contacts">
+          <div class="stitch-card-header">
+            <div>
+              <h2>Emergency Contacts</h2>
+              <p>Private trusted contacts saved strictly to your authenticated MySQL account.</p>
+            </div>
+            <div class="stitch-contacts-header-actions">
+              <span class="stitch-count-pill" id="contacts-count-badge">0 Contacts</span>
+              <button type="button" class="btn stitch-btn-primary btn-sm" id="add-contact-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" x2="12" y1="5" y2="19" />
+                  <line x1="5" x2="19" y1="12" y2="12" />
+                </svg>
+                <span>Add New Contact</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stitch-contacts-grid" id="emergency-contacts-grid">
+            <!-- Hydrated dynamically from GET /api/user/emergency-contacts -->
+          </div>
+
+          <div class="stitch-contacts-empty" id="contacts-empty-state" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" x2="19" y1="8" y2="14" />
+              <line x1="22" x2="16" y1="11" y2="11" />
+            </svg>
+            <h3>No Emergency Contacts Saved</h3>
+            <p>Add a family member, friend, or doctor so you can reach or display their number during an emergency.</p>
+            <button type="button" class="btn stitch-btn-primary btn-sm" id="empty-add-contact-btn">Add First Contact</button>
           </div>
         </section>
 
-        <!-- Section 2: Emergency Communication Cards -->
-        <section class="card tool-panel" aria-labelledby="comm-cards-heading">
-          <div class="section-bar">
-            <div>
-              <h2 id="comm-cards-heading">Emergency Communication Cards</h2>
-              <p>Click any message below to show it in huge readable text to someone nearby.</p>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="emergency-contrast-btn" aria-pressed="false">
-              High Contrast Card
-            </button>
-          </div>
-
-          <div class="em-message-stage" id="emergency-message-stage" role="status" aria-live="polite">
-            <span class="em-message-sub" id="emergency-display-label">SELECTED EMERGENCY MESSAGE</span>
-            <p class="em-message-display" id="emergency-display-message">Select a message card below to display it clearly.</p>
-          </div>
-
-          <div class="action-toolbar">
-            <button type="button" class="btn btn-primary" id="copy-emergency-msg-btn" disabled>
-              Copy Message
-            </button>
-            <button type="button" class="btn btn-secondary" id="clear-emergency-msg-btn" disabled>
-              Clear Display
-            </button>
-          </div>
-
-          <div class="em-phrase-grid" id="emergency-phrase-grid" role="group" aria-label="Quick emergency communication phrases">
-            <button type="button" class="em-phrase-btn" data-phrase="I need help." aria-pressed="false">I need help.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="Please call an ambulance." aria-pressed="false">Please call an ambulance.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="I cannot hear." aria-pressed="false">I cannot hear.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="I cannot speak." aria-pressed="false">I cannot speak.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="I need a doctor." aria-pressed="false">I need a doctor.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="Please contact my family." aria-pressed="false">Please contact my family.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="I am lost." aria-pressed="false">I am lost.</button>
-            <button type="button" class="em-phrase-btn" data-phrase="I need water." aria-pressed="false">I need water.</button>
-          </div>
-        </section>
-
-        <!-- Section 3: Local Emergency Information Form -->
-        <section class="card tool-panel" id="emergency-info-section" aria-labelledby="emergency-info-heading">
-          <div class="section-bar">
-            <div>
-              <h2 id="emergency-info-heading">Emergency Information Profile</h2>
-              <p>Keep basic contact details handy to display on screen during an emergency.</p>
-            </div>
-            <span class="status-pill status-pill--info" id="emergency-sync-badge">Saved on this device only</span>
-          </div>
-
-          <div class="em-device-note" id="emergency-sync-note" role="note">
-            Saved on this device only (`localStorage`) for guests, or synced with your SignConnect AI MySQL account when signed in. Information is NEVER automatically sent to hospitals or 112 dispatch services.
-          </div>
-
-          <div class="em-contact-preview" id="saved-info-banner" hidden>
-            <span id="saved-info-summary"></span>
-            <a href="#" class="btn btn-primary btn-sm" id="saved-contact-tel-link" hidden>Call Saved Contact</a>
-          </div>
-
-          <form id="emergency-info-form" class="field-group" novalidate>
-            <div class="controls-grid">
-              <div class="field-group">
-                <label class="field-label" for="em-user-name">
-                  <span>Your Name (Demo) <span class="form-required" aria-hidden="true">*</span></span>
-                </label>
-                <input type="text" id="em-user-name" class="field-control" placeholder="Enter your name" required />
-                <span class="profile-field-error" id="em-user-name-error" role="alert"></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="em-contact-name">
-                  <span>Emergency Contact Name (Demo) <span class="form-required" aria-hidden="true">*</span></span>
-                </label>
-                <input type="text" id="em-contact-name" class="field-control" placeholder="Trusted family member or friend" required />
-                <span class="profile-field-error" id="em-contact-name-error" role="alert"></span>
+        <!-- Bottom 2-Column Grid: Quick Emergency Phrases + Visual Emergency Flashcard -->
+        <section class="stitch-emergency-bottom-grid" aria-label="Quick Emergency Phrases and Visual Flashcard">
+          <!-- Left: Quick Emergency Phrases -->
+          <article class="stitch-glass-card stitch-phrases-card">
+            <div class="stitch-card-header-compact">
+              <div>
+                <h2>Quick Emergency Phrases</h2>
+                <p>Select a message below to load it onto your Visual Emergency Flashcard.</p>
               </div>
             </div>
 
-            <div class="controls-grid">
-              <div class="field-group">
-                <label class="field-label" for="em-contact-phone">
-                  <span>Emergency Contact Phone (Demo) <span class="form-required" aria-hidden="true">*</span></span>
-                </label>
-                <input type="tel" id="em-contact-phone" class="field-control" placeholder="e.g. +91 98765 43210" required />
-                <span class="profile-field-error" id="em-contact-phone-error" role="alert"></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="em-medical-info">
-                  <span>Important Medical Information (Optional Demo Note)</span>
-                </label>
-                <input type="text" id="em-medical-info" class="field-control" placeholder="Optional note (e.g. Deaf / uses ISL, allergy note)" />
-                <span class="profile-field-error" id="em-medical-info-error" role="alert"></span>
-              </div>
-            </div>
-
-            <div class="action-toolbar">
-              <button type="submit" class="btn btn-primary" id="save-emergency-info-btn">
-                Save Emergency Info
+            <div class="stitch-phrases-list" id="quick-phrases-list" role="radiogroup" aria-label="Quick Emergency Phrases">
+              <button
+                type="button"
+                class="stitch-phrase-option is-selected"
+                data-phrase="I am Deaf / Hard of Hearing. Please communicate with me using text or Indian Sign Language."
+                aria-checked="true"
+                role="radio"
+              >
+                <span class="stitch-phrase-tag">Communication</span>
+                <span class="stitch-phrase-text">"I am Deaf / Hard of Hearing. Please communicate with me using text or Indian Sign Language."</span>
               </button>
-              <button type="button" class="btn btn-secondary" id="reset-emergency-info-btn">
-                Reset Information
+
+              <button
+                type="button"
+                class="stitch-phrase-option"
+                data-phrase="I need immediate medical assistance. Please call 112 right away."
+                aria-checked="false"
+                role="radio"
+              >
+                <span class="stitch-phrase-tag stitch-phrase-tag--red">Medical Help</span>
+                <span class="stitch-phrase-text">"I need immediate medical assistance. Please call 112 right away."</span>
+              </button>
+
+              <button
+                type="button"
+                class="stitch-phrase-option"
+                data-phrase="Please contact my primary emergency contact listed in SignConnect AI."
+                aria-checked="false"
+                role="radio"
+              >
+                <span class="stitch-phrase-tag stitch-phrase-tag--purple">Trusted Contact</span>
+                <span class="stitch-phrase-text">"Please contact my primary emergency contact listed in SignConnect AI."</span>
+              </button>
+
+              <button
+                type="button"
+                class="stitch-phrase-option"
+                data-phrase="I am lost and need help finding a safe place or contacting family."
+                aria-checked="false"
+                role="radio"
+              >
+                <span class="stitch-phrase-tag stitch-phrase-tag--amber">Safety &amp; Guidance</span>
+                <span class="stitch-phrase-text">"I am lost and need help finding a safe place or contacting family."</span>
               </button>
             </div>
-          </form>
+          </article>
+
+          <!-- Right: Visual Emergency Flashcard -->
+          <article class="stitch-glass-card stitch-flashcard-panel">
+            <div class="stitch-card-header-compact">
+              <div>
+                <h2>Visual Emergency Flashcard</h2>
+                <p>High-contrast card ready to show responders or bystanders.</p>
+              </div>
+            </div>
+
+            <div class="stitch-navy-flashcard" id="visual-flashcard-preview">
+              <div class="stitch-flashcard-top-badge">
+                <span class="stitch-flashcard-dot" aria-hidden="true"></span>
+                <span>EMERGENCY VISUAL CARD • INDIA (112)</span>
+              </div>
+
+              <p class="stitch-flashcard-phrase" id="flashcard-phrase-text">
+                I am Deaf / Hard of Hearing. Please communicate with me using text or Indian Sign Language.
+              </p>
+
+              <div class="stitch-flashcard-user-strip">
+                <div>
+                  <span class="stitch-flashcard-meta-label">Account Holder</span>
+                  <strong id="flashcard-user-name">Loading Account...</strong>
+                </div>
+                <div>
+                  <span class="stitch-flashcard-meta-label">Primary Emergency Contact</span>
+                  <strong id="flashcard-primary-contact">Not added yet</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="stitch-flashcard-actions">
+              <button type="button" class="btn stitch-btn-primary" id="show-responder-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6" />
+                  <path d="M9 21H3v-6" />
+                  <path d="M21 3l-7 7" />
+                  <path d="M3 21l7-7" />
+                </svg>
+                <span>Show Screen to Responder</span>
+              </button>
+              <button type="button" class="btn stitch-btn-soft" id="flashcard-speak-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <span>Speak Aloud</span>
+              </button>
+              <button type="button" class="btn stitch-btn-soft" id="flashcard-copy-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span>Copy Message</span>
+              </button>
+            </div>
+          </article>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- SOS Explicit Confirmation Modal -->
+  <div class="stitch-modal-backdrop" id="sos-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sos-confirm-title">
+    <div class="stitch-modal-card stitch-confirm-modal">
+      <div class="stitch-modal-header">
+        <h2 id="sos-confirm-title">Confirm Emergency SOS</h2>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="sos-modal-close-btn">Cancel</button>
+      </div>
+      <p class="stitch-modal-desc">
+        <strong>No call or SMS is sent automatically.</strong> Continuing prepares the manual <strong>112</strong> device dialer link and brings up your Visual Emergency Card for responders.
+      </p>
+      <div class="stitch-sign-btn-row">
+        <button type="button" class="btn stitch-btn-danger btn-sm" id="sos-continue-btn">Continue</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="sos-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Emergency Contact Modal -->
+  <div class="stitch-modal-backdrop" id="contact-form-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="stitch-modal-card stitch-contact-modal">
+      <div class="stitch-modal-header">
+        <h2 id="contact-modal-title">Add New Contact</h2>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="contact-modal-close-btn">Close</button>
+      </div>
+
+      <form id="contact-modal-form" class="stitch-contact-form" novalidate>
+        <div class="stitch-form-field">
+          <label for="contact-name-input">Full Name</label>
+          <input type="text" id="contact-name-input" placeholder="e.g., Priya Sharma" maxlength="120" required />
+        </div>
+
+        <div class="stitch-form-field">
+          <label for="contact-relationship-input">Relationship</label>
+          <input
+            type="text"
+            id="contact-relationship-input"
+            list="relationship-suggestions"
+            placeholder="e.g., Mother, Guardian, Doctor"
+            maxlength="60"
+            required
+          />
+          <datalist id="relationship-suggestions">
+            <option value="Mother"></option>
+            <option value="Father"></option>
+            <option value="Sibling"></option>
+            <option value="Spouse"></option>
+            <option value="Guardian"></option>
+            <option value="Friend"></option>
+            <option value="Doctor"></option>
+          </datalist>
+        </div>
+
+        <div class="stitch-form-field">
+          <label for="contact-phone-input">Phone Number</label>
+          <input type="tel" id="contact-phone-input" placeholder="e.g., +91 98765 43210" maxlength="32" required />
+        </div>
+
+        <p class="stitch-form-error" id="contact-form-error" role="alert" hidden></p>
+
+        <div class="stitch-sign-btn-row">
+          <button type="submit" class="btn stitch-btn-primary btn-sm" id="contact-save-btn">Save Contact</button>
+          <button type="button" class="btn stitch-btn-soft btn-sm" id="contact-cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Contact Confirmation Modal -->
+  <div class="stitch-modal-backdrop" id="contact-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-delete-title">
+    <div class="stitch-modal-card stitch-confirm-modal">
+      <div class="stitch-modal-header">
+        <h2 id="contact-delete-title">Delete Emergency Contact</h2>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="contact-delete-close-btn">Cancel</button>
+      </div>
+      <p class="stitch-modal-desc" id="contact-delete-message">
+        Are you sure you want to remove this emergency contact from your account?
+      </p>
+      <div class="stitch-sign-btn-row">
+        <button type="button" class="btn stitch-btn-danger btn-sm" id="contact-delete-confirm-btn">Delete Contact</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="contact-delete-cancel-btn">Keep Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Responder Presentation Mode Overlay -->
+  <div class="stitch-presentation-overlay" id="flashcard-presentation-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="presentation-card-heading">
+    <div class="stitch-presentation-inner">
+      <div class="stitch-presentation-topbar">
+        <span class="stitch-presentation-brand" id="presentation-card-heading">SignConnect AI • Emergency Responder Card</span>
+        <button type="button" class="stitch-presentation-exit-btn" id="exit-presentation-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+          <span>Exit Presentation Mode</span>
+        </button>
+      </div>
+
+      <div class="stitch-presentation-body">
+        <span class="stitch-presentation-tag">PLEASE READ — DEAF / HARD-OF-HEARING ASSISTANCE</span>
+        <p class="stitch-presentation-message" id="presentation-phrase-text"></p>
+        <div class="stitch-presentation-meta-grid">
+          <div class="stitch-presentation-meta-box">
+            <span>Person Name</span>
+            <strong id="presentation-user-name">SignConnect User</strong>
+          </div>
+          <div class="stitch-presentation-meta-box">
+            <span>Primary Emergency Contact</span>
+            <strong id="presentation-primary-contact">Not added yet</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stitch-presentation-footer">
+        <button type="button" class="stitch-presentation-action-btn" id="presentation-speak-btn">Speak Aloud</button>
+        <button type="button" class="stitch-presentation-action-btn" id="presentation-copy-btn">Copy Message</button>
+        <a href="tel:112" class="stitch-presentation-call-btn">Call 112 (India National Helpline)</a>
+      </div>
     </div>
   </div>
 

@@ -18,6 +18,11 @@ from backend.database.db import (
 
 DEFAULT_PREFERENCES = {
     "preferred_sign_language": "Indian Sign Language (ISL)",
+    "preferred_language": "English",
+    "text_size": "Medium",
+    "notify_translation_alerts": True,
+    "notify_learning_reminders": True,
+    "notify_security_updates": True,
     "visual_alerts": True,
     "high_contrast": False,
     "large_text": False,
@@ -44,6 +49,10 @@ def to_public_user(user_row):
         "id": int(user_row["id"]),
         "full_name": user_row["full_name"],
         "email": user_row["email"],
+        "phone_number": user_row.get("phone_number") or "",
+        "date_of_birth": user_row.get("date_of_birth") or "",
+        "gender": user_row.get("gender") or "",
+        "location": user_row.get("location") or "",
         "created_at": _serialize_timestamp(user_row.get("created_at")),
     }
 
@@ -86,7 +95,9 @@ def find_user_by_email(email):
         with conn.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT `id`, `full_name`, `email`, `password_hash`, `created_at`
+                SELECT `id`, `full_name`, `email`, `password_hash`,
+                       `phone_number`, `date_of_birth`, `gender`, `location`,
+                       `token_version`, `created_at`
                 FROM `users`
                 WHERE `email` = %s
                 LIMIT 1
@@ -108,7 +119,8 @@ def find_user_by_id(user_id):
         with conn.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT `id`, `full_name`, `email`, `created_at`
+                SELECT `id`, `full_name`, `email`,
+                       `phone_number`, `date_of_birth`, `gender`, `location`, `created_at`
                 FROM `users`
                 WHERE `id` = %s
                 LIMIT 1
@@ -119,6 +131,33 @@ def find_user_by_id(user_id):
             return to_public_user(row)
     except pymysql.Error as exc:
         raise DatabaseConnectionError("Database error while loading user profile.") from exc
+    finally:
+        conn.close()
+
+
+def find_user_auth_state_by_id(user_id):
+    """Fetch public user profile plus current token_version for session validation."""
+    ensure_schema_initialized()
+    conn = get_db_connection(use_database=True)
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT `id`, `full_name`, `email`,
+                       `phone_number`, `date_of_birth`, `gender`, `location`,
+                       `token_version`, `created_at`
+                FROM `users`
+                WHERE `id` = %s
+                LIMIT 1
+                """,
+                (int(user_id),),
+            )
+            row = cursor.fetchone()
+            if not row:
+                return None, None
+            return to_public_user(row), int(row.get("token_version") or 1)
+    except pymysql.Error as exc:
+        raise DatabaseConnectionError("Database error while validating user session.") from exc
     finally:
         conn.close()
 
@@ -147,13 +186,41 @@ def find_user_with_password_by_id(user_id):
 
 def update_user_full_name(user_id, full_name):
     """Update a user's full_name in MySQL and return the updated safe public user dict."""
+    return update_user_profile(user_id, full_name=full_name)
+
+
+def update_user_profile(
+    user_id,
+    full_name,
+    phone_number=None,
+    date_of_birth=None,
+    gender=None,
+    location=None,
+):
+    """Update editable personal profile columns in MySQL while preserving omitted fields."""
     ensure_schema_initialized()
+    uid = int(user_id)
+    set_clauses = ["`full_name` = %s"]
+    params = [full_name]
+
+    optional_fields = (
+        ("phone_number", phone_number),
+        ("date_of_birth", date_of_birth),
+        ("gender", gender),
+        ("location", location),
+    )
+    for col_name, col_val in optional_fields:
+        if col_val is not None:
+            set_clauses.append(f"`{col_name}` = %s")
+            params.append(col_val)
+
+    params.append(uid)
     conn = get_db_connection(use_database=True)
     try:
         with conn.cursor() as cursor:
             cursor.execute(
-                "UPDATE `users` SET `full_name` = %s WHERE `id` = %s",
-                (full_name, int(user_id)),
+                f"UPDATE `users` SET {', '.join(set_clauses)} WHERE `id` = %s",
+                tuple(params),
             )
         conn.commit()
     except pymysql.Error as exc:
@@ -161,23 +228,61 @@ def update_user_full_name(user_id, full_name):
         raise DatabaseConnectionError("Database error while updating profile.") from exc
     finally:
         conn.close()
-    return find_user_by_id(user_id)
+    return find_user_by_id(uid)
 
 
 def update_user_password_hash(user_id, password_hash):
-    """Persist a newly hashed password for an existing user ID."""
+    """Persist a new password hash and rotate token_version to invalidate old sessions."""
     ensure_schema_initialized()
+    uid = int(user_id)
     conn = get_db_connection(use_database=True)
     try:
         with conn.cursor() as cursor:
             cursor.execute(
-                "UPDATE `users` SET `password_hash` = %s WHERE `id` = %s",
-                (password_hash, int(user_id)),
+                """
+                UPDATE `users`
+                SET `password_hash` = %s,
+                    `token_version` = `token_version` + 1
+                WHERE `id` = %s
+                """,
+                (password_hash, uid),
             )
+            cursor.execute(
+                "SELECT `token_version` FROM `users` WHERE `id` = %s LIMIT 1",
+                (uid,),
+            )
+            row = cursor.fetchone()
         conn.commit()
+        return int(row["token_version"]) if row else 1
     except pymysql.Error as exc:
         conn.rollback()
         raise DatabaseConnectionError("Database error while updating password.") from exc
+    finally:
+        conn.close()
+
+
+def delete_user_account(user_id):
+    """Permanently delete a user and all related records inside a single transaction."""
+    ensure_schema_initialized()
+    uid = int(user_id)
+    conn = get_db_connection(use_database=True)
+    try:
+        with conn.cursor() as cursor:
+            for child_table in (
+                "translation_history",
+                "learning_progress",
+                "emergency_contacts",
+                "user_preferences",
+                "revoked_tokens",
+            ):
+                cursor.execute(f"DELETE FROM `{child_table}` WHERE `user_id` = %s", (uid,))
+            cursor.execute("DELETE FROM `users` WHERE `id` = %s", (uid,))
+            deleted = cursor.rowcount > 0
+        conn.commit()
+        return deleted
+    except pymysql.Error as exc:
+        conn.rollback()
+        raise DatabaseConnectionError("Database error while deleting account.") from exc
     finally:
         conn.close()
 
@@ -190,7 +295,9 @@ def get_user_preferences(user_id):
         with conn.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT `preferred_sign_language`, `visual_alerts`, `high_contrast`,
+                SELECT `preferred_sign_language`, `preferred_language`, `text_size`,
+                       `notify_translation_alerts`, `notify_learning_reminders`,
+                       `notify_security_updates`, `visual_alerts`, `high_contrast`,
                        `large_text`, `avatar_data_url`, `updated_at`
                 FROM `user_preferences`
                 WHERE `user_id` = %s
@@ -204,6 +311,12 @@ def get_user_preferences(user_id):
             return {
                 "preferred_sign_language": row["preferred_sign_language"]
                 or DEFAULT_PREFERENCES["preferred_sign_language"],
+                "preferred_language": row.get("preferred_language")
+                or DEFAULT_PREFERENCES["preferred_language"],
+                "text_size": row.get("text_size") or DEFAULT_PREFERENCES["text_size"],
+                "notify_translation_alerts": bool(row.get("notify_translation_alerts", 1)),
+                "notify_learning_reminders": bool(row.get("notify_learning_reminders", 1)),
+                "notify_security_updates": bool(row.get("notify_security_updates", 1)),
                 "visual_alerts": bool(row["visual_alerts"]),
                 "high_contrast": bool(row["high_contrast"]),
                 "large_text": bool(row["large_text"]),
@@ -219,6 +332,11 @@ def get_user_preferences(user_id):
 def upsert_user_preferences(
     user_id,
     preferred_sign_language=None,
+    preferred_language=None,
+    text_size=None,
+    notify_translation_alerts=None,
+    notify_learning_reminders=None,
+    notify_security_updates=None,
     visual_alerts=None,
     high_contrast=None,
     large_text=None,
@@ -231,6 +349,29 @@ def upsert_user_preferences(
             preferred_sign_language
             if preferred_sign_language is not None
             else current["preferred_sign_language"]
+        ),
+        "preferred_language": (
+            preferred_language
+            if preferred_language is not None
+            else current["preferred_language"]
+        ),
+        "text_size": (
+            text_size if text_size is not None else current["text_size"]
+        ),
+        "notify_translation_alerts": (
+            bool(notify_translation_alerts)
+            if notify_translation_alerts is not None
+            else current["notify_translation_alerts"]
+        ),
+        "notify_learning_reminders": (
+            bool(notify_learning_reminders)
+            if notify_learning_reminders is not None
+            else current["notify_learning_reminders"]
+        ),
+        "notify_security_updates": (
+            bool(notify_security_updates)
+            if notify_security_updates is not None
+            else current["notify_security_updates"]
         ),
         "visual_alerts": (
             bool(visual_alerts) if visual_alerts is not None else current["visual_alerts"]
@@ -252,11 +393,18 @@ def upsert_user_preferences(
             cursor.execute(
                 """
                 INSERT INTO `user_preferences`
-                  (`user_id`, `preferred_sign_language`, `visual_alerts`,
-                   `high_contrast`, `large_text`, `avatar_data_url`)
-                VALUES (%s, %s, %s, %s, %s, %s)
+                  (`user_id`, `preferred_sign_language`, `preferred_language`,
+                   `text_size`, `notify_translation_alerts`, `notify_learning_reminders`,
+                   `notify_security_updates`, `visual_alerts`, `high_contrast`,
+                   `large_text`, `avatar_data_url`)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON DUPLICATE KEY UPDATE
                   `preferred_sign_language` = VALUES(`preferred_sign_language`),
+                  `preferred_language` = VALUES(`preferred_language`),
+                  `text_size` = VALUES(`text_size`),
+                  `notify_translation_alerts` = VALUES(`notify_translation_alerts`),
+                  `notify_learning_reminders` = VALUES(`notify_learning_reminders`),
+                  `notify_security_updates` = VALUES(`notify_security_updates`),
                   `visual_alerts` = VALUES(`visual_alerts`),
                   `high_contrast` = VALUES(`high_contrast`),
                   `large_text` = VALUES(`large_text`),
@@ -265,6 +413,11 @@ def upsert_user_preferences(
                 (
                     int(user_id),
                     next_prefs["preferred_sign_language"],
+                    next_prefs["preferred_language"],
+                    next_prefs["text_size"],
+                    int(next_prefs["notify_translation_alerts"]),
+                    int(next_prefs["notify_learning_reminders"]),
+                    int(next_prefs["notify_security_updates"]),
                     int(next_prefs["visual_alerts"]),
                     int(next_prefs["high_contrast"]),
                     int(next_prefs["large_text"]),

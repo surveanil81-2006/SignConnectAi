@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SignConnect AI Translation History – View, search, speak, copy, and manage your saved ISL and speech translations." />
+  <title>Translation History | SignConnect AI</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="dashboard-body stitch-dashboard stitch-history-page" data-require-auth="true">
+  <a class="skip-link" href="#history-main">Skip to Translation History</a>
+
+  <div class="dashboard-shell">
+    <!-- Fixed Left Glassmorphism Sidebar -->
+    <aside class="sidebar stitch-sidebar" id="dashboard-sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="SignConnect AI Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </span>
+          <span>SignConnect <span class="brand-accent">AI</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav stitch-sidebar-nav" aria-label="Sidebar Links">
+        <ul class="sidebar-list stitch-sidebar-list">
+          <li>
+            <a href="dashboard.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+              <span>Sign-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-sign.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Sign">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <span>Text-to-Sign</span>
+            </a>
+          </li>
+          <li>
+            <a href="speech-to-text.html" class="sidebar-link stitch-sidebar-link" data-module-link="Speech-to-Text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span>Speech-to-Text</span>
+            </a>
+          </li>
+          <li>
+            <a href="text-to-speech.html" class="sidebar-link stitch-sidebar-link" data-module-link="Text-to-Speech">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span>Text-to-Speech</span>
+            </a>
+          </li>
+          <li>
+            <a href="sign-learning.html" class="sidebar-link stitch-sidebar-link" data-module-link="Sign Learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Sign Learning</span>
+            </a>
+          </li>
+          <li>
+            <a href="two-way-communication.html" class="sidebar-link stitch-sidebar-link" data-module-link="Two-Way Communication">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M8 3H3v5" />
+                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                <path d="m15 9 6-6" />
+              </svg>
+              <span>Two-Way Communication</span>
+            </a>
+          </li>
+          <li>
+            <a href="translation-history.html" class="sidebar-link stitch-sidebar-link is-active" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <span>Translation History</span>
+            </a>
+          </li>
+          <li>
+            <a href="emergency.html" class="sidebar-link stitch-sidebar-link sidebar-link--emergency" data-module-link="Emergency Assistance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <line x1="12" x2="12" y1="9" y2="13" />
+                <line x1="12" x2="12.01" y1="17" y2="17" />
+              </svg>
+              <span>Emergency Assistance</span>
+            </a>
+          </li>
+          <li>
+            <a href="profile.html" class="sidebar-link stitch-sidebar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer stitch-sidebar-footer">
+        <button type="button" class="sidebar-link stitch-sidebar-link stitch-logout-btn" id="dashboard-logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-main stitch-dashboard-main">
+      <!-- Top Header -->
+      <header class="topbar stitch-topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            aria-label="Open sidebar navigation"
+            aria-expanded="false"
+            aria-controls="dashboard-sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-title stitch-topbar-title">
+            <h1 id="history-page-heading">Translation History</h1>
+            <p>View, search and manage your previous translations.</p>
+          </div>
+        </div>
+
+        <div class="stitch-topbar-right">
+          <button
+            type="button"
+            class="a11y-toggle-btn stitch-a11y-btn"
+            id="large-text-toggle"
+            aria-pressed="false"
+            aria-label="Toggle larger text size"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Large Text</span>
+          </button>
+
+          <button type="button" class="stitch-icon-btn" id="dashboard-notify-btn" aria-label="Show notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="stitch-notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <a href="profile.html" class="stitch-user-pill" aria-label="Open User Profile">
+            <span class="stitch-user-avatar" id="topbar-user-avatar" aria-hidden="true">SC</span>
+            <span class="stitch-user-meta">
+              <strong id="topbar-user-name">Loading Account...</strong>
+              <span id="topbar-user-email">Checking MySQL session</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content stitch-dash-content" id="history-main">
+        <!-- API Error / Feedback Banner -->
+        <div class="alert-banner alert-banner--error" id="history-alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" x2="12" y1="8" y2="12" />
+            <line x1="12" x2="12.01" y1="16" y2="16" />
+          </svg>
+          <div>
+            <strong id="history-alert-title">Translation History Notice</strong>
+            <p id="history-alert-message"></p>
+          </div>
+        </div>
+
+        <!-- 3. History Overview: 4 Statistic Cards -->
+        <section class="stitch-stats-grid" aria-label="History Overview Statistics">
+          <article class="stitch-glass-card stitch-stat-card">
+            <div class="stitch-stat-icon stitch-stat-icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+            </div>
+            <div class="stitch-stat-copy">
+              <span class="stitch-stat-label">Total Translations</span>
+              <strong class="stitch-stat-value" id="stat-history-total">0</strong>
+              <span class="stitch-stat-note">Saved in your MySQL account</span>
+            </div>
+          </article>
+
+          <article class="stitch-glass-card stitch-stat-card">
+            <div class="stitch-stat-icon stitch-stat-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+              </svg>
+            </div>
+            <div class="stitch-stat-copy">
+              <span class="stitch-stat-label">Sign-to-Text</span>
+              <strong class="stitch-stat-value" id="stat-history-sign">0</strong>
+              <span class="stitch-stat-note">ISL gesture records</span>
+            </div>
+          </article>
+
+          <article class="stitch-glass-card stitch-stat-card">
+            <div class="stitch-stat-icon stitch-stat-icon--indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+            </div>
+            <div class="stitch-stat-copy">
+              <span class="stitch-stat-label">Speech-to-Text</span>
+              <strong class="stitch-stat-value" id="stat-history-speech">0</strong>
+              <span class="stitch-stat-note">Spoken caption records</span>
+            </div>
+          </article>
+
+          <article class="stitch-glass-card stitch-stat-card">
+            <div class="stitch-stat-icon stitch-stat-icon--rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+            </div>
+            <div class="stitch-stat-copy">
+              <span class="stitch-stat-label">Text-to-Speech</span>
+              <strong class="stitch-stat-value" id="stat-history-tts">0</strong>
+              <span class="stitch-stat-note">Audio playback records</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. Search and Filters Card -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="filters-heading">
+          <div class="stitch-card-head">
+            <div>
+              <h2 id="filters-heading">Search &amp; Filters</h2>
+              <p class="stitch-card-sub">Combine text search, module type, language, and date range to find saved records</p>
+            </div>
+            <button type="button" class="btn stitch-btn-soft btn-sm" id="clear-history-filters-btn">Clear Filters</button>
+          </div>
+
+          <div class="stitch-history-filters-grid">
+            <div class="field-group">
+              <label for="history-search-input" class="field-label">Search Translated Text</label>
+              <input
+                type="search"
+                id="history-search-input"
+                class="field-control stitch-select"
+                placeholder="Search input or translated output..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="history-type-filter" class="field-label">Translation Type</label>
+              <select id="history-type-filter" class="field-control stitch-select">
+                <option value="all">All Types</option>
+                <option value="Sign-to-Text">Sign-to-Text</option>
+                <option value="Text-to-Sign">Text-to-Sign</option>
+                <option value="Speech-to-Text">Speech-to-Text</option>
+                <option value="Text-to-Speech">Text-to-Speech</option>
+                <option value="Two-Way">Two-Way</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="history-lang-filter" class="field-label">Language</label>
+              <select id="history-lang-filter" class="field-control stitch-select">
+                <option value="all">All Languages</option>
+                <option value="ISL">Indian Sign Language (ISL)</option>
+                <option value="en-IN">English (India) (en-IN)</option>
+                <option value="en-US">English (US) (en-US)</option>
+                <option value="hi-IN">Hindi (hi-IN)</option>
+                <option value="mr-IN">Marathi (mr-IN)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="history-date-filter" class="field-label">Date Range</label>
+              <select id="history-date-filter" class="field-control stitch-select">
+                <option value="all">All Time</option>
+                <option value="today">Today</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Translation Records Table -->
+        <section class="stitch-glass-card stitch-sign-card" aria-labelledby="records-heading">
+          <div class="stitch-card-head">
+            <div>
+              <h2 id="records-heading">Translation Records</h2>
+              <p class="stitch-card-sub" id="history-records-summary">Loading your private MySQL translation history...</p>
+            </div>
+            <div class="stitch-activity-controls">
+              <span class="status-pill status-pill--info" id="history-shown-pill">0 Shown</span>
+              <button type="button" class="btn stitch-btn-soft btn-sm" id="history-refresh-btn">Refresh</button>
+              <button type="button" class="btn stitch-btn-danger btn-sm" id="clear-all-history-btn" disabled>Clear All</button>
+            </div>
+          </div>
+
+          <div class="stitch-table-wrap">
+            <table class="stitch-activity-table stitch-history-table" id="history-records-table" aria-label="Saved Translation Records">
+              <thead>
+                <tr>
+                  <th scope="col">Translation Type</th>
+                  <th scope="col">Original Input</th>
+                  <th scope="col">Translated Output</th>
+                  <th scope="col">Language</th>
+                  <th scope="col">Date &amp; Time</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-records-body">
+                <tr>
+                  <td colspan="7" class="stitch-table-empty">Loading translation records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Bottom Sections: Recent Activity + History & Privacy Tips -->
+        <div class="stitch-twoway-lower-grid">
+          <section class="stitch-glass-card stitch-sign-card" aria-labelledby="recent-activity-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="recent-activity-heading">Recent Activity</h2>
+                <p class="stitch-card-sub">Your latest saved translations from MySQL</p>
+              </div>
+              <span class="status-pill status-pill--info" id="history-recent-pill">0 Items</span>
+            </div>
+
+            <div class="stitch-recent-learned-list" id="history-recent-list" aria-live="polite">
+              <div class="stitch-recent-empty">
+                No recent translation activity recorded in your account yet.
+              </div>
+            </div>
+          </section>
+
+          <section class="stitch-glass-card stitch-sign-card" aria-labelledby="privacy-tips-heading">
+            <div class="stitch-card-head">
+              <div>
+                <h2 id="privacy-tips-heading">History &amp; Privacy Tips</h2>
+                <p class="stitch-card-sub">Manage your account translation records safely</p>
+              </div>
+            </div>
+
+            <ul class="stitch-instructions-list">
+              <li>
+                <span class="stitch-instruction-badge" aria-hidden="true">1</span>
+                <div>
+                  <strong>Private to Your Authenticated Account.</strong>
+                  <span>Records are stored per user ID in MySQL and never exposed across different accounts.</span>
+                </div>
+              </li>
+              <li>
+                <span class="stitch-instruction-badge" aria-hidden="true">2</span>
+                <div>
+                  <strong>Filter &amp; Review Any Translation.</strong>
+                  <span>Use Search, Type, Language, and Date Range together or open View to read full details.</span>
+                </div>
+              </li>
+              <li>
+                <span class="stitch-instruction-badge" aria-hidden="true">3</span>
+                <div>
+                  <strong>Delete Records Anytime.</strong>
+                  <span>Delete individual entries or clear your history permanently from the database whenever needed.</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Record Details Modal -->
+  <div class="learn-modal-backdrop" id="history-detail-backdrop" hidden>
+    <div class="learn-modal stitch-learn-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="learn-modal-header">
+        <div>
+          <span class="status-pill status-pill--info" id="detail-modal-type">Type</span>
+          <h2 id="detail-modal-title">Translation Record Details</h2>
+        </div>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="detail-close-btn">Close</button>
+      </div>
+
+      <div class="stitch-detail-grid">
+        <div class="landmark-stat stitch-mini-stat">
+          <span class="landmark-stat-label">Language</span>
+          <strong class="landmark-stat-value" id="detail-modal-language">--</strong>
+        </div>
+        <div class="landmark-stat stitch-mini-stat">
+          <span class="landmark-stat-label">Status</span>
+          <strong class="landmark-stat-value" id="detail-modal-status">--</strong>
+        </div>
+        <div class="landmark-stat stitch-mini-stat stitch-span-two">
+          <span class="landmark-stat-label">Date &amp; Time</span>
+          <strong class="landmark-stat-value" id="detail-modal-time">--</strong>
+        </div>
+      </div>
+
+      <div class="stitch-sign-output-box">
+        <span class="stitch-step-kicker">Original Input</span>
+        <p class="stitch-detail-copy" id="detail-modal-input"></p>
+      </div>
+
+      <div class="stitch-sign-output-box">
+        <span class="stitch-step-kicker">Translated Output</span>
+        <p class="stitch-detail-copy" id="detail-modal-output"></p>
+      </div>
+
+      <div class="stitch-sign-btn-row">
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="detail-copy-btn">Copy Translation</button>
+        <button type="button" class="btn stitch-btn-primary btn-sm" id="detail-speak-btn">Speak Translation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="learn-modal-backdrop" id="history-confirm-backdrop" hidden>
+    <div class="learn-modal stitch-learn-modal stitch-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="learn-modal-header">
+        <h2 id="confirm-modal-title">Confirm Deletion</h2>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="confirm-cancel-btn">Cancel</button>
+      </div>
+      <p class="stitch-modal-desc" id="confirm-modal-message">
+        Are you sure you want to delete this translation record permanently?
+      </p>
+      <div class="stitch-sign-btn-row">
+        <button type="button" class="btn stitch-btn-danger btn-sm" id="confirm-delete-btn">Delete Permanently</button>
+        <button type="button" class="btn stitch-btn-soft btn-sm" id="confirm-abort-btn">Keep Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Feedback Toast -->
+  <div class="visual-toast" id="visual-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+    <span id="visual-toast-message"></span>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/translation-history.js"></script>
+</body>
+</html>

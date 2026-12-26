@@ -41,6 +41,7 @@
     els.convertBtn = document.getElementById('convert-sign-btn');
     els.playBtn = document.getElementById('play-sign-btn');
     els.pauseBtn = document.getElementById('pause-sign-btn');
+    els.restartBtn = document.getElementById('restart-sign-btn');
     els.prevBtn = document.getElementById('prev-sign-btn');
     els.nextBtn = document.getElementById('next-sign-btn');
     els.clearBtn = document.getElementById('clear-sign-btn');
@@ -58,11 +59,19 @@
     els.stepNote = document.getElementById('sign-step-note');
     els.stepSource = document.getElementById('sign-step-source');
 
+    els.progressText = document.getElementById('translation-progress-text');
+    els.progressTrack = document.getElementById('translation-progress-track');
+    els.progressFill = document.getElementById('translation-progress-fill');
+
     els.sequenceList = document.getElementById('sign-sequence-list');
     els.sequenceSummaryPill = document.getElementById('sequence-summary-pill');
     els.statTotal = document.getElementById('stat-total-steps');
     els.statAvailable = document.getElementById('stat-available-steps');
     els.statMissing = document.getElementById('stat-missing-steps');
+    els.infoTotalWords = document.getElementById('info-total-words');
+    els.infoTranslationStatus = document.getElementById('info-translation-status');
+    els.infoStatusPill = document.getElementById('info-translation-status-pill');
+    els.infoUnsupportedNote = document.getElementById('info-unsupported-note');
     els.availableWordsStrip = document.getElementById('available-words-strip');
   }
 
@@ -115,7 +124,8 @@
     var hasSequence = state.sequence.length > 0;
 
     if (els.charCount) {
-      els.charCount.textContent = rawLength + (rawLength === 1 ? ' character' : ' characters');
+      els.charCount.textContent = rawLength + ' / 280 characters';
+      els.charCount.classList.toggle('is-limit', rawLength >= 280);
     }
     syncAlertWithInput();
 
@@ -125,6 +135,9 @@
     if (els.pauseBtn) {
       els.pauseBtn.disabled = !state.isPlaying;
     }
+    if (els.restartBtn) {
+      els.restartBtn.disabled = !hasSequence;
+    }
     if (els.prevBtn) {
       els.prevBtn.disabled = !hasSequence || state.currentIndex <= 0;
     }
@@ -133,6 +146,22 @@
     }
     if (els.clearBtn) {
       els.clearBtn.disabled = rawLength === 0 && !hasSequence;
+    }
+  }
+
+  function updateProgressIndicator(index) {
+    var total = state.sequence.length;
+    var current = total > 0 && index >= 0 ? index + 1 : 0;
+    var pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
+
+    if (els.progressText) {
+      els.progressText.textContent = current + ' / ' + total + ' signs (' + pct + '%)';
+    }
+    if (els.progressFill) {
+      els.progressFill.style.width = pct + '%';
+    }
+    if (els.progressTrack) {
+      els.progressTrack.setAttribute('aria-valuenow', String(pct));
     }
   }
 
@@ -346,19 +375,20 @@
       els.viewerStage.classList.remove('is-available');
       els.viewerStage.innerHTML =
         '<div class="sign-viewer-message">' +
-        '<strong>Ready to Display Sign Demonstrations</strong>' +
-        '<p>Enter English text above and click Convert to Sign to check available word or letter demonstrations.</p>' +
+        '<strong>Ready to Display ISL Signs</strong>' +
+        '<p>Enter English text or select a Quick Phrase on the left to view the corresponding Indian Sign Language demonstration.</p>' +
         '</div>';
-      if (els.stepIndicatorPill) els.stepIndicatorPill.textContent = 'Step 0 of 0';
-      if (els.stepTitle) els.stepTitle.textContent = 'No conversion run yet';
+      if (els.stepIndicatorPill) els.stepIndicatorPill.textContent = 'Sign 0 of 0';
+      if (els.stepTitle) els.stepTitle.textContent = 'No translation run yet';
       if (els.stepNote) {
         els.stepNote.textContent =
-          'Supported assets placed in frontend/assets/sign-animations/ (e.g., hello.mp4, thank_you.mp4, a.jpg) will display here automatically.';
+          'Supported assets inside frontend/assets/sign-animations/ (such as hello.mp4, thank_you.mp4, good_morning.gif, a.jpg–z.jpg) display automatically.';
       }
       if (els.stepSource) {
         els.stepSource.hidden = true;
         els.stepSource.textContent = '';
       }
+      updateProgressIndicator(-1);
       updateControls();
       return;
     }
@@ -367,8 +397,9 @@
     var item = state.sequence[index];
 
     if (els.stepIndicatorPill) {
-      els.stepIndicatorPill.textContent = 'Step ' + (index + 1) + ' of ' + state.sequence.length;
+      els.stepIndicatorPill.textContent = 'Sign ' + (index + 1) + ' of ' + state.sequence.length;
     }
+    updateProgressIndicator(index);
 
     els.viewerStage.innerHTML = '';
 
@@ -526,17 +557,82 @@
     });
   }
 
-  function applyConversionResult(data) {
+  function resetTranslationInfo() {
+    if (els.infoTotalWords) els.infoTotalWords.textContent = '0';
+    if (els.statTotal) els.statTotal.textContent = '0';
+    if (els.statAvailable) els.statAvailable.textContent = '0';
+    if (els.statMissing) els.statMissing.textContent = '0';
+    if (els.infoTranslationStatus) els.infoTranslationStatus.textContent = 'Waiting for Input';
+    if (els.infoStatusPill) {
+      els.infoStatusPill.className = 'status-pill status-pill--info';
+      els.infoStatusPill.textContent = 'Ready';
+    }
+    if (els.infoUnsupportedNote) {
+      els.infoUnsupportedNote.textContent =
+        'Supported word and phrase signs play directly; words without a standalone video or GIF fall back to verified A–Z fingerspelling where available. Numbers or missing tokens are reported honestly as unsupported.';
+    }
+  }
+
+  function applyConversionResult(data, inputText) {
     state.sequence = data.sequence || [];
     state.currentIndex = state.sequence.length ? 0 : -1;
 
+    var sourceText = typeof inputText === 'string'
+      ? inputText
+      : (els.input ? String(els.input.value || '') : '');
+    var rawWords = sourceText.match(/[A-Za-z0-9']+/g) || [];
+    var missingTokens = state.sequence
+      .filter(function (step) {
+        return !step.available;
+      })
+      .map(function (step) {
+        return step.token;
+      });
+    var letterSteps = state.sequence.filter(function (step) {
+      return step.available && step.token_type === 'letter';
+    }).length;
+
+    if (els.infoTotalWords) {
+      els.infoTotalWords.textContent = String(rawWords.length);
+    }
     if (els.sequenceSummaryPill) {
       els.sequenceSummaryPill.textContent =
-        state.sequence.length + (state.sequence.length === 1 ? ' token' : ' tokens');
+        state.sequence.length + (state.sequence.length === 1 ? ' sign' : ' signs');
     }
     if (els.statTotal) els.statTotal.textContent = String(data.total_steps || 0);
     if (els.statAvailable) els.statAvailable.textContent = String(data.available_steps || 0);
     if (els.statMissing) els.statMissing.textContent = String(data.missing_steps || 0);
+
+    if (els.infoTranslationStatus && els.infoStatusPill) {
+      if (data.available_steps > 0 && data.missing_steps === 0) {
+        els.infoTranslationStatus.textContent = 'Completed';
+        els.infoStatusPill.className = 'status-pill status-pill--success';
+        els.infoStatusPill.textContent = 'Completed';
+      } else if (data.available_steps > 0 && data.missing_steps > 0) {
+        els.infoTranslationStatus.textContent = 'Partial Match';
+        els.infoStatusPill.className = 'status-pill status-pill--warning';
+        els.infoStatusPill.textContent = 'Partial Match';
+      } else {
+        els.infoTranslationStatus.textContent = 'Unavailable';
+        els.infoStatusPill.className = 'status-pill status-pill--danger';
+        els.infoStatusPill.textContent = 'Unavailable';
+      }
+    }
+
+    if (els.infoUnsupportedNote) {
+      if (missingTokens.length > 0) {
+        els.infoUnsupportedNote.textContent =
+          'Unsupported token(s) without verified local sign assets: ' +
+          missingTokens.join(', ') +
+          '. Clear fallback notices are displayed instead of fake signs.';
+      } else if (letterSteps > 0) {
+        els.infoUnsupportedNote.textContent =
+          'Words without standalone word GIFs/videos were mapped honestly to verified A–Z ISL fingerspelling assets.';
+      } else {
+        els.infoUnsupportedNote.textContent =
+          'All entered words/phrases matched verified local ISL word or phrase demonstrations directly.';
+      }
+    }
 
     renderSequenceList();
 
@@ -563,6 +659,28 @@
       );
     } else {
       hideAlert();
+    }
+
+    if (sourceText.trim() && state.sequence.length > 0 && typeof window.saveSignConnectTranslationHistory === 'function') {
+      var sequenceSummary = state.sequence
+        .map(function (step) {
+          return step.available ? String(step.token || '') : String(step.token || '') + ' (unavailable)';
+        })
+        .filter(Boolean)
+        .join(' -> ');
+      var histStatus =
+        data.available_steps > 0 && data.missing_steps === 0
+          ? 'Completed'
+          : data.available_steps > 0
+            ? 'Partial Match'
+            : 'Unavailable';
+      window.saveSignConnectTranslationHistory({
+        translation_type: 'Text-to-Sign',
+        original_input: sourceText.trim(),
+        translated_output: sequenceSummary || sourceText.trim(),
+        language: 'Indian Sign Language (ISL)',
+        status: histStatus
+      });
     }
   }
 
@@ -592,7 +710,7 @@
 
       var chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'quick-phrase-chip';
+      chip.className = 'stitch-phrase-btn quick-phrase-chip';
       chip.textContent = display;
       chip.addEventListener('click', function () {
         if (els.input) {
@@ -674,18 +792,28 @@
           : '0 Sign Assets in sign-animations/'
       );
 
-      applyConversionResult(data);
+      applyConversionResult(data, text);
       notifyUser('Converted text into ' + data.total_steps + ' sign step(s).');
     } catch (err) {
       setAssetsStatus('empty', 'Offline Mode (0 Assets)');
       var fallbackResult = buildLocalFallbackSequence(text);
       if (fallbackResult.error) {
+        if (els.infoTranslationStatus) els.infoTranslationStatus.textContent = 'Invalid Input';
         showAlert('Invalid Input', fallbackResult.error, 'warning');
         return;
       }
-      applyConversionResult(fallbackResult);
+      applyConversionResult(fallbackResult, text);
       notifyUser('Converted locally (' + fallbackResult.total_steps + ' step(s)).');
     }
+  }
+
+  function restartSequence() {
+    if (!state.sequence.length) return;
+    pauseSequence();
+    state.isPlaying = true;
+    renderViewerForStep(0);
+    updateControls();
+    notifyUser('Restarted sign animation from Sign 1.');
   }
 
   function playSequence() {
@@ -738,10 +866,8 @@
       els.input.value = '';
       els.input.focus();
     }
-    if (els.sequenceSummaryPill) els.sequenceSummaryPill.textContent = '0 tokens';
-    if (els.statTotal) els.statTotal.textContent = '0';
-    if (els.statAvailable) els.statAvailable.textContent = '0';
-    if (els.statMissing) els.statMissing.textContent = '0';
+    if (els.sequenceSummaryPill) els.sequenceSummaryPill.textContent = '0 signs';
+    resetTranslationInfo();
     hideAlert();
     renderSequenceList();
     renderViewerForStep(-1);
@@ -766,6 +892,9 @@
     }
     if (els.pauseBtn) {
       els.pauseBtn.addEventListener('click', pauseSequence);
+    }
+    if (els.restartBtn) {
+      els.restartBtn.addEventListener('click', restartSequence);
     }
     if (els.prevBtn) {
       els.prevBtn.addEventListener('click', function () {
@@ -795,6 +924,7 @@
             els.input.focus();
           }
           updateControls();
+          convertTextToSign();
         });
       });
     }
