@@ -154,6 +154,21 @@
     }
   }
 
+  async function parseApiResponse(response) {
+    if (typeof window.parseSignConnectJsonResponse === 'function') {
+      return window.parseSignConnectJsonResponse(response);
+    }
+    var rawText = await response.text();
+    if (!rawText || !rawText.trim()) {
+      return { success: false, error: 'Server returned an empty response (HTTP ' + response.status + ').' };
+    }
+    try {
+      return JSON.parse(rawText);
+    } catch (err) {
+      return { success: false, error: 'Server returned a non-JSON response (HTTP ' + response.status + ').' };
+    }
+  }
+
   async function verifyActiveSession() {
     var token = getStoredToken();
     if (!token) {
@@ -169,7 +184,7 @@
           Authorization: 'Bearer ' + token
         }
       });
-      var data = await response.json();
+      var data = await parseApiResponse(response);
       if (!response.ok || !data || !data.success || !data.user || !data.user.id) {
         clearAuthSession();
         renderActiveSessionPanel(null);
@@ -320,7 +335,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, password: password })
         });
-        var data = await response.json();
+        var data = await parseApiResponse(response);
 
         if (!response.ok || !data.success || !data.token) {
           throw new Error((data && data.error) || 'Login failed. Check your credentials and try again.');
@@ -514,7 +529,7 @@
             confirm_password: confirmPassword
           })
         });
-        var data = await response.json();
+        var data = await parseApiResponse(response);
 
         if (!response.ok || !data.success || !data.user) {
           throw new Error((data && data.error) || 'Registration failed. Please review your details.');

@@ -592,7 +592,10 @@
         return;
       }
 
-      var data = await response.json();
+      var data =
+        typeof window.parseSignConnectJsonResponse === 'function'
+          ? await window.parseSignConnectJsonResponse(response)
+          : await response.json().catch(function () { return {}; });
       if (!response.ok || !data || !data.success || !data.user) {
         if (requiresAuth) {
           clearStoredAuth();

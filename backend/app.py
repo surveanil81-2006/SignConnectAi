@@ -37,16 +37,19 @@ def create_app():
     app.url_map.strict_slashes = False
     app.url_map.converters["frontend_path"] = FrontendAssetConverter
 
-    # Allow local dev origins plus explicitly configured production frontend origins (e.g. Netlify)
+    # Allow local dev origins, configured CORS_ORIGINS, plus the deployed Netlify origin
     allowed_origins = [
         r"^https?://127\.0\.0\.1(:\d+)?$",
         r"^https?://localhost(:\d+)?$",
+        "https://signconnect-ai-app.netlify.app",
     ] + list(Config.CORS_ORIGINS)
     CORS(
         app,
         resources={
             r"/api/*": {
                 "origins": allowed_origins,
+                "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+                "allow_headers": ["Content-Type", "Authorization"],
             }
         },
     )
@@ -145,6 +148,22 @@ def create_app():
             ),
             413,
         )
+
+    @app.errorhandler(500)
+    def handle_internal_error(_error):
+        """Return clean JSON 500 on unexpected server errors for /api/* routes."""
+        if request.path.startswith("/api"):
+            return (
+                jsonify(
+                    {
+                        "success": False,
+                        "status": "error",
+                        "error": "Internal backend error occurred.",
+                    }
+                ),
+                500,
+            )
+        return send_from_directory(str(Config.FRONTEND_DIR), "index.html"), 500
 
     # Serve frontend static pages (never intercepts /api/* paths)
     frontend_dir = str(Config.FRONTEND_DIR)

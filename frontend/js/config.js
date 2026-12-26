@@ -51,6 +51,52 @@
     return 'http://127.0.0.1:5001';
   };
 
+  global.parseSignConnectJsonResponse = async function (response) {
+    var rawText = '';
+    try {
+      rawText = await response.text();
+    } catch (err) {
+      return {
+        _parseFailed: true,
+        success: false,
+        error: 'Unable to read response from the server (HTTP ' + response.status + ').'
+      };
+    }
+
+    var trimmed = String(rawText || '').trim();
+    if (!trimmed) {
+      return {
+        _emptyBody: true,
+        success: false,
+        error:
+          response.status === 404
+            ? 'Backend API is not connected to this hosted frontend yet (HTTP 404). Host the Flask backend & MySQL database separately and configure API_BASE_URL in js/config.js or _redirects.'
+            : 'Server returned an empty response (HTTP ' + response.status + ').'
+      };
+    }
+
+    try {
+      var parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed === 'object') {
+        return parsed;
+      }
+      return {
+        _nonObjectJson: true,
+        success: false,
+        error: 'Unexpected response format from server (HTTP ' + response.status + ').'
+      };
+    } catch (parseErr) {
+      return {
+        _nonJsonBody: true,
+        success: false,
+        error:
+          response.status === 404
+            ? 'Backend API endpoint was not found on this host (HTTP 404). Ensure your Flask backend URL is configured in js/config.js or _redirects.'
+            : 'Server returned a non-JSON response (HTTP ' + response.status + '). Verify that your Flask backend is running cleanly.'
+      };
+    }
+  };
+
   var _lastSavedSignature = '';
   var _lastSavedAtMs = 0;
 
