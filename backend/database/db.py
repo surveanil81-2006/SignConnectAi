@@ -61,6 +61,17 @@ def _classify_pymysql_error(exc):
     )
 
 
+def _build_mysql_ssl_config():
+    """Return PyMySQL TLS options when DB_SSL_MODE is enabled for hosted MySQL 8."""
+    mode = (getattr(Config, "DB_SSL_MODE", "disabled") or "disabled").strip().lower()
+    if mode in ("", "0", "false", "no", "off", "disabled"):
+        return None
+    ca_path = (getattr(Config, "DB_SSL_CA", "") or "").strip()
+    if ca_path:
+        return {"ca": ca_path}
+    return {"check_hostname": False}
+
+
 def get_db_connection(use_database=True):
     """Create and return a new PyMySQL connection configured from environment variables."""
     Config.sync_env_if_modified()
@@ -72,19 +83,23 @@ def get_db_connection(use_database=True):
         )
 
     db_name = _validate_db_identifier(Config.DB_NAME) if use_database else None
+    connect_kwargs = {
+        "host": Config.DB_HOST,
+        "port": Config.DB_PORT,
+        "user": Config.DB_USER,
+        "password": Config.DB_PASSWORD,
+        "database": db_name,
+        "charset": "utf8mb4",
+        "cursorclass": DictCursor,
+        "connect_timeout": Config.DB_CONNECT_TIMEOUT,
+        "autocommit": False,
+    }
+    ssl_cfg = _build_mysql_ssl_config()
+    if ssl_cfg is not None:
+        connect_kwargs["ssl"] = ssl_cfg
 
     try:
-        return pymysql.connect(
-            host=Config.DB_HOST,
-            port=Config.DB_PORT,
-            user=Config.DB_USER,
-            password=Config.DB_PASSWORD,
-            database=db_name,
-            charset="utf8mb4",
-            cursorclass=DictCursor,
-            connect_timeout=Config.DB_CONNECT_TIMEOUT,
-            autocommit=False,
-        )
+        return pymysql.connect(**connect_kwargs)
     except pymysql.Error as exc:
         category, safe_msg = _classify_pymysql_error(exc)
         raise DatabaseConnectionError(safe_msg, error_category=category) from exc
@@ -92,21 +107,32 @@ def get_db_connection(use_database=True):
 
 def init_database():
     """
-    Create the `signconnect_ai` database and `users` table if they do not exist.
+    Create the configured MySQL database (when permitted) and initialize all tables.
 
-    Safe to call repeatedly; preserves all existing databases, tables, and user rows.
+    Safe to call repeatedly; supports both local root instances and managed cloud MySQL 8
+    users scoped strictly to a pre-provisioned database.
     """
     global _schema_initialized
 
     db_name = _validate_db_identifier(Config.DB_NAME)
-    conn = get_db_connection(use_database=False)
+    conn = None
+    try:
+        conn = get_db_connection(use_database=False)
+        try:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    f"CREATE DATABASE IF NOT EXISTS `{db_name}` "
+                    "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+                )
+                cursor.execute(f"USE `{db_name}`")
+        except pymysql.Error:
+            conn.close()
+            conn = get_db_connection(use_database=True)
+    except DatabaseConnectionError:
+        conn = get_db_connection(use_database=True)
+
     try:
         with conn.cursor() as cursor:
-            cursor.execute(
-                f"CREATE DATABASE IF NOT EXISTS `{db_name}` "
-                "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-            )
-            cursor.execute(f"USE `{db_name}`")
             cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS `users` (
@@ -263,7 +289,10 @@ def get_database_health_details():
     """
     Config.sync_env_if_modified()
     db_name = _validate_db_identifier(Config.DB_NAME)
-    conn = get_db_connection(use_database=False)
+    try:
+        conn = get_db_connection(use_database=False)
+    except DatabaseConnectionError:
+        conn = get_db_connection(use_database=True)
     try:
         with conn.cursor() as cursor:
             cursor.execute("SELECT 1 AS ok")

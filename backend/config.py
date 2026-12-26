@@ -69,6 +69,8 @@ class Config:
     DB_NAME = os.environ.get("DB_NAME", "signconnect_ai")
     DB_USER = os.environ.get("DB_USER", "root")
     DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+    DB_SSL_MODE = os.environ.get("DB_SSL_MODE", "disabled").strip().lower()
+    DB_SSL_CA = os.environ.get("DB_SSL_CA", "").strip()
     DB_USES_PLACEHOLDER_PASSWORD = DB_PASSWORD.strip() in PLACEHOLDER_DB_PASSWORDS
     DB_PASSWORD_CONFIGURED = bool(DB_PASSWORD) and not DB_USES_PLACEHOLDER_PASSWORD
     DB_CONNECT_TIMEOUT = int(os.environ.get("DB_CONNECT_TIMEOUT", "5"))
@@ -100,6 +102,8 @@ class Config:
         cls.DB_NAME = os.environ.get("DB_NAME", "signconnect_ai")
         cls.DB_USER = os.environ.get("DB_USER", "root")
         cls.DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+        cls.DB_SSL_MODE = os.environ.get("DB_SSL_MODE", "disabled").strip().lower()
+        cls.DB_SSL_CA = os.environ.get("DB_SSL_CA", "").strip()
         cls.DB_USES_PLACEHOLDER_PASSWORD = cls.DB_PASSWORD.strip() in PLACEHOLDER_DB_PASSWORDS
         cls.DB_PASSWORD_CONFIGURED = bool(cls.DB_PASSWORD) and not cls.DB_USES_PLACEHOLDER_PASSWORD
         cls.CORS_ORIGINS = _parse_cors_origins(os.environ.get("CORS_ORIGINS", ""))
