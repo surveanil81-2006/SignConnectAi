@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.netlify
+QA_Reports
+tests
+venv
+.venv
+__pycache__
+*.py[cod]
+*.log
